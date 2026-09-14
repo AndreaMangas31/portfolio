@@ -8,7 +8,7 @@ export const AboutMeText = () => (
       seamless and engaging user experiences. I combine <strong>front-end
       leadership</strong> with product design, and I apply AI in real products
       — from a voice home assistant (Besto Friendo) to a live tech-news
-      briefing dashboard. With expertise in{" "}
+      briefing dashboard (IntelliTrends). With expertise in{" "}
       <strong>React</strong>, <strong>Vue.js</strong>,{" "}
       <strong>JavaScript</strong>, <strong>TypeScript</strong>,{" "}
       <strong>HTML</strong>, and <strong>CSS</strong>, I specialize in turning

@@ -8,10 +8,10 @@ export const professionalExperience: ProjectExperience[] = [
     role: "Team Lead / Lead Front-End Developer",
     period: "2024 - Present",
     description:
-      "Lead the shared front-end that powers Auditor, Quality, and Confirmation. I set architecture standards, mentor developers, review production releases, and keep UI, performance, and accessibility consistent across products.",
+      "Lead the shared front-end that powers Auditor, Quality, and Confirmation. I set architecture standards, mentor developers, review production releases, and keep UI, performance, and accessibility consistent across products. I also work with React, AI, and agents on the same platform.",
     link: "https://asdaudit.com/en/",
     photo: "/asd-web.png",
-    tags: ["Vue 3", "TypeScript", "Design systems", "Team lead"],
+    tags: ["Vue 3", "React", "AI", "Agents"],
     shortVideo: [
       "https://www.linkedin.com/posts/auditing-software-distributor-sl_asd-auditorcloud-auditoraedadigital-activity-7374695861815107584-7B7p?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVaprkBzhP2Mi9AEsV_JnUUXMEVm5PvlnE",
       "https://www.linkedin.com/posts/auditing-software-distributor-sl_asd-auditorcloud-auditoraedadigital-ugcPost-7376879885149097984-p-_r?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVaprkBzhP2Mi9AEsV_JnUUXMEVm5PvlnE",
@@ -62,14 +62,14 @@ export const personalProjects: PersonalProject[] = [
     tags: ["Next.js", "Hermes", "FastAPI", "PWA"],
   },
   {
-    id: "tech-pulse",
-    name: "Tech Pulse Dashboard",
+    id: "intellitrends",
+    name: "IntelliTrends",
     period: "2026",
     description:
       "Aggregates trending stories from Hacker News, Reddit, and Product Hunt into a live dashboard, then streams an executive briefing with Groq. Built as a Next.js 14 + FastAPI stack with concurrent scrapers, SSE, and a dark responsive layout.",
-    link: "https://github.com/AndreaMangas31/ai-dashboard-tendencies",
+    link: "https://ai-dashboard-tendencies.vercel.app/",
     github: "https://github.com/AndreaMangas31/ai-dashboard-tendencies",
-    photo: "/tech-pulse.png",
+    photo: "/intellitrends.png",
     tags: ["Next.js", "FastAPI", "TypeScript", "AI"],
   },
   {
