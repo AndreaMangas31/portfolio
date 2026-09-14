@@ -1,41 +1,59 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Character } from "../../api/interfaces";
-import { CharacterDescription } from "../../features/character/components/CharcterDescription";
-import { formatCharacterName, getFolderName } from "../../shared/helpers";
+import { CharacterDescription } from "../../features/character/components/CharacterDescription";
+import { displayValue } from "../../shared/helpers";
+import { CharacterArt } from "../media/CharacterArt";
 
 interface CharacterCardProps {
   character: Character;
+  variant?: "hero" | "grid";
 }
-export const CharacterCard = ({ character }: CharacterCardProps) => {
-  const navigate = useNavigate();
 
-  const visitDetails = () => {
-    const formattedName = formatCharacterName(character.name.toLowerCase());
-    navigate(`/character/${formattedName}`);
-  };
+export const CharacterCard = ({
+  character,
+  variant = "hero",
+}: CharacterCardProps) => {
+  if (variant === "grid") {
+    return (
+      <Link
+        to={`/character/${character.id}`}
+        className="group flex flex-col rounded-lg bg-white overflow-hidden shadow hover:shadow-xl transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-oceanBlue-400"
+      >
+        <CharacterArt
+          name={character.name}
+          pose="idle"
+          alt={character.name}
+          className="h-56 w-full object-cover object-top"
+        />
+        <div className="p-4 text-oceanBlue-800">
+          <h3 className="font-bold text-lg truncate">{character.name}</h3>
+          <p className="text-sm text-oceanBlue-600">
+            {displayValue(character.job)}
+          </p>
+        </div>
+      </Link>
+    );
+  }
+
   return (
-    <div
+    <Link
+      to={`/character/${character.id}`}
       id={"card_" + character.name}
-      onClick={visitDetails}
-      className="group relative flex flex-col shadow justify-center items-center rounded-md bg-gradient-to-t from-oceanBlue-400 min-w-80 min-h-80 hover:from-oceanBlue-600 hover:min-h-72 transition-all cursor-pointer"
+      className="group relative flex flex-col shadow justify-center items-center rounded-md bg-gradient-to-t from-oceanBlue-400 min-w-72 min-h-80 hover:from-oceanBlue-600 hover:min-h-72 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
     >
-      {/* Images */}
-      <img
-        alt={character.name + "_iddle"}
-        className="absolute group-hover:hidden bottom-0 z-1 h-[500px]   object-cover group-hover:h-[450px] ease-in-out duration-800 transition-all"
-        src={`/images/characters/${getFolderName(
-          character.name
-        )}/${getFolderName(character.name)}-iddle.png`}
-      ></img>
-      <img
-        alt={character.name + "_pose"}
-        className="absolute hidden group-hover:flex bottom-0 z-1 h-80 transition-all duration-800 ease-in-out group-hover:h-[450px] "
-        src={`/images/characters/${getFolderName(
-          character.name
-        )}/${getFolderName(character.name)}-attack.png`}
-      ></img>
-      {/* Description */}
+      <CharacterArt
+        name={character.name}
+        pose="idle"
+        alt={`${character.name} idle pose`}
+        className="absolute group-hover:hidden bottom-0 z-[1] h-[420px] object-cover object-top"
+      />
+      <CharacterArt
+        name={character.name}
+        pose="attack"
+        alt={`${character.name} attack pose`}
+        className="absolute hidden group-hover:block bottom-0 z-[1] h-[420px] object-cover object-top"
+      />
       <CharacterDescription character={character} />
-    </div>
+    </Link>
   );
 };

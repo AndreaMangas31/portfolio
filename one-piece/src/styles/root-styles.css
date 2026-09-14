@@ -2,24 +2,12 @@
   background-color: #0ea5e9;
   width: 100%;
 }
-/* Aplica a navegadores basados en WebKit (Chrome, Safari, Edge basado en Chromium) */
-::-webkit-scrollbar {
-  width: 0px; /* Ancho del scrollbar */
-  height: 0px; /* Altura para scroll horizontal */
-  background: transparent; /* Fondo transparente para el scrollbar */
+
+.crew-scroll::-webkit-scrollbar {
+  height: 0;
+  background: transparent;
 }
 
-::-webkit-scrollbar-thumb {
-  background-color: transparent; /* Fondo transparente para el pulgar */
+.crew-scroll {
+  scrollbar-width: none;
 }
-
-/* Firefox */
-* {
-  scrollbar-width: none; /* Hace la barra de desplazamiento más delgada */
-  scrollbar-color: transparent transparent; /* Pulgar y pista transparentes */
-}
-
-/* html {
-  overflow: scroll;
-  overflow-x: hidden;
-} */

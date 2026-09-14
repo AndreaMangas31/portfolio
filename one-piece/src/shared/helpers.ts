@@ -1,4 +1,4 @@
-const mugiwarasMap: { [key: string]: string } = {
+const mugiwarasMap: Record<string, string> = {
   luffy: "luffy",
   zoro: "zoro",
   nami: "nami",
@@ -11,10 +11,12 @@ const mugiwarasMap: { [key: string]: string } = {
   jinbe: "jinbe",
   zeus: "zeus",
 };
-// This function takes a character's API name, converts it to lowercase, and checks if it contains any of the keys in the characterMap object. If a match is found, it returns the corresponding value from the characterMap. If no match is found, it returns an empty string.
+
+export type CharacterPose = "idle" | "attack";
+
 export function getFolderName(apiName: string): string {
   const lowerCaseName = apiName.toLowerCase();
-  for (const key in mugiwarasMap) {
+  for (const key of Object.keys(mugiwarasMap)) {
     if (lowerCaseName.includes(key)) {
       return mugiwarasMap[key];
     }
@@ -22,15 +24,29 @@ export function getFolderName(apiName: string): string {
   return "";
 }
 
-//this function formats character names for URL usage
-export const formatCharacterName = (name: string): string => {
-  return name.toLowerCase().replace(/\s+/g, "-");
-};
+export function getCharacterArtPath(
+  apiName: string,
+  pose: CharacterPose
+): string | null {
+  const folder = getFolderName(apiName);
+  if (!folder) return null;
+  const filePose = pose === "idle" ? "iddle" : "attack";
+  return `/images/characters/${folder}/${folder}-${filePose}.png`;
+}
 
-//this function deformats character names for api usage
-export const deformatCharacterName = (formattedName: string): string => {
-  return formattedName
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-};
+export function getInitials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+export function displayValue(value: string | null | undefined): string {
+  return value && value.trim() ? value : "Unknown";
+}
+
+export function isYonkoCrew(flag: boolean | string | undefined): boolean {
+  return flag === true || flag === "true";
+}

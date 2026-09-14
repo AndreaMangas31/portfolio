@@ -1,57 +1,91 @@
+import useEmblaCarousel from "embla-carousel-react";
+import { useCallback, useEffect, useState } from "react";
+import { STRAW_HAT_CREW_ID } from "../../../api/interfaces";
+import { useGetCharactersByCrew } from "../hooks/useGetCharactersByCrew";
 import { CharacterCard } from "../../../ui/cards/CharacterCard";
-import { useGetCharacterByCrew } from "../hooks/useGetCharacterByCrew.hook";
-import { useState, useEffect, useRef } from "react";
+import { EmptyState } from "../../../ui/states/emptyState";
+import { ErrorState } from "../../../ui/states/errorState";
+import { LoadingState } from "../../../ui/states/loadingState";
 
 export const CharacterCardSection = () => {
-  const { data: mugiwaraCharacters } = useGetCharacterByCrew(
-    "The Chapeau de Paille crew"
-  );
-  const [showScrollHint, setShowScrollHint] = useState(true);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const {
+    data: mugiwaraCharacters,
+    isLoading,
+    error,
+  } = useGetCharactersByCrew(STRAW_HAT_CREW_ID);
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: "start",
+    dragFree: true,
+  });
+  const [showHint, setShowHint] = useState(true);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (
-        scrollContainerRef.current &&
-        scrollContainerRef.current.scrollLeft > 0
-      ) {
-        setShowScrollHint(false);
-      }
+    if (!emblaApi) return;
+    const onSelect = () => {
+      if (emblaApi.scrollProgress() > 0.02) setShowHint(false);
     };
-
-    const container = scrollContainerRef.current;
-    container?.addEventListener("scroll", handleScroll);
-
+    emblaApi.on("select", onSelect);
+    emblaApi.on("scroll", onSelect);
     return () => {
-      container?.removeEventListener("scroll", handleScroll);
+      emblaApi.off("select", onSelect);
+      emblaApi.off("scroll", onSelect);
     };
-  }, []);
+  }, [emblaApi]);
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   return (
-    <section className="relative p-16 h-screen bg-oceanBlue-700 max-w-screen flex flex-col justify-center items-center">
-      <span className="flex w-full text-start text-white text-3xl uppercase font-bold">
-        Mugiwara's Crews
-      </span>
-      <div
-        ref={scrollContainerRef}
-        className="flex flex-row overflow-x-auto gap-4 p-4 max-w-full h-full scrollbar-hide items-end mb-36 overflow-visible"
-      >
-        {mugiwaraCharacters &&
-          mugiwaraCharacters.map((character) => (
-            <CharacterCard key={character.id} character={character} />
-          ))}
+    <section
+      id="crew"
+      className="relative px-4 sm:px-8 lg:px-16 py-16 bg-oceanBlue-700"
+    >
+      <div className="flex items-end justify-between gap-4 mb-8">
+        <h2 className="text-white text-3xl uppercase font-bold">
+          Mugiwara Crew
+        </h2>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={scrollPrev}
+            className="px-3 py-2 rounded-lg bg-oceanBlue-800 text-white border border-white/20 hover:bg-oceanBlue-600"
+            aria-label="Previous crew members"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={scrollNext}
+            className="px-3 py-2 rounded-lg bg-oceanBlue-800 text-white border border-white/20 hover:bg-oceanBlue-600"
+            aria-label="Next crew members"
+          >
+            ›
+          </button>
+        </div>
       </div>
-      {showScrollHint && (
-        <div
-          style={{
-            position: "absolute",
-            bottom: "20%",
-            right: "0%",
-            transform: "translate(-50%, -50%)",
-          }}
-          className=" text-white font-semibold"
-        >
-          {`Desplaza para ver más > >`}
+
+      {isLoading && <LoadingState label="Loading the crew..." />}
+      {error ? <ErrorState error={error} compact /> : null}
+      {!isLoading && !error && !mugiwaraCharacters?.length && (
+        <EmptyState message="No crew members found." />
+      )}
+
+      {mugiwaraCharacters && mugiwaraCharacters.length > 0 && (
+        <div className="relative">
+          <div className="overflow-hidden crew-scroll pt-40" ref={emblaRef}>
+            <div className="flex gap-4 items-end pb-8">
+              {mugiwaraCharacters.map((character) => (
+                <div className="flex-[0_0_18rem]" key={character.id}>
+                  <CharacterCard character={character} />
+                </div>
+              ))}
+            </div>
+          </div>
+          {showHint && (
+            <p className="absolute bottom-0 right-4 text-white font-semibold pointer-events-none">
+              Scroll to see more &gt; &gt;
+            </p>
+          )}
         </div>
       )}
     </section>

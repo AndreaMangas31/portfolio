@@ -1,0 +1,34 @@
+---
+description: Convenciones React/TS y API de one-piece
+globs: one-piece/**/*.{tsx,ts}
+alwaysApply: false
+---
+
+# React, TypeScript y API
+
+## Naming
+
+- Pages: `kebab-case.page.tsx`
+- Hooks: `useX` en `src/features/<nombre>/hooks/` (p. ej. `useGetCharacterById.ts`)
+- Componentes: PascalCase, **named exports** (no default salvo `App`)
+
+## Datos
+
+Rutas HTTP en `src/api/apiRoute.ts`. Fetch + react-query en hooks de la feature. No hagas fetch en componentes.
+
+```ts
+export const useGetCharacterById = (id: string | undefined) =>
+  useQuery(
+    ["character", id],
+    () => getJson<Character>(apiRoute.characters.byId(id as string)),
+    { enabled: Boolean(id) }
+  );
+```
+
+Tipos en `src/api/interfaces.ts`. `fruit` y `crew` son opcionales. `is_yonko` es boolean.
+
+## Rutas
+
+`/`, `/explore`, `/character/:id` (id numérico de la API), `/crew/:id`.
+
+Navegación con `Link` o `button`, no `div` clickable.

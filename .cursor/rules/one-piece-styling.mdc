@@ -1,0 +1,23 @@
+---
+description: Estilos Tailwind y assets de one-piece
+globs: one-piece/**/*.{tsx,css}
+alwaysApply: false
+---
+
+# Estilos
+
+Layout, spacing y responsive → **Tailwind**. Paleta de marca: `oceanBlue` y `customRed`. No cambies esos tokens.
+
+Contraste: texto oscuro (`oceanBlue-800`) sobre cards blancas; texto claro sobre `oceanBlue`. UI en inglés, sin mezclar ES/EN.
+
+No crees CSS nuevo salvo que el efecto sea global y repetido en `src/styles/`.
+
+## Assets
+
+Imágenes desde `public/images/`, paths `/images/...` (no `./images`).
+
+Arte Mugiwara opcional en `characters/{name}/{name}-iddle.png` y `-attack.png`. Si falta el archivo, usa placeholder (iniciales). Ejemplo:
+
+```tsx
+<img src="/images/logo.png" alt="One Piece logo" onError={() => setFailed(true)} />
+```

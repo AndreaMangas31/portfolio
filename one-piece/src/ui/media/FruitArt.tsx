@@ -1,0 +1,36 @@
+import { useState } from "react";
+
+const MISSING_FRUIT_SRC = "/images/missing-fruit.png";
+
+interface FruitArtProps {
+  name: string;
+  filename?: string | null;
+  className?: string;
+  showCaption?: boolean;
+}
+
+export const FruitArt = ({
+  name,
+  filename,
+  className = "h-28 w-full object-contain",
+  showCaption = true,
+}: FruitArtProps) => {
+  const [failed, setFailed] = useState(false);
+  const useFallback = !filename || failed;
+
+  return (
+    <figure className="mb-2">
+      <img
+        src={useFallback ? MISSING_FRUIT_SRC : filename}
+        alt={useFallback ? `${name} not available` : name}
+        className={className}
+        onError={() => {
+          if (!useFallback) setFailed(true);
+        }}
+      />
+      {useFallback && showCaption && (
+        <figcaption className="sr-only">Fruta no disponible</figcaption>
+      )}
+    </figure>
+  );
+};

@@ -1,0 +1,29 @@
+---
+description: Contexto, stack y arquitectura de one-piece
+globs: one-piece/**
+alwaysApply: false
+---
+
+# One Piece Character Explorer
+
+App en `one-piece/`. No toques `portfolio-andrea/` salvo que se pida.
+
+## Stack
+
+React 18, Vite, TypeScript, Tailwind, axios, react-query, react-router-dom, Embla. Gestor: **pnpm**. No reintroduzcas CRA ni Mantine.
+
+## Dónde va el código
+
+- Páginas de ruta: `src/pages/` (delgadas; componen features)
+- Dominio: `src/features/<nombre>/` (`hooks/`, `views/`, `components/`)
+- UI compartida: `src/ui/` (cards, layouts, states, header)
+- API: `src/api/` (`apiClient.ts`, `apiRoute.ts`, `interfaces.ts`)
+- Estáticos: `public/images/`
+
+## API
+
+Base `https://api.api-onepiece.com/v2`, locale `/en`. Solo characters, crews, fruits, boats y hakis. No episodios, sagas, películas ni swords.
+
+## Idioma
+
+Copy de usuario en **inglés**. Comentarios en español OK.
