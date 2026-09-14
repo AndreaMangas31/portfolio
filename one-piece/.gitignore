@@ -12,6 +12,7 @@ yarn-error.log*
 build/
 dist/
 .vite/
+.vercel/
 *.tsbuildinfo
 # Environment variables
 .env
