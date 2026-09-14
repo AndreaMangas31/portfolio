@@ -1,14 +1,23 @@
 import { Button } from "@mantine/core";
 import { Card } from "../../utils/interfaces";
-import { IconBrandLinkedin } from "@tabler/icons-react";
+import {
+  IconBrandGithub,
+  IconBrandLinkedin,
+} from "@tabler/icons-react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 interface CollapsableCardProps {
   card: Card;
   isExpanded: boolean;
 }
+
+const isInternalLink = (href: string) => href.startsWith("/");
+
 export const CollapsableCard = ({ card, isExpanded }: CollapsableCardProps) => {
   const hasVideos = card?.shortVideo && card.shortVideo?.length > 0;
+  const showGithub = Boolean(card.github && card.github !== card.link);
+
   return (
     <div
       className={`flex group bg-slate-200  dark:bg-gray-800/40 shadow-md h-full rounded-lg border border-gray-600 group-hover:shadow-2xl group-hover:shadow-green-400/40  group-hover:border-green-700 group-hover:border-2 group-hover:scale-105 ${
@@ -26,17 +35,39 @@ export const CollapsableCard = ({ card, isExpanded }: CollapsableCardProps) => {
           ` group-hover:rounded-l-md group-hover:rounded-tr-none group-hover:h-full h-full group-hover:w-60`
         }`}
       />
-      {/* Text content */}
-      <div className="flex flex-col gap-4 p-4">
+      <div className="flex flex-col gap-4 p-4 min-w-0">
         <h2 className={`text-lg font-bold mb-2 dark:text-white `}>
           {card.name}
         </h2>
         <p className={`dark:text-gray-400 ${!isExpanded && "line-clamp-2"}`}>
           {card.description}
         </p>
+        {!isExpanded && card.tags && card.tags.length > 0 && (
+          <ul className="flex flex-wrap gap-1 mt-auto">
+            {card.tags.slice(0, 3).map((tag) => (
+              <li
+                key={tag}
+                className="text-xs px-2 py-0.5 rounded-full border border-green-700/40 text-green-700 dark:text-green-400 dark:border-green-400/40"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
         {isExpanded && (
           <div className="flex flex-col gap-4 mt-auto">
-            {/* Posts carrousel */}
+            {card.tags && card.tags.length > 0 && (
+              <ul className="flex flex-wrap gap-1">
+                {card.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="text-xs px-2 py-0.5 rounded-full border border-green-700/40 text-green-700 dark:text-green-400 dark:border-green-400/40"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
             {hasVideos && (
               <div className="flex overflow-x-auto gap-4 py-2 scrollbar-thin scrollbar-thumb-gray-600 scrollbar-track-transparent">
                 {card?.shortVideo?.map((videoUrl, id) => {
@@ -73,16 +104,42 @@ export const CollapsableCard = ({ card, isExpanded }: CollapsableCardProps) => {
                 })}
               </div>
             )}
-            {/* Link to webs */}
-            <Button
-              className="green-button !w-fit"
-              component="a"
-              href={card.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Learn More</span>
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              {isInternalLink(card.link) ? (
+                <Button
+                  className="green-button !w-fit"
+                  component={Link}
+                  to={card.link}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <span>Learn More</span>
+                </Button>
+              ) : (
+                <Button
+                  className="green-button !w-fit"
+                  component="a"
+                  href={card.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <span>Learn More</span>
+                </Button>
+              )}
+              {showGithub && (
+                <Button
+                  className="flex gap-2 dark:bg-black border dark:border-green-400 dark:text-green-400 dark:hover:bg-gray-800 border-green-700 text-green-700 bg-white !w-fit"
+                  component="a"
+                  href={card.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <IconBrandGithub size={18} />
+                  <span>GitHub</span>
+                </Button>
+              )}
+            </div>
           </div>
         )}
       </div>

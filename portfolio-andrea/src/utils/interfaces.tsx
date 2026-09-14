@@ -6,4 +6,6 @@ export interface Card {
   shortVideoThumbnails?: string[];
   description: string;
   link: string;
+  tags?: string[];
+  github?: string;
 }

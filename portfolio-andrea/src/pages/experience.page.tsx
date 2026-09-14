@@ -124,7 +124,7 @@ export const Experience = () => {
                 Team Lead / Lead Front-End Developer
               </h2>
               <p className="italic text-gray-500">
-                Barcelona, Spain · 2023 – Present
+                Barcelona, Spain · 2024 – Present
               </p>
               <ul className="list-disc pl-6 space-y-1">
                 <li>
@@ -171,7 +171,7 @@ export const Experience = () => {
             <section className="flex flex-col space-y-4 w-full">
               <h2 className="text-xl font-semibold">Front-End Developer</h2>
               <p className="italic text-gray-500">
-                Barcelona, Spain · 2023 – Present
+                Barcelona, Spain · 2023 – 2024
               </p>
               <ul className="list-disc pl-6 space-y-1">
                 <li>

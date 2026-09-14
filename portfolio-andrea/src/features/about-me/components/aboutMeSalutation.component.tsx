@@ -4,10 +4,13 @@ import {
   IconBrandCss3,
   IconDownload,
   IconExternalLink,
+  IconMail,
 } from "@tabler/icons-react";
 import { AboutMeText } from "./aboutMeText.component";
 import { goToExternalPage } from "../../../utils/generalFunctions.utils";
 const GITHUB_URL = "https://github.com/AndreaMangas31";
+const LINKEDIN_URL = "https://www.linkedin.com/in/andrea-mangas-torres";
+const EMAIL = "andrea.mangas3103@gmail.com";
 
 export const AboutMeSalutation = () => {
   return (
@@ -48,6 +51,25 @@ export const AboutMeSalutation = () => {
               <span className="text-md">Github</span>
               <IconExternalLink size={20} className="ml-2" />
             </Button>
+            <Button
+              className="flex flex-row gap-4 dark:bg-black border dark:border-green-400 dark:text-green-400 dark:hover:text-green-400 hover:bg-green-400/10 brightness-120 dark:hover:bg-gray-800  dark:hover:brightness-120 hover:text-green-700 text-sm border-green-700 text-green-700 bg-white"
+              onClick={(e) => {
+                goToExternalPage(e, LINKEDIN_URL);
+              }}
+              aria-label="Open Andrea's LinkedIn in a new tab"
+            >
+              <span className="text-md">LinkedIn</span>
+              <IconExternalLink size={20} className="ml-2" />
+            </Button>
+            <a href={`mailto:${EMAIL}`}>
+              <Button
+                className="flex flex-row gap-4 dark:bg-black border dark:border-green-400 dark:text-green-400 dark:hover:text-green-400 hover:bg-green-400/10 brightness-120 dark:hover:bg-gray-800  dark:hover:brightness-120 hover:text-green-700 text-sm border-green-700 text-green-700 bg-white"
+                aria-label="Email Andrea"
+              >
+                <span className="text-md">Email</span>
+                <IconMail size={20} className="ml-2" />
+              </Button>
+            </a>
           </div>
         </div>
       </div>

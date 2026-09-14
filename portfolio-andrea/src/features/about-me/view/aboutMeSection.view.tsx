@@ -5,7 +5,7 @@ import { AboutMeSalutation } from "../components/aboutMeSalutation.component";
 
 export const AboutMeSection = () => {
   return (
-    <SectionTemplate>
+    <SectionTemplate id="about">
       <div className="w-full text-center">
         <GradientTitle text="About Me" />
       </div>

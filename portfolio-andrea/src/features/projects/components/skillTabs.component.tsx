@@ -1,12 +1,8 @@
 import { useState, useEffect } from "react";
 import { SemiCircleProgress } from "@mantine/core";
 import { motion } from "framer-motion";
-import { initialSoftSkills } from "../services/data";
-
-interface Skill {
-  name: string;
-  percentage: number;
-}
+import { initialSoftSkills, techSkills } from "../services/data";
+import { Skill } from "../services/interfaces";
 
 /**
  * Hook to animate skill progress sequentially.
@@ -47,8 +43,20 @@ export const SkillTabs = () => {
   return (
     <section
       className="w-full  rounded-b-md px-6 sm:px-10 py-10"
-      aria-label="Soft skills proficiency chart"
+      aria-label="Skills"
     >
+      <h3 className="text-center text-lg font-semibold mb-6">Tech stack</h3>
+      <ul className="flex flex-wrap justify-center gap-2 mb-12">
+        {techSkills.map((skill) => (
+          <li
+            key={skill}
+            className="px-3 py-1.5 rounded-full border border-green-700 text-green-700 dark:border-green-400 dark:text-green-400 text-sm font-medium"
+          >
+            {skill}
+          </li>
+        ))}
+      </ul>
+      <h3 className="text-center text-lg font-semibold mb-6">Soft skills</h3>
       <ul className="flex flex-wrap justify-center gap-12">
         {softSkills.map((skill, index) => (
           <motion.li

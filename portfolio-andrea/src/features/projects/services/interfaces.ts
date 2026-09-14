@@ -15,6 +15,10 @@ export interface ProjectExperience extends Card {
   period: string;
 }
 
+export interface PersonalProject extends Card {
+  period: string;
+}
+
 export interface Skill {
   name: string;
   percentage: number;

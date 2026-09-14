@@ -5,7 +5,10 @@ export const AboutMeText = () => (
   >
     <article className="text-justify text-lg">
       I am a dedicated developer and team leader with a passion for creating
-      seamless and engaging user experiences. With expertise in{" "}
+      seamless and engaging user experiences. I combine <strong>front-end
+      leadership</strong> with product design, and I apply AI in real products
+      — from a voice home assistant (Besto Friendo) to a live tech-news
+      briefing dashboard. With expertise in{" "}
       <strong>React</strong>, <strong>Vue.js</strong>,{" "}
       <strong>JavaScript</strong>, <strong>TypeScript</strong>,{" "}
       <strong>HTML</strong>, and <strong>CSS</strong>, I specialize in turning
@@ -29,7 +32,13 @@ export const AboutMeText = () => (
           <strong>user satisfaction</strong>.
         </li>
       </ul>
-      Let’s create something extraordinary together!
+      Let’s create something extraordinary together.{" "}
+      <a
+        className="text-green-700 dark:text-green-400 underline"
+        href="mailto:andrea.mangas3103@gmail.com"
+      >
+        andrea.mangas3103@gmail.com
+      </a>
     </article>
   </div>
 );
