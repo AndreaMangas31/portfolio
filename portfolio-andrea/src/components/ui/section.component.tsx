@@ -19,14 +19,12 @@ interface SectionTitleProps {
   children: ReactNode;
   /** Green highlighted bit, optional. */
   highlight?: ReactNode;
-  /** Colored dot at the end, like «Let’s talk.». */
-  dot?: boolean;
   /** Puts the highlight on a new line. */
   breakBefore?: boolean;
   className?: string;
 }
 
-export const SectionTitle = ({ children, highlight, dot, breakBefore, className }: SectionTitleProps) => (
+export const SectionTitle = ({ children, highlight, breakBefore, className }: SectionTitleProps) => (
   <h2
     className={cx(
       "ml-[-0.044em] mt-[17px] text-[length:clamp(50px,5vw,76px)] font-bold leading-[1.03] tracking-[-0.07em]",
@@ -41,7 +39,6 @@ export const SectionTitle = ({ children, highlight, dot, breakBefore, className 
         <em className="not-italic text-brand">{highlight}</em>
       </>
     )}
-    {dot && <span className="text-pop">.</span>}
   </h2>
 );
 
