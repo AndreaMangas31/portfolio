@@ -1,3 +1,5 @@
+import { twMerge } from "tailwind-merge";
+
 export function goToExternalPage(
   e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
   url: string
@@ -6,10 +8,9 @@ export function goToExternalPage(
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
-/** Une clases CSS ignorando valores falsos: cx("a", cond && "b"). */
-export const cx = (...classes: Array<string | false | null | undefined>): string =>
-  classes.filter(Boolean).join(" ");
+/** Joins classes, skips falsy ones and lets later tailwind classes win: cx("h-4", big && "h-6"). */
+export const cx = (...classes: Array<string | false | null | undefined>): string => twMerge(classes);
 
-/** Abre en pestaña nueva solo los enlaces externos (http/https). */
+/** Only external links (http/https) open in a new tab. */
 export const externalProps = (href?: string): { target?: string; rel?: string } =>
   href && /^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {};
