@@ -15,9 +15,21 @@ Cada carpeta tiene su propio `package.json` y su README. Abajo queda un resumen 
 
 ## portfolio-andrea
 
-Muestra secciones de experiencia, proyectos, contacto e ingeniería multimedia. El contenido (proyectos, skills, textos) se edita sobre todo en `src/features/projects/services/data.ts` y en las vistas de `src/features/*/view` y `src/features/*/components`.
+Portada de una sola página (hero con selector de poses, proyectos, sobre mí, experiencia, skills, intereses y contacto) y fichas de detalle que se abren como ventana encima: `/projects/:slug`, `/experience`, `/experience/:role`, `/multimedia-engineering`, `/coding-design` y `/toolkit`. Modo claro/oscuro persistente y botón para pausar las animaciones.
 
-**Stack:** React 18.3, TypeScript 5.5, Vite 5.4, Tailwind CSS 3.4, React Router 7, Mantine 7, Framer Motion, Recharts, Embla Carousel, Tabler Icons, dayjs. El README de la carpeta recomienda pnpm.
+El contenido está separado de la presentación, en módulos de datos tipados:
+
+| Qué | Dónde |
+| --- | --- |
+| Enlaces, correo y CV | `src/config/site.ts` |
+| Proyectos, intereses y soft skills | `src/features/projects/services/data.ts` |
+| Puestos del acordeón y fichas de carrera | `src/features/experience/services/data.ts` |
+| Fichas de Multimedia, Coding & Design y Toolkit | `src/features/details/services/pages.data.ts` |
+| Hero, sobre mí y stack | `src/features/{hero,about-me,skills}/services/data.ts` |
+
+**Stack:** React 18.3, TypeScript 5.5, Vite 5.4, Tailwind CSS 3.4 y React Router 7. Gestor: pnpm.
+
+**Diseño:** los tokens (colores claro/oscuro y fuentes autoalojadas DM Sans, DM Mono y Caveat) están en `src/styles/tokens.css` y Tailwind los expone en `tailwind.config.js`. Ancho máximo 1190px y una columna por debajo de 740px. Cada sección importa su propio CSS junto a su componente.
 
 ```bash
 cd portfolio-andrea
@@ -31,16 +43,22 @@ Scripts: `pnpm dev`, `pnpm build` (`tsc -b && vite build`), `pnpm preview`, `pnp
 
 ```
 portfolio-andrea/src/
-├── components/          # header, footer, cards, plantillas
+├── assets/              # retratos, capturas (WebP) y fuentes con sus licencias
+├── components/
+│   ├── layout/          # header, footer, logo
+│   └── ui/              # primitivas: botones, Section, Tags, Accordion, SkillBar, DetailDialog…
+├── config/              # site.ts (enlaces, CV) y navigation.ts
+├── context/             # MotionProvider (pausa + prefers-reduced-motion)
 ├── features/
-│   ├── about-me/
-│   ├── contact/
-│   ├── look-into-it/
-│   └── projects/        # datos y vistas de proyectos
+│   ├── about-me/  contact/  details/  experience/
+│   ├── hero/  interests/  projects/  skills/
+├── hooks/               # useTheme, useReveal, useScrollSpy, useCloseDetail
 ├── layouts/
-├── pages/               # main, experience, coding-design, multimedia-engineering, contact
-└── styles/
+├── pages/               # main-page (portada + <Outlet/> de las fichas)
+└── styles/              # tokens.css, base.css, motion.css
 ```
+
+Las fichas son rutas de cliente: en el hosting, todas las rutas deben servir `index.html` (en Vercel, una rewrite de `/(.*)` a `/index.html`) para que funcionen al recargar.
 
 No hay variables de entorno en este subproyecto.
 
