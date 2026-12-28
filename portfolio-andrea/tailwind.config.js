@@ -4,14 +4,35 @@ export default {
   content: ["./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      // Tokens del rediseño: apuntan a las variables CSS de src/styles/tokens.css,
+      // así claro/oscuro cambian solos con la clase .dark.
       colors: {
         "dark-background": "#18171c",
+        ink: "var(--ink)",
+        soft: "var(--soft)",
+        brand: "var(--green)",
+        pop: "var(--pop)",
+        line: "var(--line)",
+        paper: "var(--paper)",
+        card: "var(--card)",
+        wash: "var(--wash)",
+        peach: "var(--peach)",
+        contrast: "var(--contrast)",
+        deep: "var(--dark)",
+      },
+      screens: {
+        // Una columna por debajo de 740px, como el diseño.
+        single: { max: "740px" },
       },
       fontFamily: {
+        dm: ["DM", "Arial", "sans-serif"],
+        mono: ["Mono", "monospace"],
+        pen: ["Pen", "cursive"],
         sans: ["Inter", "ui-sans-serif", "system-ui"],
         heading: ['"Momo Trust Display"', "sans-serif"],
       },
       maxWidth: {
+        wrap: "1190px",
         "8xl": "96rem",
         "9xl": "112rem",
       },

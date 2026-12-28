@@ -1,0 +1,54 @@
+/*
+ * Design tokens del portfolio: fuentes autoalojadas y colores.
+ * Claro en :root, oscuro en :root.dark (la clase la pone useTheme).
+ * Tailwind expone estos mismos colores (tailwind.config.js -> theme.extend.colors).
+ * Layout: ancho máximo 1190px (.wrap) y una sola columna por debajo de 740px.
+ */
+@font-face {
+  font-family: DM;
+  font-display: swap;
+  src: url("../assets/fonts/DMSans_400Regular.woff") format("woff");
+}
+@font-face {
+  font-family: DM;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/DMSans_700Bold.woff") format("woff");
+}
+@font-face {
+  font-family: Mono;
+  font-display: swap;
+  src: url("../assets/fonts/DMMono_400Regular.woff") format("woff");
+}
+@font-face {
+  font-family: Pen;
+  font-display: swap;
+  src: url("../assets/fonts/Caveat_400Regular.woff") format("woff");
+}
+:root {
+  --ink: #152b23;
+  --soft: #465952;
+  --green: #107d56;
+  --pop: #36b979;
+  --line: #152b2329;
+  --paper: #f9faf5;
+  --card: #fff;
+  --wash: #e1f3e8;
+  --peach: #fff0e2;
+  --contrast: #fff;
+  --dark: #112c24;
+}
+:root.dark {
+  --ink: #f4f8ef;
+  --soft: #c3d5ca;
+  --green: #94e5b3;
+  --pop: #78ebad;
+  --line: #ffffff2e;
+  --paper: #111d1a;
+  --card: #1b2d26;
+  --wash: #1b342b;
+  --peach: #352b25;
+  --contrast: #112721;
+  --dark: #0a1512;
+  color-scheme: dark;
+}
