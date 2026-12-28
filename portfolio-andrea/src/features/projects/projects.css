@@ -315,7 +315,7 @@
     0 1.3cqw #72b99c,
     0 2cqw 3cqw #91332f26;
 }
-.tile:last-child {
+.tile:last-of-type {
   background: #bdabfc;
   box-shadow:
     0 1.3cqw #9688d7,
