@@ -9,7 +9,7 @@ import { Route, Routes } from "react-router-dom";
 import React from "react";
 /*** Components and utils ***/
 import { MainLayout } from "./layouts/main-layout";
-import { routeViews } from "../routes/routes";
+import { detailRoutes, routeViews } from "../routes/routes";
 
 function App() {
   return (
@@ -21,7 +21,16 @@ function App() {
               key={path}
               path={path}
               element={React.createElement(element)}
-            />
+            >
+              {path === routeViews.main.path &&
+                Object.values(detailRoutes).map((detail) => (
+                  <Route
+                    key={detail.path}
+                    path={detail.path}
+                    element={React.createElement(detail.element)}
+                  />
+                ))}
+            </Route>
           ))}
         </Routes>
       </MainLayout>
