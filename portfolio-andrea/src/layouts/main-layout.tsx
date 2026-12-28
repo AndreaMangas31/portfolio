@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { Footer } from "../components/layout/footer";
 import { Header } from "../components/layout/header";
 
 export const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
 
-  // landing on /#work: React renders after the native jump, so scroll again
+  // landing on /#work: React renders after the native jump, so scroll again (only on load;
+  // in-page anchors are native and closing a detail must not move the scroll)
   useEffect(() => {
     if (!location.hash) {
       return;
@@ -16,7 +16,8 @@ export const MainLayout = ({ children }: { children: React.ReactNode }) => {
       document.getElementById(id)?.scrollIntoView();
     });
     return () => cancelAnimationFrame(frame);
-  }, [location]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>
@@ -28,7 +29,6 @@ export const MainLayout = ({ children }: { children: React.ReactNode }) => {
       </a>
       <Header />
       {children}
-      <Footer />
     </>
   );
 };
