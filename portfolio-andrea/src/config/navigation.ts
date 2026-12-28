@@ -1,11 +1,11 @@
 export interface NavItem {
   href: `#${string}`;
   label: string;
-  /** Solo se muestra en el menú móvil y en tablet. */
+  /** Only in the mobile menu and on tablet. */
   mobileOnly?: boolean;
 }
 
-/** Enlaces de la cabecera, en el orden de la portada. */
+/** Header links, same order as the home page. */
 export const navItems: NavItem[] = [
   { href: "#projects", label: "Projects" },
   { href: "#about", label: "About" },

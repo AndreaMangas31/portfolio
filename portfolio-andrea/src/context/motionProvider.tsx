@@ -3,10 +3,7 @@ import { MotionContext } from "./motion.context";
 
 const reducedQuery = () => window.matchMedia("(prefers-reduced-motion: reduce)");
 
-/**
- * Controla el movimiento de toda la web: el botón de pausa y prefers-reduced-motion.
- * Pone `enabled` o `still` en <html>; `still` apaga animaciones y transiciones por CSS.
- */
+/** Site-wide motion: pause button + prefers-reduced-motion. Sets `enabled` or `still` on <html>. */
 export const MotionProvider = ({ children }: { children: ReactNode }) => {
   const [motion, setMotion] = useState(() => !reducedQuery().matches);
 

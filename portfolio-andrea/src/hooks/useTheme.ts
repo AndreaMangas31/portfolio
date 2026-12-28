@@ -15,10 +15,7 @@ const storedTheme = (): Theme | null => {
 
 const applyTheme = (theme: Theme) => document.documentElement.classList.toggle("dark", theme === "dark");
 
-/**
- * Tema claro/oscuro. Respeta prefers-color-scheme hasta que la usuaria elige,
- * y entonces guarda su elección. index.html aplica la clase antes de pintar para evitar parpadeos.
- */
+/** Light/dark theme. Follows the system until you pick one, then remembers it. */
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => storedTheme() ?? (systemPrefersDark() ? "dark" : "light"));
 
@@ -41,7 +38,7 @@ export function useTheme() {
       try {
         localStorage.setItem(STORAGE_KEY, next);
       } catch {
-        /* almacenamiento no disponible: el tema solo dura esta visita */
+        /* no storage: theme only lasts this visit */
       }
       return next;
     });

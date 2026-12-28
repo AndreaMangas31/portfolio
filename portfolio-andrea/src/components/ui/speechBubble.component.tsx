@@ -3,9 +3,9 @@ import { cx } from "../../utils/generalFunctions.utils";
 
 interface SpeechBubbleProps {
   children: ReactNode;
-  /** `speech`: bocadillo grande (experiencia). `callout`: nota manuscrita (intereses). */
+  /** `speech`: big bubble (experience). `callout`: handwritten note (interests). */
   variant?: "speech" | "callout";
-  /** Anuncia los cambios a lectores de pantalla. */
+  /** Announce changes to screen readers. */
   live?: boolean;
   bubbleRef?: Ref<HTMLDivElement>;
 }

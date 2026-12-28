@@ -1,8 +1,8 @@
-/** Curva y duración de las entradas del diseño. */
+/** Easing and duration for entrances. */
 const ENTER_EASING = "cubic-bezier(.17,.8,.25,1)";
 const ENTER_DURATION = 570;
 
-/** El movimiento está activo si <html> tiene la clase `enabled` (la pone MotionProvider). */
+/** Motion is on when <html> has `enabled` (set by MotionProvider). */
 export const isMotionEnabled = (): boolean =>
   document.documentElement.classList.contains("enabled");
 
@@ -11,7 +11,7 @@ interface EnterOptions {
   distance?: number;
 }
 
-/** Entrada suave (fade + subida) con Web Animations. No hace nada si el movimiento está en pausa. */
+/** Soft fade-up entrance. Does nothing when motion is paused. */
 export function enter(el: Element | null | undefined, { delay = 0, distance = 14 }: EnterOptions = {}) {
   if (!el || !isMotionEnabled() || !("animate" in el)) return;
   el.animate(

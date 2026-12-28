@@ -3,11 +3,11 @@ import { AvatarName, avatars } from "../../assets/avatars/avatars";
 
 interface AvatarImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> {
   name: AvatarName;
-  /** true por debajo del primer pantallazo: carga diferida. */
+  /** true below the fold: lazy load. */
   lazy?: boolean;
 }
 
-/** <img> de un retrato con ancho/alto reales, decodificación asíncrona y lazy opcional. */
+/** Portrait <img> with real size, async decoding and optional lazy. */
 export const AvatarImage = ({ name, lazy = true, alt, ...rest }: AvatarImageProps) => {
   const image = avatars[name];
   return (

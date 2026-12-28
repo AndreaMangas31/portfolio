@@ -9,11 +9,11 @@ export interface AvatarImage {
   src: string;
   width: number;
   height: number;
-  /** Texto alternativo por defecto; cada uso puede cambiarlo. */
+  /** Default alt, each use can override it. */
   alt: string;
 }
 
-/** Retratos 3D de Mini Andrea (WebP transparente) con su tamaño real para reservar espacio. */
+/** Mini Andrea 3D portraits (transparent WebP) with real sizes so the layout doesn't jump. */
 export const avatars = {
   cto: { src: cto, width: 1312, height: 1199, alt: "Mini Andrea with her silver laptop in her arms" },
   dev: { src: dev, width: 1254, height: 1254, alt: "Mini Andrea peeking over a laptop" },

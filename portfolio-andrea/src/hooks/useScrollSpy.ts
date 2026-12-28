@@ -1,6 +1,6 @@
 import { RefObject, useEffect, useState } from "react";
 
-/** Id de la última sección cuyo borde superior ha pasado el 44 % de la ventana. */
+/** Id of the last section whose top passed 44% of the viewport. */
 export function useActiveSection(): string | undefined {
   const [active, setActive] = useState<string>();
   useEffect(() => {
@@ -16,7 +16,7 @@ export function useActiveSection(): string | undefined {
   return active;
 }
 
-/** Escala la barra de progreso de lectura sin re-renderizar React. */
+/** Scales the reading progress bar without re-rendering. */
 export function useScrollProgress(barRef: RefObject<HTMLElement>) {
   useEffect(() => {
     const update = () => {

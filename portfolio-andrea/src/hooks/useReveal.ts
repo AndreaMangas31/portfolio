@@ -4,14 +4,11 @@ import { enter } from "../utils/motion.utils";
 interface RevealOptions {
   delay?: number;
   distance?: number;
-  /** Elemento interior (p. ej. "img") que entra después con más recorrido. */
+  /** Inner element (e.g. "img") that comes in a bit later. */
   innerSelector?: string;
 }
 
-/**
- * Revela un elemento una sola vez al entrar en pantalla (IntersectionObserver).
- * Añade la clase `seen`, que también dispara las animaciones CSS (barras, gráficas).
- */
+/** Reveals an element once when it scrolls in. Also adds `seen`, which kicks off its css animations. */
 export function useReveal<T extends HTMLElement>({ delay = 0, distance = 24, innerSelector }: RevealOptions = {}) {
   const ref = useRef<T>(null);
   useEffect(() => {

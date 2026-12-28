@@ -6,7 +6,7 @@ import { Header } from "../components/layout/header";
 export const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation();
 
-  // Al llegar con un #ancla (p. ej. /#work) React pinta después del scroll nativo: lo repetimos.
+  // landing on /#work: React renders after the native jump, so scroll again
   useEffect(() => {
     if (!location.hash) {
       return;

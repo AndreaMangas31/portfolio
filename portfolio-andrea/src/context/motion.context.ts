@@ -1,7 +1,7 @@
 import { createContext, useContext } from "react";
 
 export interface MotionState {
-  /** true si las animaciones están activas. */
+  /** true when animations are on. */
   motion: boolean;
   toggle: () => void;
 }
