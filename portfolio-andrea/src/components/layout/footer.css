@@ -1,0 +1,45 @@
+footer,
+footer a {
+  display: flex;
+  align-items: center;
+}
+footer a:hover {
+  color: var(--green);
+}
+footer {
+  padding: 28px 0;
+  gap: 30px;
+  border-top: 1px solid var(--line);
+}
+footer .logo {
+  margin-right: auto;
+}
+footer a {
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+footer a i {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 740px) {
+  footer {
+    gap: 16px;
+    padding: 24px 0;
+  }
+  footer a {
+    font-size: 13px;
+  }
+  footer .logo {
+    font-size: 20px;
+    gap: 0;
+  }
+  footer .bloom {
+    display: none;
+  }
+  footer a i {
+    height: 13px;
+    width: 13px;
+  }
+}
