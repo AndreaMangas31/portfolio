@@ -1,15 +1,27 @@
 import { AnchorHTMLAttributes, ButtonHTMLAttributes, forwardRef } from "react";
 import { Glyph, Icon, IconName } from "./icon.component";
+import { transitionBase } from "./styles";
 import { cx, externalProps } from "../../utils/generalFunctions.utils";
 
 type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement>;
 
+const buttonSizes = {
+  default: {
+    button: "h-[54px] gap-[21px] px-[25px] compact:h-12 compact:gap-3 compact:px-[19px] compact:text-[15px]",
+    icon: "h-[19px] w-[19px]",
+  },
+  small: {
+    button: "h-11 gap-[13px] px-5 text-[15px] compact:h-10 compact:px-3.5 compact:text-[14px]",
+    icon: "h-[19px] w-[19px] single:w-[15px]",
+  },
+} as const;
+
 interface LinkButtonProps extends AnchorProps {
   icon?: IconName;
-  size?: "default" | "small";
+  size?: keyof typeof buttonSizes;
 }
 
-/** Botón píldora oscuro del diseño (`.btn`), siempre un enlace. */
+/** Dark pill button. Always a link. */
 export const LinkButton = ({
   icon,
   size = "default",
@@ -22,25 +34,32 @@ export const LinkButton = ({
     href={href}
     {...externalProps(href)}
     {...rest}
-    className={cx("btn", size === "small" && "small", className)}
+    className={cx(
+      transitionBase,
+      "inline-flex items-center rounded-[50px] bg-ink font-bold tracking-[-0.025em] text-contrast hover:-translate-y-0.5 hover:bg-brand",
+      buttonSizes[size].button,
+      className,
+    )}
   >
-    {children} {icon && <Icon name={icon} />}
+    {children} {icon && <Icon name={icon} className={buttonSizes[size].icon} />}
   </a>
 );
+
+const iconBox = cx(transitionBase, "inline-flex h-[22px] w-[22px] flex-none items-center justify-center");
 
 interface IconLinkProps extends AnchorProps {
   icon: IconName;
   label: string;
 }
 
-/** Enlace de solo icono con nombre accesible obligatorio. */
+/** Icon-only link, the label is required for screen readers. */
 export const IconLink = ({ icon, label, className, href, ...rest }: IconLinkProps) => (
   <a
     href={href}
     aria-label={label}
     {...externalProps(href)}
     {...rest}
-    className={cx("icon", className)}
+    className={cx(iconBox, className)}
   >
     <Glyph name={icon} />
   </a>
@@ -51,16 +70,16 @@ interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   label: string;
 }
 
-/** Botón de solo icono con nombre accesible obligatorio. */
+/** Icon-only button, the label is required for screen readers. */
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(({ icon, label, className, ...rest }, ref) => (
   <button
     ref={ref}
     type="button"
     aria-label={label}
     {...rest}
-    className={cx("icon", className)}
+    className={cx(iconBox, className)}
   >
-    <Glyph name={icon} />
+    <Glyph name={icon} className="h-full w-full" />
   </button>
 ));
 IconButton.displayName = "IconButton";

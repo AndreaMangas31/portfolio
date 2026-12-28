@@ -1,4 +1,6 @@
-/** Lista de tecnologías en mono verde separada por «·». */
-export const Tags = ({ items }: { items: readonly string[] }) => (
-  <div className="tags">{items.join(" · ")}</div>
+import { cx } from "../../utils/generalFunctions.utils";
+
+/** Tech list in green mono, joined with «·». */
+export const Tags = ({ items, className }: { items: readonly string[]; className?: string }) => (
+  <div className={cx("font-mono text-[14px] text-brand single:text-[13px]", className)}>{items.join(" · ")}</div>
 );

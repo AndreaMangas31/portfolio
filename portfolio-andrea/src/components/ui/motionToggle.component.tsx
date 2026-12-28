@@ -6,7 +6,7 @@ export const MotionToggle = () => {
   const label = motion ? "Pause motion" : "Enable motion";
   return (
     <IconButton
-      className="motionToggle"
+      className="h-5 w-5 hover:text-brand single:w-[18px] [&_svg]:stroke-[3]"
       icon={motion ? "pause" : "play"}
       label={label}
       title={label}

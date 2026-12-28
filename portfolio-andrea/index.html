@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="scroll-smooth scroll-pt-[72px] single:scroll-pt-[65px]">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/my-anime-portrait.png" />
@@ -10,13 +10,13 @@
       rel="stylesheet"
     >
     <script>
-      // Aplica el tema guardado (o el del sistema) antes de pintar para evitar parpadeos.
+      // apply the saved (or system) theme before paint, no flash
       try {
         var t = localStorage.getItem("theme");
         if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches))
           document.documentElement.classList.add("dark");
       } catch (e) {}
-      // Estado inicial del movimiento antes de montar React (MotionProvider lo mantiene después).
+      // initial motion state before React mounts (MotionProvider takes over)
       document.documentElement.classList.add(
         matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "enabled"
       );
@@ -25,7 +25,7 @@
     <title>Andrea Mangas — Full Stack Engineer</title>
     <meta name="description" content="Andrea Mangas, Full Stack Engineer: React and Vue interfaces, APIs and AI agents for developers." />
   </head>
-  <body>
+  <body class="bg-paper font-dm text-[16px] leading-normal text-ink antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

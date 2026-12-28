@@ -1,7 +1,6 @@
-/**
- * Iconos de trazo del diseño (24×24, stroke 1.85).
- * `Glyph` pinta solo el SVG (para botones de icono); `Icon` lo envuelve en <i> como en el diseño.
- */
+// Stroke icons from the design (24×24). Glyph = bare svg, Icon = svg inside an <i>.
+import { cx } from "../../utils/generalFunctions.utils";
+
 const glyphs = {
   pause: "M8 5v14M16 5v14",
   play: "M6 4l13 8L6 20z",
@@ -26,8 +25,14 @@ const glyphs = {
 
 export type IconName = keyof typeof glyphs;
 
-export const Glyph = ({ name }: { name: IconName }) => (
+interface IconProps {
+  name: IconName;
+  className?: string;
+}
+
+export const Glyph = ({ name, className }: IconProps) => (
   <svg
+    className={className}
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
@@ -41,8 +46,9 @@ export const Glyph = ({ name }: { name: IconName }) => (
   </svg>
 );
 
-export const Icon = ({ name }: { name: IconName }) => (
-  <i aria-hidden="true">
-    <Glyph name={name} />
+/** 22px box by default; pass className to resize it. */
+export const Icon = ({ name, className }: IconProps) => (
+  <i aria-hidden="true" className={cx("inline-flex h-[22px] w-[22px] flex-none items-center justify-center", className)}>
+    <Glyph name={name} className="h-full w-full" />
   </i>
 );

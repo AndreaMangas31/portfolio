@@ -1,11 +1,10 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: "class",
-  content: ["./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
-      // Tokens del rediseño: apuntan a las variables CSS de src/styles/tokens.css,
-      // así claro/oscuro cambian solos con la clase .dark.
+      // redesign tokens: css vars from src/index.css, so .dark swaps them for free
       colors: {
         "dark-background": "#18171c",
         ink: "var(--ink)",
@@ -20,9 +19,14 @@ export default {
         contrast: "var(--contrast)",
         deep: "var(--dark)",
       },
+      // design breakpoints (max-width, like the original css). Order matters: later ones win.
       screens: {
-        // Una columna por debajo de 740px, como el diseño.
-        single: { max: "740px" },
+        narrow: { max: "1100px" },
+        compact: { max: "850px" },
+        tablet: { raw: "(min-width: 741px) and (max-width: 1060px)" },
+        tight: { raw: "(min-width: 741px) and (max-width: 810px)" },
+        single: { max: "740px" }, // one column
+        xs: { max: "390px" },
       },
       fontFamily: {
         dm: ["DM", "Arial", "sans-serif"],
