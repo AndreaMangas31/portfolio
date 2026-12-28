@@ -54,6 +54,16 @@ export interface Skill {
 }
 
 export interface Interest {
+  /** Nombre completo (portfolio anterior). */
   name: string;
+  /** Texto del portfolio anterior. */
   description: string;
+  /** Texto corto del botón. */
+  label: string;
+  /** Relato del rediseño. */
+  story: string;
+  /** Enlace relacionado ("/ruta" de una ficha). */
+  related: DetailLink;
+  /** Nota manuscrita del bocadillo. */
+  callout: string;
 }
