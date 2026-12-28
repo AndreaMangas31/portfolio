@@ -1,4 +1,4 @@
-import { ImgHTMLAttributes } from "react";
+import { ImgHTMLAttributes, forwardRef } from "react";
 import { AvatarName, avatars } from "../../assets/avatars/avatars";
 import { cx } from "../../utils/generalFunctions.utils";
 
@@ -9,10 +9,11 @@ interface AvatarImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "sr
 }
 
 /** Portrait <img> with real size, async decoding and optional lazy. */
-export const AvatarImage = ({ name, lazy = true, alt, className, ...rest }: AvatarImageProps) => {
+export const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(({ name, lazy = true, alt, className, ...rest }, ref) => {
   const image = avatars[name];
   return (
     <img
+      ref={ref}
       src={image.src}
       width={image.width}
       height={image.height}
@@ -23,4 +24,5 @@ export const AvatarImage = ({ name, lazy = true, alt, className, ...rest }: Avat
       className={cx("w-full", className)}
     />
   );
-};
+});
+AvatarImage.displayName = "AvatarImage";
