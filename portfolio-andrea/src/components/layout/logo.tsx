@@ -1,15 +1,38 @@
-import "./logo.css";
+import { cx } from "../../utils/generalFunctions.utils";
 
 const PETALS = [0, 45, 90, 135];
 
-/** Logotipo «andrea.» con la flor que gira al pasar el ratón. */
-export const Logo = ({ label }: { label?: string }) => (
-  <a className="logo" href="#home" aria-label={label}>
-    <span className="bloom" aria-hidden="true">
+interface LogoProps {
+  label?: string;
+  className?: string;
+  bloomClassName?: string;
+}
+
+/** «andrea.» logo, the flower spins on hover. */
+export const Logo = ({ label, className, bloomClassName }: LogoProps) => (
+  <a
+    className={cx(
+      "group flex items-center text-[29px] font-bold leading-none tracking-[-0.075em] compact:text-[26px] tight:text-[23px] single:text-[24px]",
+      className,
+    )}
+    href="#home"
+    aria-label={label}
+  >
+    <span
+      className={cx(
+        "mr-2.5 grid h-[34px] w-[34px] rotate-[12deg] place-items-center [transition:transform_.65s] group-hover:rotate-[102deg] single:mr-1.5 single:h-[26px] single:w-[26px]",
+        bloomClassName,
+      )}
+      aria-hidden="true"
+    >
       {PETALS.map((deg) => (
-        <b key={deg} style={{ transform: `rotate(${deg}deg)` }} />
+        <b
+          key={deg}
+          className="h-[34px] w-[7px] rounded-[6px] bg-brand [grid-area:1/1] single:h-[26px] single:w-[5.5px]"
+          style={{ transform: `rotate(${deg}deg)` }}
+        />
       ))}
     </span>
-    andrea<span>.</span>
+    andrea<span className="text-pop">.</span>
   </a>
 );
