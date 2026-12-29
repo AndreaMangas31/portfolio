@@ -1,6 +1,6 @@
 import { AvatarImage } from "../../../components/ui/avatarImage.component";
 import { Icon } from "../../../components/ui/icon.component";
-import { Eyebrow, Section, SectionTitle } from "../../../components/ui/section.component";
+import { SectionLabel, Section, SectionTitle } from "../../../components/ui/section.component";
 import { SmartLink } from "../../../components/ui/smartLink.component";
 import { bodyText, gridPattern } from "../../../components/ui/styles";
 import { useReveal } from "../../../hooks/useReveal";
@@ -38,7 +38,7 @@ export const AboutSection = () => {
         />
       </div>
       <article className="single:contents">
-        <Eyebrow className="single:order-[-3]">About me</Eyebrow>
+        <SectionLabel className="single:order-[-3]">About me</SectionLabel>
         <SectionTitle
           highlight="a classroom"
           breakBefore

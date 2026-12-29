@@ -3,7 +3,7 @@ import { pageContainer } from "./styles";
 import { cx } from "../../utils/generalFunctions.utils";
 
 /** Small mono caps label with the «//» prefix. */
-export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
+export const SectionLabel = ({ children, className }: { children: ReactNode; className?: string }) => (
   <div
     className={cx(
       "flex items-center gap-[9px] font-mono text-[13px] font-normal uppercase tracking-[0.085em] text-brand single:text-[11px]",

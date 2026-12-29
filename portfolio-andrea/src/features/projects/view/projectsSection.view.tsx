@@ -1,4 +1,4 @@
-import { Eyebrow, Section, SectionTitle } from "../../../components/ui/section.component";
+import { SectionLabel, Section, SectionTitle } from "../../../components/ui/section.component";
 import { TextLink } from "../../../components/ui/textLink.component";
 import { AvatarImage } from "../../../components/ui/avatarImage.component";
 import { useReveal } from "../../../hooks/useReveal";
@@ -13,7 +13,7 @@ export const ProjectsSection = () => {
     <Section id="projects" className="bg-card" wrapClassName="flex flex-col">
       <div className="flex items-end justify-between pb-11 single:pb-[26px]" ref={headRef}>
         <div>
-          <Eyebrow>Selected projects</Eyebrow>
+          <SectionLabel>Selected projects</SectionLabel>
           <SectionTitle
             highlight="curiosity"
             className="narrow:text-[length:5.1vw] compact:text-[length:5.8vw] single:text-[length:clamp(38px,10.4vw,55px)] xxs:text-[35px]"
