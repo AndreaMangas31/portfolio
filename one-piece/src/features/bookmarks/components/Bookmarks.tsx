@@ -1,27 +1,42 @@
 import { createContext, ReactNode, useContext, useState } from "react";
 import { Bookmark } from "lucide-react";
+import type { Entry } from "../../catalog/hooks/useCatalog";
+
+type BookmarkId = `${Entry["kind"]}/${number}`;
+type JsonValue =
+  | null
+  | boolean
+  | number
+  | string
+  | JsonValue[]
+  | { [key: string]: JsonValue };
+
+function isBookmarkId(value: JsonValue): value is BookmarkId {
+  return (
+    typeof value === "string" &&
+    /^(characters|crews|fruits|ships)\/[1-9]\d*$/.test(value)
+  );
+}
 
 const key = "grandline.saved";
-function loadSaved(): string[] {
+function loadSaved(): BookmarkId[] {
   try {
-    const value: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
-    return Array.isArray(value)
-      ? value.filter((id) => typeof id === "string")
-      : [];
+    const value: JsonValue = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return Array.isArray(value) ? value.filter(isBookmarkId) : [];
   } catch {
     return [];
   }
 }
 
 const BookmarkContext = createContext<{
-  saved: string[];
-  toggle: (id: string) => void;
+  saved: BookmarkId[];
+  toggle: (id: BookmarkId) => void;
 } | null>(null);
 
 export function BookmarksProvider({ children }: { children: ReactNode }) {
   const [saved, setSaved] = useState(loadSaved);
   const [temporary, setTemporary] = useState(false);
-  const toggle = (id: string) => {
+  const toggle = (id: BookmarkId) => {
     const next = saved.includes(id)
       ? saved.filter((item) => item !== id)
       : [...saved, id];
@@ -54,7 +69,7 @@ export function useBookmarks() {
   return context;
 }
 
-export function BookmarkButton({ id }: { id: string }) {
+export function BookmarkButton({ id }: { id: BookmarkId }) {
   const { saved, toggle } = useBookmarks();
   const active = saved.includes(id);
   return (

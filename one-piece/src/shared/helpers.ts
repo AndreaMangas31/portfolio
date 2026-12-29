@@ -1,27 +1,23 @@
-const mugiwarasMap: Record<string, string> = {
-  luffy: "luffy",
-  zoro: "zoro",
-  nami: "nami",
-  usopp: "usopp",
-  sanji: "sanji",
-  chopper: "chopper",
-  robin: "robin",
-  franky: "franky",
-  brook: "brook",
-  jinbe: "jinbe",
-  zeus: "zeus",
-};
+const portraitFolders = [
+  "luffy",
+  "zoro",
+  "nami",
+  "usopp",
+  "sanji",
+  "chopper",
+  "robin",
+  "franky",
+  "brook",
+  "jinbe",
+  "zeus",
+] as const;
 
+export type PortraitFolder = (typeof portraitFolders)[number];
 export type CharacterPose = "idle" | "attack";
 
-export function getFolderName(apiName: string): string {
-  const lowerCaseName = apiName.toLowerCase();
-  for (const key of Object.keys(mugiwarasMap)) {
-    if (lowerCaseName.includes(key)) {
-      return mugiwarasMap[key];
-    }
-  }
-  return "";
+export function getFolderName(apiName: string): PortraitFolder | undefined {
+  const name = apiName.toLowerCase();
+  return portraitFolders.find((folder) => name.includes(folder));
 }
 
 export function getCharacterArtPath(
@@ -56,7 +52,7 @@ export const characterName = (name: string) =>
     .replace(/^Monkey D Luffy$/, "Monkey D. Luffy")
     .replace("Tony-Tony", "Tony Tony");
 
-export function formatBounty(bounty: string | null) {
+export function formatBounty(bounty: string | null | undefined) {
   if (!bounty) return "No bounty";
   const digits = bounty.replace(/[.,\s]/g, "");
   return /^\d+$/.test(digits)

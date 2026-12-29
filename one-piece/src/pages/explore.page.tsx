@@ -1,12 +1,17 @@
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { FRUIT_TYPES, STRAW_HAT_CREW_ID } from "../api/interfaces";
+import {
+  FRUIT_TYPES,
+  type FruitType,
+  STRAW_HAT_CREW_ID,
+} from "../api/interfaces";
 import { useBookmarks } from "../features/bookmarks/components/Bookmarks";
 import {
   entryPath,
   matches,
   normalize,
+  parseSection,
   Section,
   sections,
   useCatalog,
@@ -23,13 +28,21 @@ import { EmptyState } from "../ui/states/emptyState";
 import { ErrorState } from "../ui/states/errorState";
 import { LoadingState } from "../ui/states/loadingState";
 
-const filters: Partial<Record<Section, string[]>> = {
+type CatalogFilter =
+  | "All"
+  | "Straw Hats"
+  | "Captains"
+  | "Devil Fruit users"
+  | "Yonko crews"
+  | FruitType;
+
+const filters: Partial<Record<Section, CatalogFilter[]>> = {
   characters: ["All", "Straw Hats", "Captains", "Devil Fruit users"],
   crews: ["All", "Yonko crews"],
-  fruits: ["All", ...FRUIT_TYPES, "Clone"],
+  fruits: ["All", ...FRUIT_TYPES],
 };
 
-function included(entry: Entry, filter: string) {
+function included(entry: Entry, filter: CatalogFilter) {
   if (filter === "All") return true;
   switch (entry.kind) {
     case "fruits":
@@ -49,9 +62,7 @@ function included(entry: Entry, filter: string) {
 
 export const ExplorePage = () => {
   const [params] = useSearchParams();
-  const tab = params.get("tab");
-  const section =
-    tab && Object.hasOwnProperty.call(sections, tab) ? (tab as Section) : "all";
+  const section = parseSection(params.get("tab"));
   return <Catalog key={section} section={section} />;
 };
 
@@ -59,12 +70,12 @@ function Catalog({ section }: { section: Section }) {
   const { entries, loading, error } = useCatalog(section);
   const { saved } = useBookmarks();
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState("All");
+  const [filter, setFilter] = useState<CatalogFilter>("All");
   const term = normalize(query);
   const results = entries.filter(
     (entry) =>
       (section !== "saved" ||
-        saved.includes(entry.kind + "/" + entry.item.id)) &&
+        saved.includes(`${entry.kind}/${entry.item.id}`)) &&
       included(entry, filter) &&
       matches(entry, term)
   );

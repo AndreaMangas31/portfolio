@@ -52,7 +52,7 @@ export function CatalogDetailPage({ kind }: { kind: "fruits" | "ships" }) {
               {entry.item.crew.name}
             </Link>
           )}
-          <BookmarkButton id={kind + "/" + item.id} />
+          <BookmarkButton id={`${kind}/${item.id}`} />
         </div>
       </div>
     </article>

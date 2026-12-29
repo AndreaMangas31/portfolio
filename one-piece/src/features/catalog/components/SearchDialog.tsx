@@ -14,7 +14,8 @@ export function SearchDialog({ close }: { close: () => void }) {
     .filter((entry) => matches(entry, term))
     .slice(0, term ? 30 : 5);
   useEffect(() => {
-    const dialog = ref.current!;
+    const dialog = ref.current;
+    if (!dialog) return;
     dialog.showModal();
     return () => dialog.close();
   }, []);
@@ -55,7 +56,7 @@ export function SearchDialog({ close }: { close: () => void }) {
       <div
         className="grid max-h-[65dvh] gap-2 overflow-auto p-3"
         onClick={(e) => {
-          if ((e.target as Element).closest("a")) close();
+          if (e.target instanceof Element && e.target.closest("a")) close();
         }}
       >
         {loading && <p>Searching…</p>}

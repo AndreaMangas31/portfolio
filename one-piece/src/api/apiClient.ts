@@ -7,26 +7,32 @@ const apiClient = axios.create({
   },
 });
 
-export const isNotFound = (error: unknown) =>
-  axios.isAxiosError(error) && error.response?.status === 404;
+export function requireId(id: string | number | undefined): string | number {
+  if (id === undefined || id === "") throw new Error("Missing resource ID.");
+  return id;
+}
 
 export const getJson = async <T>(
   url: string,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig<void>
 ) => {
-  const { data } = await apiClient.get<T>(url, config);
-  return data;
+  try {
+    const { data } = await apiClient.get<T>(url, config);
+    return data;
+  } catch (error) {
+    throw error instanceof Error ? error : new Error("Could not load data.");
+  }
 };
 
 export const getList = async <T>(
   url: string,
-  config?: AxiosRequestConfig
+  config?: AxiosRequestConfig<void>
 ): Promise<T[]> => {
   try {
     const data = await getJson<T[]>(url, config);
     return data ?? [];
   } catch (error) {
-    if (isNotFound(error)) return [];
+    if (axios.isAxiosError(error) && error.response?.status === 404) return [];
     throw error;
   }
 };

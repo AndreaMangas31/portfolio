@@ -46,7 +46,7 @@ export const CrewDetailPage = () => {
             <dd className="font-bold">{formatBounty(crew.total_prime)}</dd>
           </div>
         </dl>
-        <BookmarkButton id={"crews/" + crew.id} />
+        <BookmarkButton id={`crews/${crew.id}`} />
       </header>
       <section>
         <h2 className="comic mb-5 text-4xl">Members</h2>

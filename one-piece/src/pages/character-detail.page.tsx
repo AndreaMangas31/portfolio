@@ -24,7 +24,7 @@ export const CharacterDetailPage = () => {
         error={error ?? new Error("This character could not be found.")}
       />
     );
-  const facts = [
+  const facts: [label: string, value: string | null | undefined][] = [
     ["Role", character.job],
     ["Age", character.age?.replace(/ ans?$/, "")],
     ["Height", character.size],
@@ -75,7 +75,7 @@ export const CharacterDetailPage = () => {
               "None recorded"
             )}
           </div>
-          <BookmarkButton id={"characters/" + character.id} />
+          <BookmarkButton id={`characters/${character.id}`} />
         </div>
       </div>
       <div className="grid items-start gap-6 md:grid-cols-2">

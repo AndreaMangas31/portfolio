@@ -1,10 +1,11 @@
+import type { Fruit } from "../../api/interfaces";
 import { useState } from "react";
 
 const MISSING_FRUIT_SRC = "/images/missing-fruit.png";
 
 interface FruitArtProps {
   name: string;
-  filename?: string | null;
+  filename?: Fruit["filename"];
   className?: string;
   showCaption?: boolean;
 }

@@ -1,13 +1,11 @@
-import { useQuery, UseQueryResult } from "react-query";
+import { useQuery } from "react-query";
 import { getList } from "../../../api/apiClient";
 import { apiRoute } from "../../../api/apiRoute";
 import { Character } from "../../../api/interfaces";
 
-export const useSearchCharacters = (
-  name: string
-): UseQueryResult<Character[]> => {
+export const useSearchCharacters = (name: string) => {
   const trimmed = name.trim();
-  return useQuery(
+  return useQuery<Character[], Error>(
     ["characters", "search", trimmed],
     () =>
       getList<Character>(apiRoute.characters.search, {

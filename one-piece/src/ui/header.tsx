@@ -2,13 +2,13 @@ import { Bookmark, Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useBookmarks } from "../features/bookmarks/components/Bookmarks";
-import { sections } from "../features/catalog/hooks/useCatalog";
+import { sections, parseSection } from "../features/catalog/hooks/useCatalog";
 import { SearchDialog } from "../features/catalog/components/SearchDialog";
 
 export const Header = () => {
   const { pathname } = useLocation();
   const [params] = useSearchParams();
-  const tab = params.get("tab") || "all";
+  const tab = parseSection(params.get("tab"));
   const home = pathname === "/";
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState(false);
@@ -31,7 +31,8 @@ export const Header = () => {
       setSearch(true);
     }
     function outside(event: PointerEvent) {
-      if (!nav.current?.contains(event.target as Node)) setOpen(false);
+      if (event.target instanceof Node && !nav.current?.contains(event.target))
+        setOpen(false);
     }
     document.addEventListener("keydown", keydown);
     document.addEventListener("pointerdown", outside);

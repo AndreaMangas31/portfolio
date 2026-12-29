@@ -1,14 +1,12 @@
-import { useQuery, UseQueryResult } from "react-query";
-import { getJson } from "../../../api/apiClient";
+import { useQuery } from "react-query";
+import { getJson, requireId } from "../../../api/apiClient";
 import { apiRoute } from "../../../api/apiRoute";
 import { Crew } from "../../../api/interfaces";
 
-export const useGetCrewById = (
-  id: string | undefined
-): UseQueryResult<Crew> => {
-  return useQuery(
+export const useGetCrewById = (id: string | undefined) => {
+  return useQuery<Crew, Error>(
     ["crew", id],
-    () => getJson<Crew>(apiRoute.crews.byId(id as string)),
+    () => getJson<Crew>(apiRoute.crews.byId(requireId(id))),
     { enabled: Boolean(id) }
   );
 };

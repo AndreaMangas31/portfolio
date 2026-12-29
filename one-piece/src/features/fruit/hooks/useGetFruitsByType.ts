@@ -1,7 +1,8 @@
+import type { FruitType } from "../../../api/interfaces";
 import { useMemo } from "react";
 import { useGetFruits } from "./useGetFruits";
 
-export const useGetFruitsByType = (type: string | null) => {
+export const useGetFruitsByType = (type: FruitType | null) => {
   const query = useGetFruits();
   const fruits = useMemo(() => {
     if (!type || !query.data) return [];

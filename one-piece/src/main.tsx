@@ -5,7 +5,10 @@ import "@fontsource/bangers/latin-400.css";
 import "@fontsource-variable/dm-sans";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing app root.");
+
+createRoot(root).render(
   <StrictMode>
     <App />
   </StrictMode>

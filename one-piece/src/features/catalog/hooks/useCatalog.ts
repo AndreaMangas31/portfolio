@@ -20,6 +20,14 @@ export const sections = {
   saved: "Bookmarks",
 };
 export type Section = keyof typeof sections;
+function isSection(value: string): value is Section {
+  return Object.prototype.hasOwnProperty.call(sections, value);
+}
+
+export function parseSection(value: string | null): Section {
+  return value !== null && isSection(value) ? value : "all";
+}
+
 export type Entry =
   | { kind: "characters"; item: Character }
   | { kind: "crews"; item: Crew }
@@ -46,34 +54,52 @@ export function matches({ kind, item }: Entry, term: string) {
   );
 }
 
-export function useCatalog(section: Section) {
+interface CatalogResult {
+  entries: Entry[];
+  loading: boolean;
+  error: Error | null;
+}
+
+export function useCatalog(section: Section): CatalogResult {
   const all = section === "all" || section === "saved";
-  const characters = useQuery(
+  const characters = useQuery<Character[], Error>(
     ["characters", "all"],
     () => getList<Character>(apiRoute.characters.all),
     { enabled: all || section === "characters" }
   );
-  const crews = useQuery(
+  const crews = useQuery<Crew[], Error>(
     ["crews", "all"],
     () => getList<Crew>(apiRoute.crews.all),
     { enabled: all || section === "crews" }
   );
   const fruits = useGetFruits(all || section === "fruits");
-  const ships = useQuery(
+  const ships = useQuery<Boat[], Error>(
     ["boats", "all"],
     () => getList<Boat>(apiRoute.boats.all),
     { enabled: all || section === "ships" }
   );
   const queries = { characters, crews, fruits, ships };
+  const active = all ? Object.values(queries) : [queries[section]];
   const entries: Entry[] = [];
-  const errors: unknown[] = [];
-  let loading = false;
-  for (const kind of Object.keys(queries) as (keyof typeof queries)[]) {
-    if (!all && section !== kind) continue;
-    const query = queries[kind];
-    if (query.error) errors.push(query.error);
-    loading ||= query.isLoading;
-    for (const item of query.data ?? []) entries.push({ kind, item } as Entry);
+
+  if (all || section === "characters") {
+    for (const item of characters.data ?? [])
+      entries.push({ kind: "characters", item });
   }
-  return { entries, loading, error: errors[0] };
+  if (all || section === "crews") {
+    for (const item of crews.data ?? []) entries.push({ kind: "crews", item });
+  }
+  if (all || section === "fruits") {
+    for (const item of fruits.data ?? [])
+      entries.push({ kind: "fruits", item });
+  }
+  if (all || section === "ships") {
+    for (const item of ships.data ?? []) entries.push({ kind: "ships", item });
+  }
+
+  return {
+    entries,
+    loading: active.some((query) => query.isLoading),
+    error: active.find((query) => query.error)?.error ?? null,
+  };
 }
