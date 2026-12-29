@@ -80,9 +80,11 @@ const Merge = () => (
 // rows rise in one after another once the section is seen
 const layerDelays = ["", "[animation-delay:120ms]", "[animation-delay:240ms]"];
 
+// plain list (no boxes), rows packed at the top of a taller slot than the other visuals (26cqw vs 20cqw)
+// so there's more room above the card's bottom edge
 const Layers = () => (
   <div
-    className="flex h-[20cqw] flex-col justify-between gap-[1.6cqw]"
+    className="flex h-[26cqw] flex-col justify-start gap-[2.4cqw]"
     role="img"
     aria-label="Post-quantum encryption for data in transit, passwords and storage on AWS"
   >
@@ -90,12 +92,14 @@ const Layers = () => (
       <div
         key={label}
         className={cx(
-          "flex flex-1 items-center gap-[2.4cqw] rounded-[1.6cqw] border-[0.5cqw] border-current bg-white/40 px-[3cqw] font-bold tracking-[-0.03em] group-[.seen]/cases:animate-unveil",
+          "flex items-center gap-[2.6cqw] font-medium tracking-[-0.03em] group-[.seen]/cases:animate-unveil",
           smallLabel,
           layerDelays[i],
         )}
       >
-        <Icon name="lock" className="h-[4cqw] w-[4cqw]" />
+        <span className="grid h-[6.4cqw] w-[6.4cqw] flex-none place-items-center rounded-[50%] bg-case-secure-tint text-case-secure-paint">
+          <Icon name="lock" className="h-[3.4cqw] w-[3.4cqw]" />
+        </span>
         {label}
       </div>
     ))}
