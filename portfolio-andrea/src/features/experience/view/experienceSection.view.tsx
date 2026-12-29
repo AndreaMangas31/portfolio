@@ -12,7 +12,7 @@ import { bodyText } from "../../../components/ui/styles";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { fadeUpEnter } from "../../../utils/motion.utils";
 import { AsdPosts } from "../components/asdPosts.component";
-import { NO_JOB_QUOTE, jobs } from "../services/data";
+import { DEFAULT_EXPERIENCE_QUOTE, jobs } from "../services/data";
 
 export const ExperienceSection = () => {
   const [quote, setQuote] = useState(jobs[0].quote);
@@ -68,7 +68,7 @@ export const ExperienceSection = () => {
           <Accordion
             items={items}
             onChange={(open) => {
-              setQuote(open === null ? NO_JOB_QUOTE : jobs[open].quote);
+              setQuote(open === null ? DEFAULT_EXPERIENCE_QUOTE : jobs[open].quote);
               if (open !== null) fadeUpEnter(speechRef.current);
             }}
           />

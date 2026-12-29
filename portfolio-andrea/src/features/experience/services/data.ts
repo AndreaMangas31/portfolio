@@ -91,7 +91,7 @@ export const jobs: Job[] = [
   },
 ];
 
-export const NO_JOB_QUOTE = "Pick a team to hear what I worked on.";
+export const DEFAULT_EXPERIENCE_QUOTE = "Pick a team to hear what I worked on.";
 
 /** Career detail tabs, in order. */
 export const careerChapters = [
