@@ -14,6 +14,7 @@ export const navItems: NavItem[] = [
   { href: "#work", label: "Experience" },
   { href: "#leadership", label: "How I lead", highlight: true },
   { href: "#impact", label: "Impact" },
+  { href: "#agents", label: "AI agents" },
   { href: "#skills", label: "Skills" },
   { href: "#interests", label: "Interests" },
   { href: "#contact", label: "Contact", mobileOnly: true },
