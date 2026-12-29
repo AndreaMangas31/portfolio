@@ -58,7 +58,7 @@ const pages: Record<string, DetailPage> = {
       {
         title: "Further study",
         paragraphs: [
-          "I’m currently studying Elements of AI with the University of Helsinki and MinnaLearn. I’m also doing an MBA at EAE Business School (in progress), to keep growing as a leader. Before university I studied the technological baccalaureate at IES Laietània in Badalona (2016–2018).",
+          "I completed Elements of AI with the University of Helsinki and MinnaLearn. I’m also doing an MBA at EAE Business School (in progress), to keep growing as a leader. Before university I studied the technological baccalaureate at IES Laietània in Badalona (2016–2018).",
         ],
       },
     ],
@@ -69,7 +69,7 @@ const pages: Record<string, DetailPage> = {
     links: [
       { label: "Final degree project", href: tfgThesisUrl },
       { label: "Degree programme", href: DEGREE_URL },
-      { label: "Elements of AI", href: "https://course.elementsofai.com/es/" },
+      { label: "Elements of AI certificate", href: "https://certificates.mooc.fi/validate/37utp18q7zz" },
       { label: "Game overview", href: "/projects/math-game" },
       { label: "Teaching", href: "/experience/teaching" },
     ],
