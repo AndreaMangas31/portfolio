@@ -11,14 +11,14 @@ interface SkillBarProps {
 /** Self-assessment bar. Fills in when a parent `group` gets `.seen`. */
 export const SkillBar = ({ name, value, index = 0 }: SkillBarProps) => (
   <div
-    className="mt-[17px] text-[16px] tracking-[-0.025em] single:mt-3.5 single:text-[15px]"
+    className="flex flex-col gap-[7px] pt-[17px] text-[16px] tracking-[-0.025em] single:pt-3.5 single:text-[15px]"
     style={{ "--v": `${value}%`, "--n": index } as CSSProperties}
   >
     <div className="flex items-center justify-between gap-3">
       {name}
       <small className="font-[Mono] text-[13px] font-normal leading-[normal] text-brand">{value}%</small>
     </div>
-    <div className="mt-[7px] h-1.5 rounded-md bg-line" aria-hidden="true">
+    <div className="h-1.5 rounded-md bg-line" aria-hidden="true">
       <b className="block h-full w-[var(--v)] origin-left rounded-md bg-brand group-[.seen]:animate-grow-bar" />
     </div>
   </div>

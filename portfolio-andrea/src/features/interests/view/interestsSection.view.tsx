@@ -11,7 +11,7 @@ import { personalInterests } from "../../projects/services/data";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const star = "absolute font-[Arial] font-normal leading-none text-[#fff4c0] [text-shadow:0_3px_#d39150]";
-const story = "mt-3 text-[19px] leading-[1.6] tracking-[-0.025em] text-soft tablet:text-[17px] single:text-[17px]";
+const story = "pt-3 text-[19px] leading-[1.6] tracking-[-0.025em] text-soft tablet:text-[17px] single:text-[17px]";
 
 export const InterestsSection = () => {
   const [active, setActive] = useState(0);
@@ -59,7 +59,7 @@ export const InterestsSection = () => {
           What
         </SectionTitle>
         <div
-          className="my-8 flex flex-wrap gap-2.5 tablet:my-[22px] tablet:gap-[7px] single:m-0 single:gap-2"
+          className="flex flex-wrap gap-2.5 py-8 tablet:gap-[7px] tablet:py-[22px] single:p-0 single:gap-2"
           role="group"
           aria-label="Explore interests"
         >
@@ -85,8 +85,8 @@ export const InterestsSection = () => {
           </div>
           <p className={story}>{interest.story}</p>
           {/* old portfolio text under the story */}
-          <p className={cx(story, "mt-2.5 text-[16px] leading-[1.6] tablet:text-[16px] single:text-[15px]")}>{interest.description}</p>
-          <TextLink className="mt-5" href={interest.related.href}>
+          <p className={cx(story, "pt-2.5 text-[16px] leading-[1.6] tablet:text-[16px] single:text-[15px]")}>{interest.description}</p>
+          <TextLink className="pt-5" href={interest.related.href}>
             {interest.related.label} ↗
           </TextLink>
         </div>
