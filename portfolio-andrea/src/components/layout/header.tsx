@@ -5,7 +5,7 @@ import { cx } from "../../utils/generalFunctions.utils";
 import { IconButton, LinkButton } from "../ui/button.component";
 import { MotionToggle } from "../ui/motionToggle.component";
 import { ThemeToggle } from "../ui/themeToggle.component";
-import { transitionBase, wrap } from "../ui/styles";
+import { interactive, transitionBase, wrap } from "../ui/styles";
 import { Logo } from "./logo";
 
 const navClasses = cx(
@@ -15,7 +15,7 @@ const navClasses = cx(
   // mobile: dropdown under the bar
   "single:absolute single:top-[66px] single:hidden single:w-full single:border-b single:border-b-line single:bg-paper single:px-[5.5%] single:pb-[22px] single:pt-3 single:shadow-[0_13px_15px_#17281f0a]",
 );
-const linkClasses = cx(transitionBase, "relative font-bold tracking-[-0.025em] hover:text-brand single:py-3 single:text-[18px]");
+const linkClasses = cx(interactive, transitionBase, "relative font-bold tracking-[-0.025em] hover:text-brand single:py-3 single:text-[18px]");
 // little dot under the current section
 const activeClasses =
   "text-brand after:absolute after:-bottom-[7px] after:left-[48%] after:h-[5px] after:w-[5px] after:rounded-full after:bg-brand after:content-[''] single:after:hidden";

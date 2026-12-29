@@ -1,6 +1,6 @@
 import { AnchorHTMLAttributes, ButtonHTMLAttributes, forwardRef } from "react";
 import { Glyph, Icon, IconName } from "./icon.component";
-import { transitionBase } from "./styles";
+import { interactive, transitionBase } from "./styles";
 import { cx, externalProps } from "../../utils/generalFunctions.utils";
 
 type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement>;
@@ -35,6 +35,7 @@ export const LinkButton = ({
     {...externalProps(href)}
     {...rest}
     className={cx(
+      interactive,
       transitionBase,
       "inline-flex items-center rounded-[50px] bg-ink font-bold tracking-[-0.025em] text-contrast hover:-translate-y-0.5 hover:bg-brand",
       buttonSizes[size].button,
@@ -45,7 +46,7 @@ export const LinkButton = ({
   </a>
 );
 
-const iconBox = cx(transitionBase, "inline-flex h-[22px] w-[22px] flex-none items-center justify-center");
+const iconBox = cx(interactive, transitionBase, "inline-flex h-[22px] w-[22px] flex-none items-center justify-center");
 
 interface IconLinkProps extends AnchorProps {
   icon: IconName;
@@ -79,7 +80,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(({ icon
     {...rest}
     className={cx(iconBox, className)}
   >
-    <Glyph name={icon} className="h-full w-full" />
+    <Glyph name={icon} />
   </button>
 ));
 IconButton.displayName = "IconButton";

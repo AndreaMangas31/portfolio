@@ -7,7 +7,7 @@ export const Eyebrow = ({ children, className }: { children: ReactNode; classNam
   <div
     className={cx(
       "flex items-center gap-[9px] font-mono text-[13px] font-normal uppercase tracking-[0.085em] text-brand single:text-[11px]",
-      "before:mr-0.5 before:text-[16px] before:tracking-[-0.12em] before:text-pop before:content-['//']",
+      "before:pr-0.5 before:text-[16px] before:tracking-[-0.12em] before:text-pop before:content-['//']",
       className,
     )}
   >
@@ -27,8 +27,9 @@ interface SectionTitleProps {
 export const SectionTitle = ({ children, highlight, breakBefore, className }: SectionTitleProps) => (
   <h2
     className={cx(
-      "ml-[-0.044em] mt-[17px] text-[length:clamp(50px,5vw,76px)] font-bold leading-[1.03] tracking-[-0.07em]",
-      "single:mt-3 single:text-[length:clamp(38px,10.4vw,55px)]",
+      // relative/left + pt instead of margins: same spot, no margin
+      "relative left-[-0.044em] pt-[17px] text-[length:clamp(50px,5vw,76px)] font-bold leading-[1.03] tracking-[-0.07em]",
+      "single:pt-3 single:text-[length:clamp(38px,10.4vw,55px)]",
       className,
     )}
   >

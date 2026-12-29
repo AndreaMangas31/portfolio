@@ -1,3 +1,4 @@
+import { interactive } from "../ui/styles";
 import { cx } from "../../utils/generalFunctions.utils";
 
 const PETALS = [0, 45, 90, 135];
@@ -12,7 +13,8 @@ interface LogoProps {
 export const Logo = ({ label, className, bloomClassName }: LogoProps) => (
   <a
     className={cx(
-      "group flex items-center text-[29px] font-bold leading-none tracking-[-0.075em] compact:text-[26px] tight:text-[23px] single:text-[24px]",
+      interactive,
+      "group flex items-center gap-2.5 single:gap-1.5 text-[29px] font-bold leading-none tracking-[-0.075em] compact:text-[26px] tight:text-[23px] single:text-[24px]",
       className,
     )}
     href="#home"
@@ -20,7 +22,7 @@ export const Logo = ({ label, className, bloomClassName }: LogoProps) => (
   >
     <span
       className={cx(
-        "mr-2.5 grid h-[34px] w-[34px] rotate-[12deg] place-items-center [transition:transform_.65s] group-hover:rotate-[102deg] single:mr-1.5 single:h-[26px] single:w-[26px]",
+        "grid h-[34px] w-[34px] rotate-[12deg] place-items-center [transition:transform_.65s] group-hover:rotate-[102deg] single:h-[26px] single:w-[26px]",
         bloomClassName,
       )}
       aria-hidden="true"
@@ -33,6 +35,9 @@ export const Logo = ({ label, className, bloomClassName }: LogoProps) => (
         />
       ))}
     </span>
-    andrea<span className="text-pop">.</span>
+    {/* font:inherit so old global span styles can't touch it */}
+    <span className="[font:inherit]">
+      andrea<span className="text-pop">.</span>
+    </span>
   </a>
 );

@@ -1,5 +1,6 @@
 import { ImgHTMLAttributes } from "react";
 import { AvatarName, avatars } from "../../assets/avatars/avatars";
+import { cx } from "../../utils/generalFunctions.utils";
 
 interface AvatarImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> {
   name: AvatarName;
@@ -8,7 +9,7 @@ interface AvatarImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "sr
 }
 
 /** Portrait <img> with real size, async decoding and optional lazy. */
-export const AvatarImage = ({ name, lazy = true, alt, ...rest }: AvatarImageProps) => {
+export const AvatarImage = ({ name, lazy = true, alt, className, ...rest }: AvatarImageProps) => {
   const image = avatars[name];
   return (
     <img
@@ -19,6 +20,7 @@ export const AvatarImage = ({ name, lazy = true, alt, ...rest }: AvatarImageProp
       loading={lazy ? "lazy" : "eager"}
       decoding="async"
       {...rest}
+      className={cx("w-full", className)}
     />
   );
 };
