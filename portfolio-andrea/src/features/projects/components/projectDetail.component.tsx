@@ -5,8 +5,8 @@ import { useCloseDetail } from "../../../hooks/useCloseDetail";
 import { personalProjects } from "../services/data";
 import { DetailActions } from "./detailActions.component";
 import { cx } from "../../../utils/generalFunctions.utils";
-import { PosterArt } from "./posters.component";
-import { posterBox, posterClasses } from "./posters.styles";
+import { ProjectCover } from "./projectCover.component";
+import { projectCoverBox, projectCoverClasses } from "./projectCover.styles";
 
 /** Project detail at /projects/:slug. */
 export const ProjectDetail = () => {
@@ -21,10 +21,10 @@ export const ProjectDetail = () => {
   return (
     <DetailDialog onClose={close} labelledBy="modalHeading">
       <div
-        className={cx(posterBox, posterClasses[project.poster], "float-left max-h-[34vh] min-h-[145px] w-full rounded-none single:rounded-none")}
+        className={cx(projectCoverBox, projectCoverClasses[project.poster], "float-left max-h-[34vh] min-h-[145px] w-full rounded-none single:rounded-none")}
         aria-hidden="true"
       >
-        <PosterArt kind={project.poster} live />
+        <ProjectCover kind={project.poster} live />
       </div>
       <DetailInfo>
         <div className="pb-2 font-mono text-[13px] font-normal leading-[normal] text-brand">{project.period}</div>

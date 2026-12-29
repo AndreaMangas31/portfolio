@@ -16,7 +16,7 @@ export interface ProjectExperience extends Card {
 }
 
 /** CSS poster art per project. */
-export type PosterKind = "voice" | "trend" | "pirate" | "math";
+export type ProjectCoverKind = "voice" | "trend" | "pirate" | "math";
 
 /** Detail link: "/route", "#anchor" or external URL. */
 export interface DetailLink {
@@ -42,7 +42,7 @@ export interface PersonalProject extends Card {
   /** New summary (CV 2026). `description` keeps the old portfolio text. */
   summary: string;
   stack: string[];
-  poster: PosterKind;
+  poster: ProjectCoverKind;
   /** Real screenshot shown on card hover/focus. */
   preview: PreviewImage;
   links: DetailLink[];

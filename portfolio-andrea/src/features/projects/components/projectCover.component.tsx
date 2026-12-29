@@ -1,5 +1,5 @@
 import { CSSProperties } from "react";
-import { PosterKind } from "../services/interfaces";
+import { ProjectCoverKind } from "../services/interfaces";
 import { cx } from "../../../utils/generalFunctions.utils";
 
 // same formulas as the prototype
@@ -119,7 +119,7 @@ const MathPoster = () => (
   </>
 );
 
-const art: Record<PosterKind, (props: ArtProps) => JSX.Element> = {
+const art: Record<ProjectCoverKind, (props: ArtProps) => JSX.Element> = {
   voice: VoicePoster,
   trend: TrendPoster,
   pirate: PiratePoster,
@@ -127,7 +127,7 @@ const art: Record<PosterKind, (props: ArtProps) => JSX.Element> = {
 };
 
 /** Decorative css art for a project poster. */
-export const PosterArt = ({ kind, live }: { kind: PosterKind } & ArtProps) => {
+export const ProjectCover = ({ kind, live }: { kind: ProjectCoverKind } & ArtProps) => {
   const Art = art[kind];
   return <Art live={live} />;
 };

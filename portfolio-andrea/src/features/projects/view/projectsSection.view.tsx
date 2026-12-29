@@ -4,8 +4,8 @@ import { AvatarImage } from "../../../components/ui/avatarImage.component";
 import { useReveal } from "../../../hooks/useReveal";
 import { personalProjects } from "../services/data";
 import { ProjectCard } from "../components/projectCard.component";
-import { PosterArt } from "../components/posters.component";
-import { posterClasses } from "../components/posters.styles";
+import { ProjectCover } from "../components/projectCover.component";
+import { projectCoverClasses } from "../components/projectCover.styles";
 
 export const ProjectsSection = () => {
   const headRef = useReveal<HTMLDivElement>();
@@ -36,8 +36,8 @@ export const ProjectsSection = () => {
             title={project.name.replace(" (TFG)", "")}
             subtitle={project.subtitle}
             href={`/projects/${project.slug}`}
-            posterClassName={posterClasses[project.poster]}
-            poster={<PosterArt kind={project.poster} />}
+            projectCoverClassName={projectCoverClasses[project.poster]}
+            poster={<ProjectCover kind={project.poster} />}
             previewImage={project.preview}
             revealDelay={index % 2 ? 90 : 0}
           />

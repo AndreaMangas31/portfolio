@@ -4,15 +4,15 @@ import { Icon } from "../../../components/ui/icon.component";
 import { useReveal } from "../../../hooks/useReveal";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { PreviewImage } from "../services/interfaces";
-import { posterBox } from "./posters.styles";
+import { projectCoverBox } from "./projectCover.styles";
 
 interface ProjectCardProps {
   title: string;
   subtitle: string;
   /** Detail route. */
   href: string;
-  /** Poster background classes (see posterClasses). */
-  posterClassName: string;
+  /** Poster background classes (see projectCoverClasses). */
+  projectCoverClassName: string;
   /** Decorative poster art. */
   poster: ReactNode;
   /**
@@ -24,13 +24,13 @@ interface ProjectCardProps {
   revealDelay?: number;
 }
 
-export const ProjectCard = ({ title, subtitle, href, posterClassName, poster, previewImage, revealDelay = 0 }: ProjectCardProps) => {
+export const ProjectCard = ({ title, subtitle, href, projectCoverClassName, poster, previewImage, revealDelay = 0 }: ProjectCardProps) => {
   const ref = useReveal<HTMLAnchorElement>({ delay: revealDelay });
   return (
     <SmartLink ref={ref} href={href} className="group flex min-w-0 flex-col gap-[19px] text-left single:gap-[13px]">
       <div
         // hover zooms every layer of the poster a little
-        className={cx(posterBox, posterClassName, "[&>*]:transition-[scale] [&>*]:duration-[450ms] [&>*]:ease-[cubic-bezier(.2,.82,.22,1)] group-hover:[&>*]:[scale:1.05]")}
+        className={cx(projectCoverBox, projectCoverClassName, "[&>*]:transition-[scale] [&>*]:duration-[450ms] [&>*]:ease-[cubic-bezier(.2,.82,.22,1)] group-hover:[&>*]:[scale:1.05]")}
         aria-hidden="true"
       >
         {poster}
