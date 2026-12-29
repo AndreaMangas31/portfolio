@@ -15,7 +15,7 @@ export const Footer = () => (
     <Logo
       label="Andrea Mangas, back to top"
       className="gap-[14px] hover:text-brand single:text-[20px]"
-      bloomClassName="single:hidden"
+      markClassName="single:hidden"
     />
     <div className="flex items-center gap-[30px] single:gap-4">
       <a href={site.github} target="_blank" rel="noopener noreferrer" className={link}>

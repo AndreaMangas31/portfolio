@@ -1,6 +1,7 @@
 // Every icon in the site: lucide, plus CustomIcon for brand logos. IconSvg = bare svg, Icon = svg inside a span.
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   BriefcaseBusiness,
@@ -10,17 +11,20 @@ import {
   Gamepad2,
   GitPullRequest,
   Layers,
+  Mail,
   Maximize,
   Menu,
   MessageCircleMore,
   Moon,
   Pause,
   Play,
+  Radar,
   Check,
   Plus,
   Sun,
   Terminal,
   X,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { cx } from "../../utils/generalFunctions.utils";
@@ -46,6 +50,10 @@ const lucide = {
   plus: Plus,
   talk: MessageCircleMore,
   pull: GitPullRequest,
+  right: ArrowRight,
+  bolt: Zap,
+  radar: Radar,
+  mail: Mail,
   calendar: CalendarCheck,
   check: Check,
 } satisfies Record<string, LucideIcon>;

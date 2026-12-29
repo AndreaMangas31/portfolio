@@ -9,6 +9,7 @@ export default {
         ink: "var(--ink)",
         soft: "var(--soft)",
         brand: "var(--green)",
+        "logo-dot": "var(--logo-dot)",
         pop: "var(--pop)",
         line: "var(--line)",
         paper: "var(--paper)",
@@ -141,6 +142,21 @@ export default {
         "case-ship-paint": "#ffe1c9",
         "case-unify-tint": "#473680",
         "case-unify-paint": "#e5e0ff",
+
+        // agents section (fixed pastel art, same in light and dark)
+        "agent-selected": "#15352b",
+        "agent-selected-arrow": "#b3f0c6",
+        "agent-panel-ink": "#192725",
+        "agent-panel-soft": "#374445",
+        "agent-panel-glow": "#ffffffaa",
+        "agent-zeus-bg": "#ffebc4",
+        "agent-zeus-shadow": "#a85606",
+        "agent-thor-bg": "#e4dfff",
+        "agent-thor-shadow": "#59469a",
+        "agent-argos-bg": "#cef3e3",
+        "agent-argos-shadow": "#267052",
+        "agent-ares-bg": "#ffded2",
+        "agent-ares-shadow": "#9e3b2b",
       },
       // design breakpoints (max-width, like the original css). Order matters: later ones win.
       screens: {
@@ -179,6 +195,7 @@ export default {
         branch: "branch 1.2s 0.15s backwards",
         "grow-bar": "grow 0.85s cubic-bezier(0.15, 0.83, 0.3, 1) calc(45ms * var(--n)) backwards",
         unveil: "unveil 0.4s ease-out",
+        "logo-float": "logoFloat 3.2s ease-in-out infinite",
       },
       keyframes: {
         write: { from: { clipPath: "inset(0 100% 0 0)" }, to: { clipPath: "inset(0)" } },
@@ -192,6 +209,7 @@ export default {
         grow: { from: { transform: "scaleX(0)" } },
         branch: { from: { strokeDasharray: "0 700" }, to: { strokeDasharray: "700 700" } },
         unveil: { from: { opacity: "0", translate: "0 9px" } },
+        logoFloat: { "50%": { transform: "translateY(-10px)" } },
       },
     },
   },
