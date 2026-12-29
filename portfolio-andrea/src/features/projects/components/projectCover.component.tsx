@@ -91,34 +91,14 @@ const TrendPoster = ({ live }: ArtProps) => (
   </div>
 );
 
-const tile = "grid place-items-center rounded-[3cqw] font-dm font-bold tracking-[-0.08em]";
-const tiles = [
-  { t: "2", c: "w-[15%] aspect-[0.86] bg-poster-math-tile text-[length:10cqw] text-poster-math-ink shadow-[0_1.3cqw_theme(colors.poster-math-tile-edge),0_2cqw_3cqw_theme(colors.poster-math-shadow),inset_0_0.5cqw_0.8cqw_white] [transform:rotate(-11deg)_translateY(-18%)]" },
-  { t: "+", c: "w-[9%] aspect-[0.86] text-[length:8cqw] text-poster-math-sign [transform:rotate(0)]" },
-  { t: "3", c: "w-[15%] aspect-[0.86] bg-poster-math-tile-green text-[length:10cqw] text-poster-math-ink shadow-[0_1.3cqw_theme(colors.poster-math-tile-green-edge),0_2cqw_3cqw_theme(colors.poster-math-shadow)] [transform:translateY(10%)_rotate(9deg)]" },
-  { t: "=", c: "w-[9%] aspect-[0.86] text-[length:8cqw] text-poster-math-sign [transform:rotate(0)]" },
-  { t: "?", c: "w-[15%] aspect-[0.86] bg-poster-math-tile-lilac text-[length:10cqw] text-poster-math-lilac-ink shadow-[0_1.3cqw_theme(colors.poster-math-lilac-edge),0_2cqw_3cqw_theme(colors.poster-math-shadow)] [transform:rotate(12deg)_translateY(-27%)]" },
-];
-
-const MathPoster = () => (
-  <>
-    {tiles.map(({ t, c }) => (
-      <div key={t} className={cx(tile, c, "leading-none")}>
-        {t}
-      </div>
-    ))}
-  </>
-);
-
-const art: Record<Exclude<ProjectCoverKind, "image">, (props: ArtProps) => JSX.Element> = {
+const art: Partial<Record<ProjectCoverKind, (props: ArtProps) => JSX.Element>> = {
   voice: VoicePoster,
   trend: TrendPoster,
-  math: MathPoster,
 };
 
 /** Decorative css art for a project cover. */
 export const ProjectCover = ({ kind, live }: { kind: ProjectCoverKind } & ArtProps) => {
-  const Art = kind === "image" ? null : art[kind];
+  const Art = art[kind];
   if (!Art) return null;
   return <Art live={live} />;
 };

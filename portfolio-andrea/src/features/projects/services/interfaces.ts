@@ -16,7 +16,7 @@ export interface ProjectExperience extends Card {
 }
 
 /** Cover art per project: css art, or "image" for a picture (see `cover`). */
-export type ProjectCoverKind = "voice" | "trend" | "math" | "image";
+export type ProjectCoverKind = "voice" | "trend" | "image";
 
 /** Detail link: "/route", "#anchor" or external URL. */
 export interface DetailLink {
