@@ -1,8 +1,10 @@
 import { Navigate, useLocation } from "react-router-dom";
-import "../details.css";
 import { AvatarImage } from "../../../components/ui/avatarImage.component";
-import { DetailDialog } from "../../../components/ui/detailDialog.component";
+import { DetailDialog, DetailInfo, DetailTitle, dialogImage } from "../../../components/ui/detailDialog.component";
 import { SmartLink } from "../../../components/ui/smartLink.component";
+import { pill } from "../../../components/ui/styles";
+import { Tags } from "../../../components/ui/tags.component";
+import { cx } from "../../../utils/generalFunctions.utils";
 import { useCloseDetail } from "../../../hooks/useCloseDetail";
 import { AsdPosts } from "../../experience/components/asdPosts.component";
 import { asdPosts, careerChapters, careerPages } from "../../experience/services/data";
@@ -12,10 +14,18 @@ import { DetailFigure } from "../services/interfaces";
 
 const Figure = ({ figure }: { figure: DetailFigure }) => {
   const image = (
-    <img src={figure.src} width={figure.width} height={figure.height} alt={figure.alt} loading="lazy" decoding="async" />
+    <img
+      className={cx(dialogImage, "h-auto rounded-2xl border border-line")}
+      src={figure.src}
+      width={figure.width}
+      height={figure.height}
+      alt={figure.alt}
+      loading="lazy"
+      decoding="async"
+    />
   );
   return (
-    <figure className="shot">
+    <figure className="mt-6">
       {figure.href ? (
         <a href={figure.href} target="_blank" rel="noopener noreferrer">
           {image}
@@ -27,7 +37,7 @@ const Figure = ({ figure }: { figure: DetailFigure }) => {
   );
 };
 
-/** Ficha de página (/experience, /experience/:role, /multimedia-engineering, /coding-design, /toolkit). */
+/** Page detail (/experience, /experience/:role, /multimedia-engineering, /coding-design, /toolkit). */
 export const PageDetail = () => {
   const { pathname } = useLocation();
   const close = useCloseDetail();
@@ -38,51 +48,72 @@ export const PageDetail = () => {
 
   return (
     <DetailDialog key={key} onClose={close} labelledBy="modalHeading">
-      <div className="scene">
-        <span>{page.scene}</span>
-        <AvatarImage name={page.avatar} alt="" lazy={false} />
+      <div className="relative float-left flex h-[180px] w-full items-center justify-around overflow-hidden bg-wash single:h-[122px]">
+        <span className="absolute left-[9%] rotate-[-7deg] font-pen text-[36px] font-normal leading-[normal] text-brand single:left-[6%] single:max-w-[39%] single:text-[24px] single:leading-none tiny:text-[20px]">
+          {page.scene}
+        </span>
+        <AvatarImage
+          name={page.avatar}
+          alt=""
+          lazy={false}
+          className="absolute right-[7%] top-0 max-h-[85dvh] w-[221px] object-contain object-[center_bottom] single:right-[9%] single:w-[146px] tiny:right-[1%]"
+        />
       </div>
-      <div className="info">
+      <DetailInfo>
         {isCareer && (
-          <div className="links" role="navigation" aria-label="Career chapters">
+          <div className="mb-6 flex flex-wrap items-center gap-1.5" role="navigation" aria-label="Career chapters">
             {careerChapters.map((chapter) => (
-              <SmartLink key={chapter.href} href={chapter.href} aria-current={chapter.href === pathname ? "page" : undefined}>
+              <SmartLink
+                key={chapter.href}
+                href={chapter.href}
+                aria-current={chapter.href === pathname ? "page" : undefined}
+                className={cx(
+                  pill,
+                  "px-[11px] py-1.5 text-[14px] font-bold hover:bg-ink hover:text-contrast aria-[current=page]:bg-ink aria-[current=page]:text-contrast single:text-[13px]",
+                )}
+              >
                 {chapter.label}
               </SmartLink>
             ))}
           </div>
         )}
-        <h2 id="modalHeading">{page.title}</h2>
+        <DetailTitle id="modalHeading">{page.title}</DetailTitle>
         <p>{page.description}</p>
         {page.intro?.map((text) => (
           <p key={text}>{text}</p>
         ))}
-        {page.facts && <div className="tags facts">{page.facts.join(" · ")}</div>}
+        {page.facts && <Tags items={page.facts} className="mt-[18px]" />}
         {page.blocks.map((block) => (
-          <div key={block.title} className="block">
-            <h3>{block.title}</h3>
-            {block.meta && <div className="tags">{block.meta}</div>}
+          <div key={block.title}>
+            <h3 className="mb-2 mt-7 text-[23px] leading-[1.15] tracking-[-0.05em] single:text-[20px]">{block.title}</h3>
+            {block.meta && <Tags items={[block.meta]} className="mb-2 mt-1" />}
             {block.paragraphs?.filter(Boolean).map((text) => (
               <p key={text}>{text}</p>
             ))}
             {block.bullets && (
-              <ul>
-                {block.bullets.map((text) => (
-                  <li key={text}>{text}</li>
+              <ul className="mt-2.5 list-disc pl-[1.1em] text-soft">
+                {block.bullets.map((text, index) => (
+                  <li
+                    key={text}
+                    className={cx("text-[17px] leading-[1.55] tracking-[-0.015em] marker:text-brand single:text-[15px]", index > 0 && "mt-1.5")}
+                  >
+                    {text}
+                  </li>
                 ))}
               </ul>
             )}
           </div>
         ))}
-        {page.posts && <AsdPosts />}
+        {page.posts && <AsdPosts className="mt-6" />}
         {page.figures?.map((figure) => (
           <Figure key={figure.src} figure={figure} />
         ))}
         {page.posts && (
-          <div className="postThumbs">
+          <div className="mt-4 grid grid-cols-3 gap-2.5">
             {asdPosts.map((post, index) => (
               <a key={post.href} href={post.href} target="_blank" rel="noopener noreferrer">
                 <img
+                  className={cx(dialogImage, "aspect-[16/10] h-full rounded-xl border border-line object-cover")}
                   src={post.thumbnail.src}
                   width={post.thumbnail.width}
                   height={post.thumbnail.height}
@@ -95,7 +126,7 @@ export const PageDetail = () => {
           </div>
         )}
         <DetailActions links={page.links} />
-      </div>
+      </DetailInfo>
     </DetailDialog>
   );
 };
