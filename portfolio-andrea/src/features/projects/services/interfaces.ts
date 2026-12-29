@@ -15,8 +15,8 @@ export interface ProjectExperience extends Card {
   period: string;
 }
 
-/** CSS poster art per project. */
-export type ProjectCoverKind = "voice" | "trend" | "pirate" | "math";
+/** Cover art per project: css art, or "image" for a picture (see `cover`). */
+export type ProjectCoverKind = "voice" | "trend" | "math" | "image";
 
 /** Detail link: "/route", "#anchor" or external URL. */
 export interface DetailLink {
@@ -43,6 +43,8 @@ export interface PersonalProject extends Card {
   summary: string;
   stack: string[];
   poster: ProjectCoverKind;
+  /** Picture cover (when poster is "image"). Decorative, so alt is "". */
+  cover?: PreviewImage;
   /** Real screenshot shown on card hover/focus. */
   preview: PreviewImage;
   links: DetailLink[];

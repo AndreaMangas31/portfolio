@@ -4,7 +4,7 @@ import { AvatarImage } from "../../../components/ui/avatarImage.component";
 import { useReveal } from "../../../hooks/useReveal";
 import { personalProjects } from "../services/data";
 import { ProjectCard } from "../components/projectCard.component";
-import { ProjectCover } from "../components/projectCover.component";
+import { ProjectCover, ProjectCoverImage } from "../components/projectCover.component";
 import { projectCoverClasses } from "../components/projectCover.styles";
 
 export const ProjectsSection = () => {
@@ -37,7 +37,7 @@ export const ProjectsSection = () => {
             subtitle={project.subtitle}
             href={`/projects/${project.slug}`}
             projectCoverClassName={projectCoverClasses[project.poster]}
-            poster={<ProjectCover kind={project.poster} />}
+            poster={project.cover ? <ProjectCoverImage cover={project.cover} /> : <ProjectCover kind={project.poster} />}
             previewImage={project.preview}
             revealDelay={index % 2 ? 90 : 0}
           />

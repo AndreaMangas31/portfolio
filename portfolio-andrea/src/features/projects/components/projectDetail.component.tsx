@@ -5,7 +5,7 @@ import { useCloseDetail } from "../../../hooks/useCloseDetail";
 import { personalProjects } from "../services/data";
 import { DetailActions } from "./detailActions.component";
 import { cx } from "../../../utils/generalFunctions.utils";
-import { ProjectCover } from "./projectCover.component";
+import { ProjectCover, ProjectCoverImage } from "./projectCover.component";
 import { projectCoverBox, projectCoverClasses } from "./projectCover.styles";
 
 /** Project detail at /projects/:slug. */
@@ -24,7 +24,7 @@ export const ProjectDetail = () => {
         className={cx(projectCoverBox, projectCoverClasses[project.poster], "float-left max-h-[34vh] min-h-[145px] w-full rounded-none single:rounded-none")}
         aria-hidden="true"
       >
-        <ProjectCover kind={project.poster} live />
+        {project.cover ? <ProjectCoverImage cover={project.cover} /> : <ProjectCover kind={project.poster} live />}
       </div>
       <DetailInfo>
         <div className="pb-2 font-mono text-[13px] font-normal leading-[normal] text-brand">{project.period}</div>

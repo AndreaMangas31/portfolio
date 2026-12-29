@@ -1,5 +1,5 @@
 import { CSSProperties } from "react";
-import { ProjectCoverKind } from "../services/interfaces";
+import { PreviewImage, ProjectCoverKind } from "../services/interfaces";
 import { cx } from "../../../utils/generalFunctions.utils";
 
 // same formulas as the prototype
@@ -90,16 +90,6 @@ const TrendPoster = ({ live }: ArtProps) => (
   </div>
 );
 
-const PiratePoster = () => (
-  <>
-    <div className="absolute aspect-square w-[47%] rounded-[50%] border border-dashed border-white-53 shadow-[0_0_0_3cqw_theme(colors.white-7),0_0_0_12cqw_theme(colors.white-7)]" />
-    <div className="relative h-[34%] w-[56%] translate-y-[40%] rotate-[-12deg] rounded-[50%] bg-[image:repeating-radial-gradient(ellipse,theme(colors.poster-pirate-hat-1)_0_0.65cqw,theme(colors.poster-pirate-hat-2)_0.8cqw_1cqw)] shadow-[0_1.4cqw_0_theme(colors.poster-pirate-hat-edge),0_4cqw_4cqw_theme(colors.poster-pirate-shadow)]">
-      <div className="absolute bottom-[30%] left-[19.5%] h-[127%] w-[61%] rounded-[50%_50%_48%_48%/70%_70%_27%_27%] border-b-[length:5.7cqw] border-b-poster-pirate-band bg-[image:radial-gradient(ellipse_at_30%_10%,theme(colors.poster-pirate-shine),transparent_55%),repeating-radial-gradient(ellipse_at_top,theme(colors.poster-pirate-crown-1)_0_0.6cqw,theme(colors.poster-pirate-crown-2)_0.7cqw_1cqw)] shadow-[inset_-4cqw_-0.8cqw_4cqw_theme(colors.poster-pirate-crown-shade),0_0.5cqw_2cqw_theme(colors.poster-pirate-crown-shadow)]" />
-    </div>
-    <div className="absolute right-[19%] top-[10%] font-[Arial] text-[length:8cqw] font-normal leading-[normal] text-white">✦</div>
-  </>
-);
-
 const tile = "grid place-items-center rounded-[3cqw] font-dm font-bold tracking-[-0.08em]";
 const tiles = [
   { t: "2", c: "w-[15%] aspect-[0.86] bg-poster-math-tile text-[length:10cqw] text-poster-math-ink shadow-[0_1.3cqw_theme(colors.poster-math-tile-edge),0_2cqw_3cqw_theme(colors.poster-math-shadow),inset_0_0.5cqw_0.8cqw_white] [transform:rotate(-11deg)_translateY(-18%)]" },
@@ -119,15 +109,27 @@ const MathPoster = () => (
   </>
 );
 
-const art: Record<ProjectCoverKind, (props: ArtProps) => JSX.Element> = {
+const art: Record<Exclude<ProjectCoverKind, "image">, (props: ArtProps) => JSX.Element> = {
   voice: VoicePoster,
   trend: TrendPoster,
-  pirate: PiratePoster,
   math: MathPoster,
 };
 
-/** Decorative css art for a project poster. */
+/** Decorative css art for a project cover. */
 export const ProjectCover = ({ kind, live }: { kind: ProjectCoverKind } & ArtProps) => {
-  const Art = art[kind];
+  const Art = kind === "image" ? null : art[kind];
+  if (!Art) return null;
   return <Art live={live} />;
 };
+
+/** Picture cover: fills the cover box, decorative (the link already has the project name). */
+export const ProjectCoverImage = ({ cover }: { cover: PreviewImage }) => (
+  <img
+    className="absolute inset-0 h-full w-full object-cover"
+    src={cover.src}
+    width={cover.width}
+    height={cover.height}
+    alt=""
+    decoding="async"
+  />
+);

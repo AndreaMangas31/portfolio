@@ -3,6 +3,7 @@ import bestoFriendoPreview from "../../../assets/projects/besto-friendo.webp";
 import intellitrendsPreview from "../../../assets/projects/intellitrends.webp";
 import mathGamePreview from "../../../assets/projects/math-game.webp";
 import onePiecePreview from "../../../assets/projects/one-piece.webp";
+import onePieceCover from "../../../assets/projects/one-piece-cover.webp";
 import { Interest, PersonalProject, ProjectExperience, Skill } from "./interfaces";
 
 /** TFG report on Drive (used to come from VITE_DRIVE_TFG_LINK, now fixed). */
@@ -123,7 +124,8 @@ export const personalProjects: PersonalProject[] = [
     summary:
       "I used React and TypeScript to turn REST API data into a responsive catalogue of characters and Devil Fruits. I designed the layout in Tailwind so each entry stays readable on a phone.",
     stack: ["React", "TypeScript", "Tailwind CSS"],
-    poster: "pirate",
+    poster: "image",
+    cover: { src: onePieceCover, width: 1160, height: 653, alt: "" },
     preview: {
       src: onePiecePreview,
       width: 1160,
