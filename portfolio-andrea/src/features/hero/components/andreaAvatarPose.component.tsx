@@ -31,9 +31,9 @@ export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data
       <div className="overflow-hidden rounded-[24px] border border-[#183b2938] bg-white shadow-[0_24px_48px_-23px_#182e232e,0_4px_0_#152c210b] single:rounded-[17px]">
         <div className="relative flex h-[46px] items-center justify-between px-[19px] text-[#294536] single:h-[34px] single:px-[14px]">
           <span className="flex gap-[7px] single:gap-[5px]" aria-hidden="true">
-            <b className={cx(dot, "bg-[#ff8569]")} />
-            <b className={cx(dot, "bg-[#ffc44f]")} />
-            <b className={cx(dot, "bg-[#67c88b]")} />
+            <span className={cx(dot, "[font-size:inherit] bg-[#ff8569]")} />
+            <span className={cx(dot, "[font-size:inherit] bg-[#ffc44f]")} />
+            <span className={cx(dot, "[font-size:inherit] bg-[#67c88b]")} />
           </span>
           <span className="absolute left-1/2 -translate-x-1/2 font-mono text-[14px] tracking-[-0.035em] single:text-[11px]">andrea.tsx</span>
           <IconButton

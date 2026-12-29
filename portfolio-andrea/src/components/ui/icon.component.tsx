@@ -1,4 +1,4 @@
-// Every icon in the site: lucide, plus CustomIcon for brand logos. Glyph = bare svg, Icon = svg inside an <i>.
+// Every icon in the site: lucide, plus CustomIcon for brand logos. Glyph = bare svg, Icon = svg inside a span.
 import {
   ArrowDown,
   ArrowUp,
@@ -64,7 +64,7 @@ export const Glyph = ({ name, className }: IconProps) => {
 
 /** 22px box by default; pass className to resize it. */
 export const Icon = ({ name, className }: IconProps) => (
-  <i aria-hidden="true" className={cx("inline-flex h-[22px] w-[22px] flex-none items-center justify-center", className)}>
+  <span aria-hidden="true" className={cx("[font-size:inherit] inline-flex h-[22px] w-[22px] flex-none items-center justify-center", className)}>
     <Glyph name={name} />
-  </i>
+  </span>
 );

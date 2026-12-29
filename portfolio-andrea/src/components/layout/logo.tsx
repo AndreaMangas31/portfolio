@@ -28,9 +28,9 @@ export const Logo = ({ label, className, bloomClassName }: LogoProps) => (
       aria-hidden="true"
     >
       {PETALS.map((deg) => (
-        <b
+        <span
           key={deg}
-          className="h-[34px] w-[7px] rounded-[6px] bg-brand [grid-area:1/1] single:h-[26px] single:w-[5.5px]"
+          className="[font-size:inherit] h-[34px] w-[7px] rounded-[6px] bg-brand [grid-area:1/1] single:h-[26px] single:w-[5.5px]"
           style={{ transform: `rotate(${deg}deg)` }}
         />
       ))}

@@ -24,7 +24,7 @@ const barAnimations = {
 const Bars = ({ heights, className }: { heights: number[]; className: string }) => (
   <>
     {heights.map((h, i) => (
-      <b key={i} className={className} style={{ height: `${h}%`, "--step": i % 40 } as CSSProperties} />
+      <span key={i} aria-hidden="true" className={cx("[font-size:inherit]", className)} style={{ height: `${h}%`, "--step": i % 40 } as CSSProperties} />
     ))}
   </>
 );
@@ -41,8 +41,8 @@ const VoicePoster = ({ live }: ArtProps) => (
       />
     </div>
     <div className="flex aspect-square w-[29%] -translate-y-[9%] items-center justify-center gap-[3.3cqw] rounded-[50%] bg-[image:radial-gradient(ellipse_at_34%_10%,#ffffff9e,transparent_42%),radial-gradient(circle_at_38%_30%,#e0cfff,#b899ff_49%,#7660d7_73%,#e7d4ff_100%)] shadow-[inset_0_0_2cqw_#fff9,0_3cqw_6cqw_-2cqw_#3933877a]">
-      <b className="h-[20%] w-[9%] rounded-[50px] bg-[#241c49] shadow-[0_0.4cqw_0.6cqw_#fff8]" />
-      <b className="h-[20%] w-[9%] rounded-[50px] bg-[#241c49] shadow-[0_0.4cqw_0.6cqw_#fff8]" />
+      <span aria-hidden="true" className="[font-size:inherit] h-[20%] w-[9%] rounded-[50px] bg-[#241c49] shadow-[0_0.4cqw_0.6cqw_#fff8]" />
+      <span aria-hidden="true" className="[font-size:inherit] h-[20%] w-[9%] rounded-[50px] bg-[#241c49] shadow-[0_0.4cqw_0.6cqw_#fff8]" />
     </div>
     <div className="absolute bottom-[8%] font-dm text-[length:3.1cqw] font-bold leading-[normal] tracking-[-0.04em] text-[#302858]">
       Listening<span>…</span>
@@ -57,7 +57,7 @@ const FakeRow = ({ children }: { children: string }) => (
   <div className={fakeRow}>
     <span className="h-[2cqw] w-[2cqw] rounded-[50%] bg-[#a5baff]" />
     <span className="flex-1">{children}</span>
-    <b>↗</b>
+    <span aria-hidden="true" className="font-bold [font-size:inherit]">↗</span>
   </div>
 );
 
