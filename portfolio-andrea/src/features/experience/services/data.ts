@@ -22,7 +22,7 @@ export const professionalExperience: ProjectExperience[] = [
       "Lead the shared front-end that powers Auditor, Quality, and Confirmation. I set architecture standards, mentor developers, review production releases, and keep UI, performance, and accessibility consistent across products. I also work with React, AI, and agents on the same platform.",
     link: "https://asdaudit.com/en/",
     photo: "/asd-web.png",
-    tags: ["Vue 3", "React", "AI", "Agents"],
+    tags: ["React", "Vue 3", "AI", "Agents"],
     shortVideo: [
       "https://www.linkedin.com/posts/auditing-software-distributor-sl_asd-auditorcloud-auditoraedadigital-activity-7374695861815107584-7B7p?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVaprkBzhP2Mi9AEsV_JnUUXMEVm5PvlnE",
       "https://www.linkedin.com/posts/auditing-software-distributor-sl_asd-auditorcloud-auditoraedadigital-ugcPost-7376879885149097984-p-_r?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVaprkBzhP2Mi9AEsV_JnUUXMEVm5PvlnE",
@@ -102,7 +102,7 @@ export const jobs: Job[] = [
     meta: "Since 2024 · Now Full Stack Engineer & CTO",
     summary:
       "I build the AI agents our developers use every day, from a coding assistant to an AWS alert monitor. I also work on the shared frontend for Auditor, Quality and Confirmation.",
-    tags: ["Vue 3", "React", "Node.js", "AI agents"],
+    tags: ["React", "Vue 3", "Node.js", "AI agents"],
     quote: "I build tools for the developers I work with.",
     more: { label: "Explore all 3 roles ↗", href: "/experience/asd" },
     posts: true,
