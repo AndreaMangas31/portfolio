@@ -1,5 +1,6 @@
 import { CSSProperties } from "react";
-import { PreviewImage, ProjectCoverKind } from "../services/interfaces";
+import { ProjectCoverImages, ProjectCoverKind } from "../services/interfaces";
+import { useMotion } from "../../../context/motion.context";
 import { cx } from "../../../utils/generalFunctions.utils";
 
 // same formulas as the prototype
@@ -122,14 +123,18 @@ export const ProjectCover = ({ kind, live }: { kind: ProjectCoverKind } & ArtPro
   return <Art live={live} />;
 };
 
-/** Picture cover: fills the cover box, decorative (the link already has the project name). */
-export const ProjectCoverImage = ({ cover }: { cover: PreviewImage }) => (
-  <img
-    className="absolute inset-0 h-full w-full object-cover"
-    src={cover.src}
-    width={cover.width}
-    height={cover.height}
-    alt=""
-    decoding="async"
-  />
-);
+/** Picture cover: fills the cover box, decorative (the link already has the project name). Still frame when motion is off. */
+export const ProjectCoverImage = ({ cover }: { cover: ProjectCoverImages }) => {
+  const { motion } = useMotion();
+  return (
+    <img
+      className="absolute inset-0 h-full w-full object-cover"
+      src={motion ? cover.animated : cover.still}
+      width={cover.width}
+      height={cover.height}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  );
+};

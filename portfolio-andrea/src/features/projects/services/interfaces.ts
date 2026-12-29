@@ -24,6 +24,14 @@ export interface DetailLink {
   href: string;
 }
 
+/** Animated cover loop plus its still frame (shown when motion is off). */
+export interface ProjectCoverImages {
+  animated: string;
+  still: string;
+  width: number;
+  height: number;
+}
+
 export interface PreviewImage {
   src: string;
   width: number;
@@ -44,7 +52,7 @@ export interface PersonalProject extends Card {
   stack: string[];
   poster: ProjectCoverKind;
   /** Picture cover (when poster is "image"). Decorative, so alt is "". */
-  cover?: PreviewImage;
+  cover?: ProjectCoverImages;
   /** Real screenshot shown on card hover/focus. */
   preview: PreviewImage;
   links: DetailLink[];

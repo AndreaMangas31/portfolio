@@ -4,6 +4,9 @@ import intellitrendsPreview from "../../../assets/projects/intellitrends.webp";
 import mathGamePreview from "../../../assets/projects/math-game.webp";
 import onePiecePreview from "../../../assets/projects/one-piece.webp";
 import onePieceCover from "../../../assets/projects/one-piece-cover.webp";
+import onePieceCoverStill from "../../../assets/projects/one-piece-cover-still.webp";
+import mathGameCover from "../../../assets/projects/math-game-cover.webp";
+import mathGameCoverStill from "../../../assets/projects/math-game-cover-still.webp";
 import { Interest, PersonalProject, ProjectExperience, Skill } from "./interfaces";
 
 /** TFG report on Drive (used to come from VITE_DRIVE_TFG_LINK, now fixed). */
@@ -125,7 +128,7 @@ export const personalProjects: PersonalProject[] = [
       "I used React and TypeScript to turn REST API data into a responsive catalogue of characters and Devil Fruits. I designed the layout in Tailwind so each entry stays readable on a phone.",
     stack: ["React", "TypeScript", "Tailwind CSS"],
     poster: "image",
-    cover: { src: onePieceCover, width: 1160, height: 653, alt: "" },
+    cover: { animated: onePieceCover, still: onePieceCoverStill, width: 848, height: 480 },
     preview: {
       src: onePiecePreview,
       width: 1160,
@@ -149,7 +152,8 @@ export const personalProjects: PersonalProject[] = [
     summary:
       "For my Multimedia Engineering degree, I mapped the learning journey, designed the screens and programmed the game in GDevelop. I used adaptive difficulty and tested the experience with children.",
     stack: ["GDevelop", "Figma", "User research"],
-    poster: "math",
+    poster: "image",
+    cover: { animated: mathGameCover, still: mathGameCoverStill, width: 848, height: 480 },
     preview: {
       src: mathGamePreview,
       width: 1160,
