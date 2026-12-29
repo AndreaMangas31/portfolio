@@ -38,6 +38,7 @@ export const impactCases: ImpactCase[] = [
     paragraphs: [
       "Our MVP was selling, and the feature requests kept coming. Each new addition made it harder to fix the **shortcuts we’d taken to launch**.",
       "When I became Tech Lead, I **paused feature work** so the team could refactor the codebase. In November we recorded **80% fewer errors** than in March. Sales grew too.",
+      "The code became **readable and reusable**, and the UI got better too: users told us it was a **big change**, easier and simpler to use. We still make small tweaks as new features land.",
     ],
   },
   {
