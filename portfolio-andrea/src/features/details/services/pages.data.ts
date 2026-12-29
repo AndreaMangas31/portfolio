@@ -58,7 +58,7 @@ const pages: Record<string, DetailPage> = {
       {
         title: "Further study",
         paragraphs: [
-          "I’m currently studying Elements of AI with the University of Helsinki and MinnaLearn. I’m also doing an Online MBA at EAE Business School (in progress), to keep growing as a leader. Before university I studied the technological baccalaureate at IES Laietània in Badalona (2016–2018).",
+          "I’m currently studying Elements of AI with the University of Helsinki and MinnaLearn. I’m also doing an MBA at EAE Business School (in progress), to keep growing as a leader. Before university I studied the technological baccalaureate at IES Laietània in Badalona (2016–2018).",
         ],
       },
     ],
