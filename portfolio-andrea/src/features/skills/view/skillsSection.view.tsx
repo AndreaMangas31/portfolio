@@ -45,7 +45,7 @@ export const SkillsSection = () => {
             >
               <Icon name={row.icon} className="h-10 w-10 rounded-xl bg-wash p-[9px] text-brand" />
               <div>
-                <b className="text-[19px] tracking-[-0.035em]">{row.title}</b>
+                <span className="block text-[19px] font-bold tracking-[-0.035em]">{row.title}</span>
                 <p className="pt-1 text-[16px] text-soft single:text-[15px]">
                   {row.lines[0]}
                   <br />

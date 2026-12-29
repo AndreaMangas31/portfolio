@@ -19,7 +19,7 @@ export const SkillBar = ({ name, value, index = 0 }: SkillBarProps) => (
       <small className="font-[Mono] text-[13px] font-normal leading-[normal] text-brand">{value}%</small>
     </div>
     <div className="h-1.5 rounded-md bg-line" aria-hidden="true">
-      <b className="block h-full w-[var(--v)] origin-left rounded-md bg-brand group-[.seen]:animate-grow-bar" />
+      <span aria-hidden="true" className="block h-full w-[var(--v)] origin-left rounded-md bg-brand group-[.seen]:animate-grow-bar" />
     </div>
   </div>
 );
