@@ -4,8 +4,8 @@ import { Interest, PersonalProject, ProjectExperience, Skill } from "./interface
 export const professionalExperience: ProjectExperience[] = [
   {
     id: "asdaudit",
-    name: "ASD Audit — Auditor & Quality Platform",
-    company: "ASD Audit",
+    name: "ASD Smart Audit Solutions — Auditor & Quality Platform",
+    company: "ASD Smart Audit Solutions",
     role: "Team Lead / Lead Front-End Developer",
     period: "2024 - Present",
     description:

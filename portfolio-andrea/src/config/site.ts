@@ -1,7 +1,7 @@
 // Contact info and global links, all in one place.
 export const site = {
   name: "Andrea Mangas",
-  role: "Full Stack Engineer",
+  role: "CTO & Full Stack Engineer",
   email: "andrea.mangas3103@gmail.com",
   github: "https://github.com/AndreaMangas31",
   linkedin: "https://www.linkedin.com/in/andrea-mangas-torres",
