@@ -1,9 +1,9 @@
-import { Ship } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { BookmarkButton } from "../features/bookmarks/components/Bookmarks";
 import { sections, useCatalog } from "../features/catalog/hooks/useCatalog";
 import { boatName, displayValue } from "../shared/helpers";
 import { FruitArt } from "../ui/media/FruitArt";
+import { ShipArt } from "../ui/media/ShipArt";
 import { PageLoadingState } from "../ui/states/loadingState";
 import { ErrorState } from "../ui/states/errorState";
 
@@ -29,14 +29,8 @@ export function CatalogDetailPage({ kind }: { kind: "fruits" | "ships" }) {
               filename={entry.item.filename}
               className="h-52 w-full object-contain"
             />
-          ) : entry.item.id === 1 ? (
-            <img
-              className="h-80 w-full object-cover object-right"
-              src="/images/background.png"
-              alt="Going Merry"
-            />
           ) : (
-            <Ship size={100} />
+            <ShipArt id={entry.item.id} />
           )}
         </div>
         <div className="space-y-5">
