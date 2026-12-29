@@ -4,19 +4,22 @@ interface SkillBarProps {
   name: string;
   /** 0–100 */
   value: number;
-  /** Posición en la lista: escalona la animación de la barra. */
+  /** Position in the list, staggers the bar animation. */
   index?: number;
 }
 
-/** Barra de autoevaluación. Se rellena al entrar en pantalla (clase .seen del contenedor). */
+/** Self-assessment bar. Fills in when a parent `group` gets `.seen`. */
 export const SkillBar = ({ name, value, index = 0 }: SkillBarProps) => (
-  <div className="score" style={{ "--v": `${value}%`, "--n": index } as CSSProperties}>
-    <div>
+  <div
+    className="mt-[17px] text-[16px] tracking-[-0.025em] single:mt-3.5 single:text-[15px]"
+    style={{ "--v": `${value}%`, "--n": index } as CSSProperties}
+  >
+    <div className="flex items-center justify-between gap-3">
       {name}
-      <small>{value}%</small>
+      <small className="font-[Mono] text-[13px] font-normal leading-[normal] text-brand">{value}%</small>
     </div>
-    <div className="scoreline" aria-hidden="true">
-      <b />
+    <div className="mt-[7px] h-1.5 rounded-md bg-line" aria-hidden="true">
+      <b className="block h-full w-[var(--v)] origin-left rounded-md bg-brand group-[.seen]:animate-grow-bar" />
     </div>
   </div>
 );
