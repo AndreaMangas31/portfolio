@@ -21,7 +21,7 @@ export const ContactSection = () => {
         <SectionTitle className="text-[length:clamp(78px,9vw,136px)] leading-[1.03] tracking-[-0.088em] compact:text-[length:9.7vw] single:text-[length:17vw]">
           Let’s talk
         </SectionTitle>
-        <p className={cx(bodyText, "mb-7 mt-[18px] compact:max-w-[300px] single:mb-[21px] single:mt-3 single:text-[16px]")}>What are you working on? I’d love to hear about it.</p>
+        <p className={cx(bodyText, "pb-7 pt-[18px] compact:max-w-[300px] single:pb-[21px] single:pt-3 single:text-[16px]")}>What are you working on? I’d love to hear about it.</p>
         <LinkButton href={`mailto:${site.email}`} icon="ne">
           Email me
         </LinkButton>

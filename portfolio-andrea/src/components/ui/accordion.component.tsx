@@ -1,5 +1,7 @@
 import { ReactNode, useState } from "react";
 import { Icon } from "./icon.component";
+import { interactive } from "./styles";
+import { cx } from "../../utils/generalFunctions.utils";
 
 export interface AccordionItem {
   id: string;
@@ -37,7 +39,12 @@ export const Accordion = ({ items, defaultOpen = 0, onChange }: AccordionProps) 
             }
           }}
         >
-          <summary className="flex cursor-pointer items-center [list-style:none] justify-between text-[length:clamp(25px,2.35vw,36px)] font-bold leading-[1.16] tracking-[-0.045em] [&::-webkit-details-marker]:hidden">
+          <summary
+            className={cx(
+              interactive,
+              "flex items-center [list-style:none] justify-between text-[length:clamp(25px,2.35vw,36px)] font-bold leading-[1.16] tracking-[-0.045em] [&::-webkit-details-marker]:hidden",
+            )}
+          >
             {item.summary}
             <Icon name="plus" className="[transition:all_.3s] group-open:rotate-45" />
           </summary>

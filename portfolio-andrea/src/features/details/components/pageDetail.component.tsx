@@ -2,7 +2,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import { AvatarImage } from "../../../components/ui/avatarImage.component";
 import { DetailDialog, DetailInfo, DetailTitle, dialogImage } from "../../../components/ui/detailDialog.component";
 import { SmartLink } from "../../../components/ui/smartLink.component";
-import { pill } from "../../../components/ui/styles";
+import { interactive, pill } from "../../../components/ui/styles";
 import { Tags } from "../../../components/ui/tags.component";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { useCloseDetail } from "../../../hooks/useCloseDetail";
@@ -25,9 +25,9 @@ const Figure = ({ figure }: { figure: DetailFigure }) => {
     />
   );
   return (
-    <figure className="mt-6">
+    <figure className="pt-6">
       {figure.href ? (
-        <a href={figure.href} target="_blank" rel="noopener noreferrer">
+        <a href={figure.href} target="_blank" rel="noopener noreferrer" className={interactive}>
           {image}
         </a>
       ) : (
@@ -61,7 +61,7 @@ export const PageDetail = () => {
       </div>
       <DetailInfo>
         {isCareer && (
-          <div className="mb-6 flex flex-wrap items-center gap-1.5" role="navigation" aria-label="Career chapters">
+          <div className="flex flex-wrap items-center gap-1.5 pb-6" role="navigation" aria-label="Career chapters">
             {careerChapters.map((chapter) => (
               <SmartLink
                 key={chapter.href}
@@ -82,20 +82,25 @@ export const PageDetail = () => {
         {page.intro?.map((text) => (
           <p key={text}>{text}</p>
         ))}
-        {page.facts && <Tags items={page.facts} className="mt-[18px]" />}
+        {page.facts && <Tags items={page.facts} className="pt-[18px]" />}
         {page.blocks.map((block) => (
           <div key={block.title}>
-            <h3 className="mb-2 mt-7 text-[23px] leading-[1.15] tracking-[-0.05em] single:text-[20px]">{block.title}</h3>
-            {block.meta && <Tags items={[block.meta]} className="mb-2 mt-1" />}
+            <h3 className="pb-2 pt-7 text-[23px] font-bold leading-[1.15] tracking-[-0.05em] single:text-[20px]">
+              {block.title}
+            </h3>
+            {block.meta && <Tags items={[block.meta]} className="pb-2" />}
             {block.paragraphs?.filter(Boolean).map((text) => (
               <p key={text}>{text}</p>
             ))}
             {block.bullets && (
-              <ul className="mt-2.5 list-disc pl-[1.1em] text-soft">
+              <ul className="list-disc pt-2.5 pl-[1.1em] text-soft">
                 {block.bullets.map((text, index) => (
                   <li
                     key={text}
-                    className={cx("text-[17px] leading-[1.55] tracking-[-0.015em] marker:text-brand single:text-[15px]", index > 0 && "mt-1.5")}
+                    className={cx(
+                      "text-[17px] leading-[1.55] tracking-[-0.015em] marker:text-brand single:text-[15px]",
+                      index > 0 && "pt-1.5",
+                    )}
                   >
                     {text}
                   </li>
@@ -109,9 +114,9 @@ export const PageDetail = () => {
           <Figure key={figure.src} figure={figure} />
         ))}
         {page.posts && (
-          <div className="mt-4 grid grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-3 gap-2.5 pt-4">
             {asdPosts.map((post, index) => (
-              <a key={post.href} href={post.href} target="_blank" rel="noopener noreferrer">
+              <a key={post.href} href={post.href} target="_blank" rel="noopener noreferrer" className={interactive}>
                 <img
                   className={cx(dialogImage, "aspect-[16/10] h-full rounded-xl border border-line object-cover")}
                   src={post.thumbnail.src}

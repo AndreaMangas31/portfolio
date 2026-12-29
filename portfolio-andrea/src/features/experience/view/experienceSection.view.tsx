@@ -24,7 +24,7 @@ export const ExperienceSection = () => {
     id: job.id,
     summary: (
       <span>
-        <small className="mb-[9px] block gap-[9px] font-mono text-[12px] font-normal uppercase tracking-[0.085em] text-brand single:text-[11px]">
+        <small className="block gap-[9px] pb-[9px] font-mono text-[12px] font-normal uppercase tracking-[0.085em] text-brand single:text-[11px]">
           {job.meta}
         </small>
         {job.company}
@@ -33,9 +33,9 @@ export const ExperienceSection = () => {
     ),
     content: (
       <>
-        <p className={cx(bodyText, "mb-3.5 mt-[17px] max-w-[95%] text-[17px] leading-[1.6] narrow:text-[16px] single:text-[16px]")}>{job.summary}</p>
+        <p className={cx(bodyText, "max-w-[95%] pb-3.5 pt-[17px] text-[17px] leading-[1.6] narrow:text-[16px] single:text-[16px]")}>{job.summary}</p>
         <Tags items={job.tags} />
-        <SmartLink className="mt-[15px] inline-block border-b border-b-line font-bold hover:text-brand" href={job.more.href}>
+        <SmartLink className="inline-block border-b pt-[15px] border-b-line font-bold hover:text-brand" href={job.more.href}>
           {job.more.label}
         </SmartLink>
         {job.posts && <AsdPosts onDark />}
@@ -51,7 +51,7 @@ export const ExperienceSection = () => {
     >
       <Eyebrow>Experience</Eyebrow>
       <SectionTitle highlight="tech">My path in</SectionTitle>
-      <div className="mt-[60px] grid grid-cols-[40%_53%] [align-items:start] justify-between narrow:grid-cols-[42%_52%] single:mt-[30px] single:flex single:flex-col single:items-stretch single:gap-5">
+      <div className="grid pt-[60px] grid-cols-[40%_53%] [align-items:start] justify-between narrow:grid-cols-[42%_52%] single:pt-[30px] single:flex single:flex-col single:items-stretch single:gap-5">
         <div
           className="relative isolate aspect-[0.96] overflow-hidden rounded-[25px] bg-[#264b40] compact:aspect-[0.81] single:aspect-[2.1] single:rounded-[19px] xs:aspect-[1.8] tiny:aspect-[1.75]"
           ref={guideRef}

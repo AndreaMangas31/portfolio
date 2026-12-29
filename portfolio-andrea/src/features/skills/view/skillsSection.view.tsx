@@ -7,7 +7,7 @@ import { useReveal } from "../../../hooks/useReveal";
 import { initialSoftSkills } from "../../projects/services/data";
 import { stackRows } from "../services/data";
 
-const cardTitle = "text-[length:clamp(23px,2.1vw,30px)] leading-[1.15] tracking-[-0.05em]";
+const cardTitle = "text-[length:clamp(23px,2.1vw,30px)] font-bold leading-[1.15] tracking-[-0.05em]";
 
 export const SkillsSection = () => {
   const tipRef = useReveal<HTMLDivElement>({ innerSelector: "img" });
@@ -33,7 +33,7 @@ export const SkillsSection = () => {
       </div>
       {/* group: the bars fill in once the grid gets .seen */}
       <div
-        className="group mt-[54px] grid grid-cols-[42%_52%] items-center justify-between gap-[4%] single:mt-[30px] single:flex single:flex-col single:items-stretch single:gap-[30px]"
+        className="group grid pt-[54px] grid-cols-[42%_52%] items-center justify-between gap-[4%] single:pt-[30px] single:flex single:flex-col single:items-stretch single:gap-[30px]"
         ref={gridRef}
       >
         <div>
@@ -46,7 +46,7 @@ export const SkillsSection = () => {
               <Icon name={row.icon} className="h-10 w-10 rounded-xl bg-wash p-[9px] text-brand" />
               <div>
                 <b className="text-[19px] tracking-[-0.035em]">{row.title}</b>
-                <p className="mt-1 text-[16px] text-soft single:text-[15px]">
+                <p className="pt-1 text-[16px] text-soft single:text-[15px]">
                   {row.lines[0]}
                   <br />
                   {row.lines[1]}
@@ -54,7 +54,7 @@ export const SkillsSection = () => {
               </div>
             </div>
           ))}
-          <TextLink href="/toolkit" icon="ne" className="single:mt-[18px]">
+          <TextLink href="/toolkit" icon="ne" className="single:pt-[18px]">
             Full stack &amp; languages
           </TextLink>
         </div>
