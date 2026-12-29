@@ -1,3 +1,5 @@
+import { site } from "../../../config/site";
+
 export const AboutMeText = () => (
   <div
     className="flex flex-col items-center opacity-0 animate-fadeIn "
@@ -35,9 +37,9 @@ export const AboutMeText = () => (
       Let’s create something extraordinary together.{" "}
       <a
         className="text-green-700 dark:text-green-400 underline"
-        href="mailto:andrea.mangas3103@gmail.com"
+        href={`mailto:${site.email}`}
       >
-        andrea.mangas3103@gmail.com
+        {site.email}
       </a>
     </article>
   </div>

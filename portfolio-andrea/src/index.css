@@ -1,3 +1,104 @@
+/* The only CSS file: tailwind, fonts, color tokens and the motion kill switch. Everything else is tailwind classes. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@font-face {
+  font-family: DM;
+  font-display: swap;
+  src: url("./assets/fonts/DMSans_400Regular.woff") format("woff");
+}
+@font-face {
+  font-family: DM;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/DMSans_700Bold.woff") format("woff");
+}
+@font-face {
+  font-family: Mono;
+  font-display: swap;
+  src: url("./assets/fonts/DMMono_400Regular.woff") format("woff");
+}
+@font-face {
+  font-family: Pen;
+  font-display: swap;
+  src: url("./assets/fonts/Caveat_400Regular.woff") format("woff");
+}
+
+/* colors live here so .dark can swap them; tailwind.config maps them (text-ink, bg-paper...) */
+:root {
+  --ink: #152b23;
+  --soft: #465952;
+  --green: #107d56;
+  --pop: #36b979;
+  --line: #152b2329;
+  --paper: #f9faf5;
+  --card: #fff;
+  --wash: #e1f3e8;
+  --peach: #fff0e2;
+  --contrast: #fff;
+  --dark: #112c24;
+}
+:root.dark {
+  --ink: #f4f8ef;
+  --soft: #c3d5ca;
+  --green: #94e5b3;
+  --pop: #78ebad;
+  --line: #ffffff2e;
+  --paper: #111d1a;
+  --card: #1b2d26;
+  --wash: #1b342b;
+  --peach: #352b25;
+  --contrast: #112721;
+  --dark: #0a1512;
+  color-scheme: dark;
+}
+
+/* motion off: reduced-motion users (unless they turn it on) and the pause button (.still on <html>) */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.enabled),
+  html:not(.enabled) * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.still,
+.still *,
+.still *::after,
+.still *::before {
+  scroll-behavior: auto !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* shared keyframes still used by section css (they move to tailwind.config as sections migrate) */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes grow {
+  from { transform: scaleX(0); }
+}
+@keyframes rise {
+  from { transform: scaleY(0.04); }
+}
+@keyframes drift {
+  50% { translate: 0 -7px; rotate: 4deg; }
+}
+@keyframes glint {
+  50% { scale: 1.095; rotate: 12deg; }
+}
+@keyframes unveil {
+  from { opacity: 0; translate: 0 9px; }
+}
+@keyframes write {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes popIn {
+  from { opacity: 0.3; translate: 0 30px; }
+}
+@keyframes pulse {
+  from { transform: scaleY(0.6); }
+  to { transform: scaleY(1.25); }
+}

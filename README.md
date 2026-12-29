@@ -44,6 +44,15 @@ portfolio-andrea/src/
 
 No hay variables de entorno en este subproyecto.
 
+### CV descargable
+
+Los botones de «Download CV» leen una sola ruta: `site.cv.href` en `portfolio-andrea/src/config/site.ts` (por defecto `/cv/AndreaMangas_CV.pdf`, es decir, `portfolio-andrea/public/cv/AndreaMangas_CV.pdf`).
+
+- **Este repo es público**: sube solo una versión del CV sin teléfono, dirección, código postal ni fecha de nacimiento.
+- Para cambiarlo, sustituye el PDF en `public/cv/` (mismo nombre) o cambia `href` y `fileName` en `site.ts`.
+- Si pones `href: null`, todos los botones de CV desaparecen de la web.
+- Los CV antiguos (`AndreaMangas_2025.pdf`, `CV_AndreaMangas.pdf`) se borraron del árbol, pero siguen en el historial de git.
+
 ## one-piece
 
 Frontend para explorar personajes, tripulaciones, frutas del diablo y haki, con hooks por feature y rutas de detalle. Usa la API en `https://api.api-onepiece.com/v2`. Las rutas están en `src/api/apiRoute.ts`.

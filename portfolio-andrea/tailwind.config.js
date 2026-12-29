@@ -1,17 +1,42 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: "class",
-  content: ["./src/**/*.{js,ts,jsx,tsx}"],
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      // redesign tokens: css vars from src/index.css, so .dark swaps them for free
       colors: {
         "dark-background": "#18171c",
+        ink: "var(--ink)",
+        soft: "var(--soft)",
+        brand: "var(--green)",
+        pop: "var(--pop)",
+        line: "var(--line)",
+        paper: "var(--paper)",
+        card: "var(--card)",
+        wash: "var(--wash)",
+        peach: "var(--peach)",
+        contrast: "var(--contrast)",
+        deep: "var(--dark)",
+      },
+      // design breakpoints (max-width, like the original css). Order matters: later ones win.
+      screens: {
+        narrow: { max: "1100px" },
+        compact: { max: "850px" },
+        tablet: { raw: "(min-width: 741px) and (max-width: 1060px)" },
+        tight: { raw: "(min-width: 741px) and (max-width: 810px)" },
+        single: { max: "740px" }, // one column
+        xs: { max: "390px" },
       },
       fontFamily: {
+        dm: ["DM", "Arial", "sans-serif"],
+        mono: ["Mono", "monospace"],
+        pen: ["Pen", "cursive"],
         sans: ["Inter", "ui-sans-serif", "system-ui"],
         heading: ['"Momo Trust Display"', "sans-serif"],
       },
       maxWidth: {
+        wrap: "1190px",
         "8xl": "96rem",
         "9xl": "112rem",
       },

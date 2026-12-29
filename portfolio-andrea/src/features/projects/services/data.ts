@@ -1,10 +1,11 @@
+import { site } from "../../../config/site";
 import { Interest, PersonalProject, ProjectExperience, Skill } from "./interfaces";
 
 export const professionalExperience: ProjectExperience[] = [
   {
     id: "asdaudit",
-    name: "ASD Audit — Auditor & Quality Platform",
-    company: "ASD Audit",
+    name: "ASD Smart Audit Solutions — Auditor & Quality Platform",
+    company: "ASD Smart Audit Solutions",
     role: "Team Lead / Lead Front-End Developer",
     period: "2024 - Present",
     description:
@@ -57,7 +58,7 @@ export const personalProjects: PersonalProject[] = [
     description:
       "Voice assistant with conversation, Japanese, and home modes. A Hermes agent first runs an AI filter to classify the command — and, because it is Hermes, it keeps learning. Home uses that agent; conversation replies are spoken with gpt-4o-mini-tts.",
     link: "https://besto-friendo.vercel.app",
-    github: "https://github.com/AndreaMangas31/besto-friendo",
+    github: `${site.github}/besto-friendo`,
     photo: "/besto-friendo.png",
     tags: ["Next.js", "Hermes", "FastAPI", "PWA"],
   },
@@ -68,7 +69,7 @@ export const personalProjects: PersonalProject[] = [
     description:
       "Aggregates trending stories from Hacker News, Reddit, and Product Hunt into a live dashboard, then streams an executive briefing with Groq. Built as a Next.js 14 + FastAPI stack with concurrent scrapers, SSE, and a dark responsive layout.",
     link: "https://ai-dashboard-tendencies.vercel.app/",
-    github: "https://github.com/AndreaMangas31/ai-dashboard-tendencies",
+    github: `${site.github}/ai-dashboard-tendencies`,
     photo: "/intellitrends.png",
     tags: ["Next.js", "FastAPI", "TypeScript", "AI"],
   },

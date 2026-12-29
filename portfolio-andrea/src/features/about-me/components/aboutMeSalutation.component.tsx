@@ -8,9 +8,7 @@ import {
 } from "@tabler/icons-react";
 import { AboutMeText } from "./aboutMeText.component";
 import { goToExternalPage } from "../../../utils/generalFunctions.utils";
-const GITHUB_URL = "https://github.com/AndreaMangas31";
-const LINKEDIN_URL = "https://www.linkedin.com/in/andrea-mangas-torres";
-const EMAIL = "andrea.mangas3103@gmail.com";
+import { site } from "../../../config/site";
 
 export const AboutMeSalutation = () => {
   return (
@@ -32,7 +30,8 @@ export const AboutMeSalutation = () => {
             <IconBrandCss3 stroke={0.5} size={60} className="mt-12" />
           </div>
           <div className="flex flex-wrap gap-4">
-            <a href="/AndreaMangas_2025.pdf" download>
+            {site.cv.href && (
+            <a href={site.cv.href} download={site.cv.fileName}>
               <Button
                 className="flex gap-8 dark:bg-green-400 dark:hover:bg-green-400 dark:hover:text-black dark:hover:brightness-75 dark:text-black text-sm hover:bg-green-600 bg-green-700 hover:text-white"
                 aria-label="Download Andrea's CV"
@@ -41,10 +40,11 @@ export const AboutMeSalutation = () => {
                 <IconDownload size={20} className="ml-2" />
               </Button>
             </a>
+            )}
             <Button
               className="flex flex-row gap-4 dark:bg-black border dark:border-green-400 dark:text-green-400 dark:hover:text-green-400 hover:bg-green-400/10 brightness-120 dark:hover:bg-gray-800  dark:hover:brightness-120 hover:text-green-700 text-sm border-green-700 text-green-700 bg-white"
               onClick={(e) => {
-                goToExternalPage(e, GITHUB_URL);
+                goToExternalPage(e, site.github);
               }}
               aria-label="Open Andrea's Github in a new tab"
             >
@@ -54,14 +54,14 @@ export const AboutMeSalutation = () => {
             <Button
               className="flex flex-row gap-4 dark:bg-black border dark:border-green-400 dark:text-green-400 dark:hover:text-green-400 hover:bg-green-400/10 brightness-120 dark:hover:bg-gray-800  dark:hover:brightness-120 hover:text-green-700 text-sm border-green-700 text-green-700 bg-white"
               onClick={(e) => {
-                goToExternalPage(e, LINKEDIN_URL);
+                goToExternalPage(e, site.linkedin);
               }}
               aria-label="Open Andrea's LinkedIn in a new tab"
             >
               <span className="text-md">LinkedIn</span>
               <IconExternalLink size={20} className="ml-2" />
             </Button>
-            <a href={`mailto:${EMAIL}`}>
+            <a href={`mailto:${site.email}`}>
               <Button
                 className="flex flex-row gap-4 dark:bg-black border dark:border-green-400 dark:text-green-400 dark:hover:text-green-400 hover:bg-green-400/10 brightness-120 dark:hover:bg-gray-800  dark:hover:brightness-120 hover:text-green-700 text-sm border-green-700 text-green-700 bg-white"
                 aria-label="Email Andrea"
