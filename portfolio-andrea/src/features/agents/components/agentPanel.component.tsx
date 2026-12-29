@@ -11,6 +11,13 @@ const panelTones: Record<AgentId, string> = {
   thor: "[--agent-label:theme(colors.agent-thor-shadow)] bg-agent-thor-bg after:bg-[image:radial-gradient(theme(colors.agent-thor-shadow)_1px,transparent_1.2px)]",
   argos: "[--agent-label:theme(colors.agent-argos-shadow)] bg-agent-argos-bg after:bg-[image:radial-gradient(theme(colors.agent-argos-shadow)_1px,transparent_1.2px)]",
   ares: "[--agent-label:theme(colors.agent-ares-shadow)] bg-agent-ares-bg after:bg-[image:radial-gradient(theme(colors.agent-ares-shadow)_1px,transparent_1.2px)]",
+  clover: "[--agent-label:theme(colors.agent-clover-shadow)] bg-agent-clover-bg after:bg-[image:radial-gradient(theme(colors.agent-clover-shadow)_1px,transparent_1.2px)]",
+  yuno: "[--agent-label:theme(colors.agent-yuno-shadow)] bg-agent-yuno-bg after:bg-[image:radial-gradient(theme(colors.agent-yuno-shadow)_1px,transparent_1.2px)]",
+  senku: "[--agent-label:theme(colors.agent-senku-shadow)] bg-agent-senku-bg after:bg-[image:radial-gradient(theme(colors.agent-senku-shadow)_1px,transparent_1.2px)]",
+  asta: "[--agent-label:theme(colors.agent-asta-shadow)] bg-agent-asta-bg after:bg-[image:radial-gradient(theme(colors.agent-asta-shadow)_1px,transparent_1.2px)]",
+  ryusui: "[--agent-label:theme(colors.agent-ryusui-shadow)] bg-agent-ryusui-bg after:bg-[image:radial-gradient(theme(colors.agent-ryusui-shadow)_1px,transparent_1.2px)]",
+  gamer: "[--agent-label:theme(colors.agent-gamer-shadow)] bg-agent-gamer-bg after:bg-[image:radial-gradient(theme(colors.agent-gamer-shadow)_1px,transparent_1.2px)]",
+  ludo: "[--agent-label:theme(colors.agent-ludo-shadow)] bg-agent-ludo-bg after:bg-[image:radial-gradient(theme(colors.agent-ludo-shadow)_1px,transparent_1.2px)]",
 };
 
 interface AgentPanelProps {

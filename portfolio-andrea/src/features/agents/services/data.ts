@@ -6,15 +6,31 @@ import argos from "../../../assets/agents/argos.webp";
 import argosStill from "../../../assets/agents/argos-still.webp";
 import ares from "../../../assets/agents/ares.webp";
 import aresStill from "../../../assets/agents/ares-still.webp";
-import { Agent, AgentId } from "./interfaces";
+import { IconName } from "../../../components/ui/icon.component";
+import { Agent, AgentId, AgentMode } from "./interfaces";
 
 export const agentsCopy = {
-  label: "AI agents at work",
   title: "Meet my",
   highlight: "AI teammates",
-  intro:
-    "I introduced **AI across the development team**. I track how the team performs so I can assess what’s helping. Here’s how I use **four of the agents** I built.",
   selectorLabel: "Select an agent",
+  modeLabel: "Agent team",
+  /** Per team: switch label, section label and intro. Work is the default. */
+  modes: {
+    work: {
+      name: "Work",
+      icon: "bag",
+      label: "AI agents at work",
+      intro:
+        "I introduced **AI across the development team**. I track how the team performs so I can assess what’s helping. Here’s how I use **four of the agents** I built.",
+    },
+    personal: {
+      name: "Personal",
+      icon: "home",
+      label: "AI agents at home",
+      intro:
+        "Outside work I have a crew of **seven personal agents**. They help me code, plan, learn and keep my day in order, and **I always make the final call**.",
+    },
+  } satisfies Record<AgentMode, { name: string; icon: IconName; label: string; intro: string }>,
 };
 
 export const agents: Agent[] = [
