@@ -96,7 +96,7 @@ interface LogoProps {
   markClassName?: string;
 }
 
-/** «andrea.» logo with the braces mark. */
+/** «andrea» logo, the braces mark carries the dot. */
 export const Logo = ({ label, className, markClassName }: LogoProps) => (
   <a
     className={cx(
@@ -110,7 +110,7 @@ export const Logo = ({ label, className, markClassName }: LogoProps) => (
     <BracesLogo variant={LOGO_VARIANT} className={markClassName} />
     {/* font:inherit so old global span styles can't touch it */}
     <span className="[font:inherit]">
-      andrea<span className="text-pop">.</span>
+      andrea
     </span>
   </a>
 );
