@@ -45,7 +45,7 @@ export function SearchDialog({ close }: { close: () => void }) {
           autoFocus
           aria-label="Search everything"
           placeholder="Search the Grand Line…"
-          className="min-w-0 flex-1 bg-transparent p-2"
+          className="min-w-0 flex-1 bg-transparent p-2 [&::-webkit-search-cancel-button]:appearance-none"
           type="search"
           value={value}
           onChange={(e) => setValue(e.target.value)}
