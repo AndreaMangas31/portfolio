@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { enter } from "../utils/motion.utils";
+import { fadeUpEnter } from "../utils/motion.utils";
 
 interface RevealOptions {
   delay?: number;
@@ -20,8 +20,8 @@ export function useReveal<T extends HTMLElement>({ delay = 0, distance = 24, inn
           if (!entry.isIntersecting) continue;
           observer.disconnect();
           el.classList.add("seen");
-          enter(el, { delay, distance });
-          if (innerSelector) enter(el.querySelector(innerSelector), { delay: 120, distance: 44 });
+          fadeUpEnter(el, { delay, distance });
+          if (innerSelector) fadeUpEnter(el.querySelector(innerSelector), { delay: 120, distance: 44 });
         }
       },
       { threshold: 0.08 },

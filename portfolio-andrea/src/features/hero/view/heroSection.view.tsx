@@ -4,7 +4,7 @@ import { IconLink, LinkButton } from "../../../components/ui/button.component";
 import { Icon } from "../../../components/ui/icon.component";
 import { bodyText, pageContainer } from "../../../components/ui/styles";
 import { cx } from "../../../utils/generalFunctions.utils";
-import { enter } from "../../../utils/motion.utils";
+import { fadeUpEnter } from "../../../utils/motion.utils";
 import { AndreaAvatarPose } from "../components/andreaAvatarPose.component";
 import { heroCopy } from "../services/data";
 
@@ -16,7 +16,7 @@ export const HeroSection = () => {
   // staggered entrance for the text and the window
   useEffect(() => {
     const items = heroRef.current?.querySelectorAll("[data-enter]") ?? [];
-    items.forEach((el, i) => enter(el, { delay: i === 5 ? 110 : 65 * i, distance: 18 }));
+    items.forEach((el, i) => fadeUpEnter(el, { delay: i === 5 ? 110 : 65 * i, distance: 18 }));
   }, []);
 
   return (

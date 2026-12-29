@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useRef } from "react";
-import { enter } from "../../utils/motion.utils";
+import { fadeUpEnter } from "../../utils/motion.utils";
 import { IconButton } from "./button.component";
 
 interface DetailDialogProps {
@@ -41,7 +41,7 @@ export const DetailDialog = ({ onClose, children, labelledBy, label }: DetailDia
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     closeRef.current?.focus({ preventScroll: true });
-    enter(contentRef.current);
+    fadeUpEnter(contentRef.current);
     return () => {
       if (dialog.open) dialog.close();
       opener?.focus?.({ preventScroll: true });

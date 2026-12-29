@@ -12,7 +12,7 @@ interface EnterOptions {
 }
 
 /** Soft fade-up entrance. Does nothing when motion is paused. */
-export function enter(el: Element | null | undefined, { delay = 0, distance = 14 }: EnterOptions = {}) {
+export function fadeUpEnter(el: Element | null | undefined, { delay = 0, distance = 14 }: EnterOptions = {}) {
   if (!el || !isMotionEnabled() || !("animate" in el)) return;
   el.animate(
     [
