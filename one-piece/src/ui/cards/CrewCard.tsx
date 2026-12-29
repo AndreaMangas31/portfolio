@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { Crew } from "../../api/interfaces";
-import { displayValue, isYonkoCrew } from "../../shared/helpers";
+import { displayValue, formatBounty, isYonkoCrew } from "../../shared/helpers";
 
 export const CrewCard = ({ crew }: { crew: Crew }) => (
   <Link
     to={`/crew/${crew.id}`}
-    className="flex flex-col gap-2 rounded-lg bg-white p-5 text-oceanBlue-800 shadow hover:shadow-xl transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-oceanBlue-400"
+    className="panel flex flex-col gap-2 hover:border-ink"
   >
     <div className="flex items-start justify-between gap-2">
       <h3 className="font-bold text-lg leading-snug">{crew.name}</h3>
@@ -21,7 +21,7 @@ export const CrewCard = ({ crew }: { crew: Crew }) => (
     </p>
     <p className="text-sm">
       <span className="font-medium">Total bounty:</span>{" "}
-      {displayValue(crew.total_prime)}
+      {formatBounty(crew.total_prime)}
     </p>
   </Link>
 );

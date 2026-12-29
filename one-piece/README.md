@@ -46,4 +46,8 @@ Drop local art into `public/images/`:
 - `background.png`, `logo.png`, `description-photo.png`, `treasure.png`
 - `characters/{name}/{name}-iddle.png` and `{name}-attack.png` for Straw Hats
 
-Missing files fall back to placeholders.
+Hover or focus a Straw Hat card to reveal its bounty and height. On touchscreens, use the pose button. The idle portrait stays visible until the attack image loads. Adjust the crops for each pair in `src/features/character/components/portraitStyles.ts`.
+
+## Search and bookmarks
+
+Press `/` to search across the four catalogs. Open a profile and select Bookmark to add it to `/explore?tab=saved`. The app stores only the entry type and ID in `localStorage` under `grandline.saved`. Bookmarks are specific to the browser and origin. If storage is unavailable, they stay in memory until reload.

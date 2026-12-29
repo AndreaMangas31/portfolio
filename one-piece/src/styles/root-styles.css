@@ -1,13 +1,95 @@
 :root {
-  background-color: #0ea5e9;
-  width: 100%;
+  --bar: clamp(68px, 6.8vw, 100px);
+}
+@layer components {
+  .page-width {
+    @apply mx-auto w-[90%] max-w-[1420px] xl:w-[87%];
+  }
+  .comic {
+    @apply font-comic font-normal leading-none tracking-wide;
+  }
+  .action {
+    @apply inline-flex items-center gap-2 rounded-lg bg-gold px-5 py-3 font-extrabold text-ink shadow-[0_3px_0_#dc9317] hover:bg-yellow-300;
+  }
+  .panel {
+    @apply rounded-xl border border-ink/15 bg-white/70 p-5;
+  }
+}
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 3px;
 }
 
-.crew-scroll::-webkit-scrollbar {
-  height: 0;
-  background: transparent;
+/* Keep both transparent PNGs in a single, stable frame. */
+.portrait {
+  container-type: inline-size;
+  background: var(--tone);
 }
-
-.crew-scroll {
-  scrollbar-width: none;
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(#040f31a6 0.9px, transparent 1.5px) 0 0/5px 5px,
+    repeating-conic-gradient(
+      from 13deg at 54% 68%,
+      #fff4 0deg,
+      transparent 6deg 18deg
+    );
+  mask-image: linear-gradient(135deg, #0009, transparent 48%, #0007);
+}
+.portrait img {
+  position: absolute;
+  width: var(--width);
+  left: var(--left);
+  top: var(--top);
+  max-width: none;
+  filter: drop-shadow(3px 4px 0 #121b3738);
+  transition:
+    opacity 0.15s,
+    transform 0.24s;
+}
+.portrait .attack {
+  width: var(--attack-width);
+  left: var(--attack-left);
+  top: var(--attack-top);
+  opacity: 0;
+  transform: scale(0.94);
+}
+.portrait .caption {
+  background: linear-gradient(transparent, #06142dcc 58%, #06142df5);
+  padding: 22% 3% 6%;
+}
+.portrait .stats {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.2s,
+    opacity 0.18s;
+}
+.portrait:is([data-active], :has(a:focus-visible)) .stats {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.portrait[data-ready]:is([data-active], :has(a:focus-visible)) .attack {
+  opacity: 1;
+  transform: scale(1);
+}
+.portrait[data-ready]:is([data-active], :has(a:focus-visible)) .idle {
+  opacity: 0;
+}
+.portrait div.idle {
+  height: 100%;
+}
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .portrait .pose-toggle {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait img,
+  .portrait .stats {
+    transition: none;
+  }
 }

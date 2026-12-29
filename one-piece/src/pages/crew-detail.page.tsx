@@ -1,4 +1,6 @@
 import { Link, useParams } from "react-router-dom";
+import { BookmarkButton } from "../features/bookmarks/components/Bookmarks";
+import { ResultLink } from "../features/catalog/components/ResultLink";
 import { useGetCharactersByCrew } from "../features/character/hooks/useGetCharactersByCrew";
 import { useGetBoatsByCrew } from "../features/crew/hooks/useGetBoatsByCrew";
 import { useGetCrewById } from "../features/crew/hooks/useGetCrewById";
@@ -6,103 +8,78 @@ import { CharacterCard } from "../ui/cards/CharacterCard";
 import { EmptyState } from "../ui/states/emptyState";
 import { ErrorState } from "../ui/states/errorState";
 import { LoadingState, PageLoadingState } from "../ui/states/loadingState";
-import { displayValue, isYonkoCrew } from "../shared/helpers";
+import { displayValue, isYonkoCrew, formatBounty } from "../shared/helpers";
 
 export const CrewDetailPage = () => {
   const { id } = useParams();
   const { data: crew, isLoading, error } = useGetCrewById(id);
-  const { data: members, isLoading: loadingMembers } =
-    useGetCharactersByCrew(id);
-  const { data: boats, isLoading: loadingBoats } = useGetBoatsByCrew(id);
-
+  const members = useGetCharactersByCrew(id);
+  const boats = useGetBoatsByCrew(id);
   if (isLoading) return <PageLoadingState />;
-  if (error) return <ErrorState error={error} />;
-  if (!crew) {
-    return <ErrorState error={new Error("This crew could not be found.")} />;
-  }
-
-  const boat = boats?.[0];
-
+  if (error || !crew)
+    return (
+      <ErrorState error={error ?? new Error("This crew could not be found.")} />
+    );
   return (
-    <div className="min-h-screen bg-gradient-to-b from-oceanBlue-900 to-oceanBlue-700 text-white px-4 sm:px-8 lg:px-16 py-12">
-      <Link
-        to="/explore"
-        className="inline-flex mb-8 px-4 py-2 rounded-lg bg-oceanBlue-800/80 border border-white/20 hover:bg-oceanBlue-700"
-      >
-        ← Back to Explore
+    <article className="page-width space-y-10 py-10">
+      <Link to="/explore?tab=crews" className="font-bold underline">
+        Back to crews
       </Link>
-
-      <header className="mb-10">
-        <div className="flex flex-wrap items-center gap-3 mb-2">
-          <h1 className="text-4xl font-extrabold">{crew.name}</h1>
-          {isYonkoCrew(crew.is_yonko) && (
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-customRed-500">
-              Yonko Crew
-            </span>
-          )}
-        </div>
-        <p className="text-white/80 text-lg">{crew.roman_name}</p>
-        <dl className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl">
+      <header className="space-y-5">
+        <h1 className="comic text-5xl lg:text-7xl">{crew.name}</h1>
+        <p>
+          {crew.roman_name}
+          {isYonkoCrew(crew.is_yonko) && " · Yonko Crew"}
+        </p>
+        {crew.description && <p>{crew.description}</p>}
+        <dl className="flex flex-wrap gap-6">
           <div>
-            <dt className="text-sm text-white/70">Status</dt>
-            <dd className="text-lg">{displayValue(crew.status)}</dd>
+            <dt>Status</dt>
+            <dd className="font-bold">{displayValue(crew.status)}</dd>
           </div>
           <div>
-            <dt className="text-sm text-white/70">Members</dt>
-            <dd className="text-lg">{displayValue(crew.number)}</dd>
+            <dt>Members</dt>
+            <dd className="font-bold">{displayValue(crew.number)}</dd>
           </div>
           <div>
-            <dt className="text-sm text-white/70">Total bounty</dt>
-            <dd className="text-lg">{displayValue(crew.total_prime)}</dd>
+            <dt>Total bounty</dt>
+            <dd className="font-bold">{formatBounty(crew.total_prime)}</dd>
           </div>
         </dl>
-        {crew.description && (
-          <p className="mt-6 max-w-3xl text-white/90 leading-relaxed">
-            {crew.description}
-          </p>
-        )}
+        <BookmarkButton id={"crews/" + crew.id} />
       </header>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-bold uppercase mb-4">Ship</h2>
-        {loadingBoats && <LoadingState label="Loading ship..." />}
-        {!loadingBoats && !boat && (
-          <EmptyState message="No ship recorded for this crew." />
-        )}
-        {boat && (
-          <div className="max-w-2xl rounded-xl bg-oceanBlue-900/60 border border-white/10 p-6">
-            <h3 className="text-xl font-bold">{boat.name}</h3>
-            {boat.roman_name && (
-              <p className="text-white/70">{boat.roman_name}</p>
-            )}
-            <p className="mt-2">Type: {displayValue(boat.type)}</p>
-            {boat.description && (
-              <p className="mt-3 text-white/90 leading-relaxed">
-                {boat.description}
-              </p>
-            )}
-          </div>
-        )}
-      </section>
-
       <section>
-        <h2 className="text-2xl font-bold uppercase mb-6">Members</h2>
-        {loadingMembers && <LoadingState label="Loading members..." />}
-        {!loadingMembers && !members?.length && (
+        <h2 className="comic mb-5 text-4xl">Members</h2>
+        {members.isLoading ? (
+          <LoadingState label="Loading members…" />
+        ) : members.error ? (
+          <ErrorState compact error={members.error} />
+        ) : !members.data?.length ? (
           <EmptyState message="No members found." />
-        )}
-        {members && members.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {members.map((character) => (
-              <CharacterCard
-                key={character.id}
-                character={character}
-                variant="grid"
-              />
+        ) : (
+          <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4 xl:grid-cols-5">
+            {members.data.map((character) => (
+              <CharacterCard character={character} key={character.id} />
             ))}
           </div>
         )}
       </section>
-    </div>
+      <section>
+        <h2 className="comic mb-5 text-4xl">Ships</h2>
+        {boats.isLoading ? (
+          <LoadingState label="Loading ships…" />
+        ) : boats.error ? (
+          <ErrorState compact error={boats.error} />
+        ) : !boats.data?.length ? (
+          <EmptyState message="No ships recorded for this crew." />
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {boats.data.map((item) => (
+              <ResultLink entry={{ kind: "ships", item }} key={item.id} />
+            ))}
+          </div>
+        )}
+      </section>
+    </article>
   );
 };

@@ -3,7 +3,11 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      fontFamily: { comic: ["Bangers", "Impact", "sans-serif"] },
       colors: {
+        ink: "#0c1b31",
+        paper: "#fbf6e9",
+        gold: "#ffcf39",
         oceanBlue: {
           50: "#f0f9ff",
           100: "#e0f2ff",

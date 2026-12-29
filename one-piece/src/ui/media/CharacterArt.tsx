@@ -10,6 +10,7 @@ interface CharacterArtProps {
   pose?: CharacterPose;
   className?: string;
   alt?: string;
+  onLoad?: () => void;
 }
 
 export const CharacterArt = ({
@@ -17,11 +18,13 @@ export const CharacterArt = ({
   pose = "idle",
   className = "",
   alt,
+  onLoad,
 }: CharacterArtProps) => {
   const [failed, setFailed] = useState(false);
   const src = getCharacterArtPath(name, pose);
 
   if (!src || failed) {
+    if (pose === "attack" && onLoad) return null;
     return (
       <div
         className={`flex items-center justify-center bg-gradient-to-b from-oceanBlue-400 to-oceanBlue-900 text-white font-extrabold tracking-wide ${className}`}
@@ -35,6 +38,7 @@ export const CharacterArt = ({
   return (
     <img
       src={src}
+      onLoad={onLoad}
       alt={alt ?? name}
       className={className}
       onError={() => setFailed(true)}

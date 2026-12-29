@@ -1,32 +1,27 @@
 import { Character } from "../../../api/interfaces";
-import { displayValue } from "../../../shared/helpers";
-
-interface CharacterDescriptionProps {
-  character: Character;
-}
+import {
+  characterName,
+  displayValue,
+  formatBounty,
+} from "../../../shared/helpers";
 
 export const CharacterDescription = ({
   character,
-}: CharacterDescriptionProps) => {
-  return (
-    <div className="flex flex-col gap-2 p-2 px-4 z-10 absolute bottom-0 bg-gradient-to-t from-oceanBlue-900 from-40% text-white w-full rounded-b-md h-20 group-hover:h-44 overflow-hidden transition-all">
-      <span className="uppercase text-2xl font-extrabold truncate">
-        {character.name}
-      </span>
-      <div className="text-lg hidden group-hover:flex flex-col">
-        <span>
-          <span className="font-bold pr-2">Position:</span>
-          {displayValue(character.job)}
-        </span>
-        <span>
-          <span className="font-bold pr-2">Bounty:</span>
-          {displayValue(character.bounty)} Berries
-        </span>
-        <span>
-          <span className="font-bold pr-2">Height:</span>
-          {displayValue(character.size)}
-        </span>
+}: {
+  character: Character;
+}) => (
+  <div className="caption absolute inset-x-0 bottom-0 text-center font-extrabold leading-tight text-white">
+    <h3 className="comic text-[clamp(1rem,12cqw,2.1rem)]">
+      {characterName(character.name)}
+    </h3>
+    <p className="mt-1 text-[clamp(.8rem,7cqw,1.15rem)]">
+      {displayValue(character.job)}
+    </p>
+    <div className="stats">
+      <div className="overflow-hidden text-[clamp(.72rem,6.6cqw,1.1rem)]">
+        <p className="mb-1 mt-2 text-gold">{formatBounty(character.bounty)}</p>
+        <p>Height {displayValue(character.size)}</p>
       </div>
     </div>
-  );
-};
+  </div>
+);

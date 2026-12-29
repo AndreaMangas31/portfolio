@@ -21,6 +21,7 @@ export const FruitArt = ({
   return (
     <figure className="mb-2">
       <img
+        loading="lazy"
         src={useFallback ? MISSING_FRUIT_SRC : filename}
         alt={useFallback ? `${name} not available` : name}
         className={className}
@@ -29,7 +30,7 @@ export const FruitArt = ({
         }}
       />
       {useFallback && showCaption && (
-        <figcaption className="sr-only">Fruta no disponible</figcaption>
+        <figcaption className="sr-only">Image unavailable</figcaption>
       )}
     </figure>
   );

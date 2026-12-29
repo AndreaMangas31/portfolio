@@ -1,159 +1,168 @@
-import { useEffect, useState } from "react";
-import { FRUIT_TYPES } from "../api/interfaces";
-import { useSearchCharacters } from "../features/character/hooks/useSearchCharacters";
-import { useGetYonkoCrews } from "../features/crew/hooks/useGetYonkoCrews";
-import { useGetFruitsByType } from "../features/fruit/hooks/useGetFruitsByType";
+import { Search } from "lucide-react";
+import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { FRUIT_TYPES, STRAW_HAT_CREW_ID } from "../api/interfaces";
+import { useBookmarks } from "../features/bookmarks/components/Bookmarks";
+import {
+  entryPath,
+  matches,
+  normalize,
+  Section,
+  sections,
+  useCatalog,
+  Entry,
+} from "../features/catalog/hooks/useCatalog";
+import { ResultLink } from "../features/catalog/components/ResultLink";
 import { useInfiniteSlice } from "../features/fruit/hooks/useInfiniteSlice";
+import { isYonkoCrew } from "../shared/helpers";
 import { CharacterCard } from "../ui/cards/CharacterCard";
-import { CrewCard } from "../ui/cards/CrewCard";
 import { FruitCard } from "../ui/cards/FruitCard";
+import { CrewCard } from "../ui/cards/CrewCard";
 import { InfiniteScrollSentinel } from "../ui/infiniteScrollSentinel";
 import { EmptyState } from "../ui/states/emptyState";
 import { ErrorState } from "../ui/states/errorState";
 import { LoadingState } from "../ui/states/loadingState";
 
+const filters: Partial<Record<Section, string[]>> = {
+  characters: ["All", "Straw Hats", "Captains", "Devil Fruit users"],
+  crews: ["All", "Yonko crews"],
+  fruits: ["All", ...FRUIT_TYPES, "Clone"],
+};
+
+function included(entry: Entry, filter: string) {
+  if (filter === "All") return true;
+  switch (entry.kind) {
+    case "fruits":
+      return entry.item.type === filter;
+    case "crews":
+      return isYonkoCrew(entry.item.is_yonko);
+    case "characters":
+      return filter === "Straw Hats"
+        ? entry.item.crew?.id === STRAW_HAT_CREW_ID
+        : filter === "Captains"
+          ? entry.item.job === "Captain"
+          : Boolean(entry.item.fruit);
+    default:
+      return true;
+  }
+}
+
 export const ExplorePage = () => {
+  const [params] = useSearchParams();
+  const tab = params.get("tab");
+  const section =
+    tab && Object.hasOwnProperty.call(sections, tab) ? (tab as Section) : "all";
+  return <Catalog key={section} section={section} />;
+};
+
+function Catalog({ section }: { section: Section }) {
+  const { entries, loading, error } = useCatalog(section);
+  const { saved } = useBookmarks();
   const [query, setQuery] = useState("");
-  const [fruitType, setFruitType] = useState<string>(FRUIT_TYPES[0]);
-  const debouncedQuery = useDebouncedValue(query, 350);
-
-  const {
-    data: characters,
-    isLoading: searching,
-    isFetching,
-    error: searchError,
-  } = useSearchCharacters(debouncedQuery);
-  const {
-    data: yonkoCrews,
-    isLoading: loadingCrews,
-    error: crewsError,
-  } = useGetYonkoCrews();
-  const {
-    data: fruits,
-    isLoading: loadingFruits,
-    error: fruitsError,
-  } = useGetFruitsByType(fruitType);
-  const { visibleItems, hasMore, loadMore, visibleCount, total } =
-    useInfiniteSlice(fruits, fruitType);
-
-  const isSearchActive = debouncedQuery.trim().length >= 2;
-  const showSearchEmpty =
-    isSearchActive &&
-    !searching &&
-    !isFetching &&
-    !searchError &&
-    (characters?.length ?? 0) === 0;
-
+  const [filter, setFilter] = useState("All");
+  const term = normalize(query);
+  const results = entries.filter(
+    (entry) =>
+      (section !== "saved" ||
+        saved.includes(entry.kind + "/" + entry.item.id)) &&
+      included(entry, filter) &&
+      matches(entry, term)
+  );
+  const { visibleItems, hasMore, loadMore, visibleCount } = useInfiniteSlice(
+    results,
+    filter + ":" + term
+  );
+  const isStrawHat = (entry: Entry) =>
+    entry.kind === "characters" && entry.item.crew?.id === STRAW_HAT_CREW_ID;
+  const crew = visibleItems.filter(isStrawHat);
+  const rest = visibleItems.filter((entry) => !isStrawHat(entry));
   return (
-    <div className="min-h-screen bg-oceanBlue-700 text-white px-4 sm:px-8 lg:px-16 py-12">
-      <h1 className="text-4xl font-extrabold uppercase mb-2">Explore</h1>
-      <p className="text-white/80 mb-10 max-w-2xl">
-        Search the Grand Line for characters, Yonko crews, and Devil Fruits.
-      </p>
-
-      <section className="mb-16">
-        <h2 className="text-2xl font-bold uppercase mb-4">Characters</h2>
-        <label className="block mb-6">
-          <span className="sr-only">Search characters by name</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by name (e.g. Luffy)"
-            className="w-full max-w-xl rounded-lg px-4 py-3 text-oceanBlue-900 placeholder:text-oceanBlue-400"
-          />
-        </label>
-        {!isSearchActive && (
-          <p className="text-white/70">Type at least two letters to search.</p>
-        )}
-        {isSearchActive && (searching || isFetching) && (
-          <LoadingState label="Searching characters..." />
-        )}
-        {searchError ? <ErrorState error={searchError} compact /> : null}
-        {showSearchEmpty && (
-          <EmptyState message="No characters match that name." />
-        )}
-        {characters && characters.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {characters.map((character) => (
-              <CharacterCard
-                key={character.id}
-                character={character}
-                variant="grid"
-              />
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="mb-16">
-        <h2 className="text-2xl font-bold uppercase mb-6">Yonko Crews</h2>
-        {loadingCrews && <LoadingState label="Loading Yonko crews..." />}
-        {crewsError ? <ErrorState error={crewsError} compact /> : null}
-        {!loadingCrews && !crewsError && !yonkoCrews?.length && (
-          <EmptyState message="No Yonko crews found." />
-        )}
-        {yonkoCrews && yonkoCrews.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {yonkoCrews.map((crew) => (
-              <CrewCard key={crew.id} crew={crew} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-bold uppercase mb-4">Devil Fruits</h2>
-        <div className="flex flex-wrap gap-2 mb-6">
-          {FRUIT_TYPES.map((type) => (
-            <button
-              key={type}
-              type="button"
-              onClick={() => setFruitType(type)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold border transition-colors ${
-                fruitType === type
-                  ? "bg-white text-oceanBlue-800 border-white"
-                  : "bg-transparent text-white border-white/40 hover:border-white"
-              }`}
+    <div className="page-width space-y-6 py-10">
+      <h1 className="comic text-5xl lg:text-7xl">
+        {section === "all" ? "Explore the Grand Line" : sections[section]}
+      </h1>
+      {section === "all" && (
+        <div className="flex flex-wrap gap-2">
+          {(["characters", "crews", "fruits", "ships"] as const).map((key) => (
+            <Link
+              className="rounded-full border border-ink px-4 py-2 font-bold hover:bg-ink hover:text-white"
+              key={key}
+              to={"/explore?tab=" + key}
             >
-              {type}
+              {sections[key]}
+            </Link>
+          ))}
+        </div>
+      )}
+      <label className="flex max-w-2xl items-center gap-3 rounded-xl border border-ink/20 bg-white px-5 py-4 focus-within:ring-2 focus-within:ring-oceanBlue-600">
+        <Search aria-hidden="true" />
+        <input
+          type="search"
+          className="min-w-0 flex-1 outline-none focus-visible:outline-none"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          aria-label={"Search " + sections[section]}
+          placeholder="Search by name…"
+        />
+      </label>
+      {filters[section] && (
+        <div className="flex flex-wrap gap-2">
+          {filters[section].map((option) => (
+            <button
+              type="button"
+              className="rounded-full border border-ink/50 px-4 py-2 text-sm font-bold hover:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+              key={option}
+              aria-pressed={option === filter}
+              onClick={() => setFilter(option)}
+            >
+              {option}
             </button>
           ))}
         </div>
-        {loadingFruits && <LoadingState label="Loading Devil Fruits..." />}
-        {fruitsError ? <ErrorState error={fruitsError} compact /> : null}
-        {!loadingFruits && !fruitsError && !fruits?.length && (
-          <EmptyState message="No fruits found for this type." />
+      )}
+      {loading && <LoadingState label="Loading the catalog…" />}
+      {error ? <ErrorState error={error} compact /> : null}
+      {!loading && !error && !results.length && (
+        <EmptyState
+          message={
+            section === "saved" && !saved.length
+              ? "Open a profile and use Bookmark to save it here."
+              : "No results found. Try a different name or filter."
+          }
+        />
+      )}
+      {!loading && results.length > 0 && (
+        <p aria-live="polite" className="text-sm font-bold">
+          Showing {visibleItems.length} of {results.length}
+        </p>
+      )}
+      {crew.length > 0 && (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 xl:grid-cols-5">
+          {crew.map(
+            (entry) =>
+              entry.kind === "characters" && (
+                <CharacterCard key={entry.item.id} character={entry.item} />
+              )
+          )}
+        </div>
+      )}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {rest.map((entry) => {
+          const key = entryPath(entry);
+          if (entry.kind === "fruits")
+            return <FruitCard key={key} fruit={entry.item} />;
+          if (entry.kind === "crews")
+            return <CrewCard key={key} crew={entry.item} />;
+          return <ResultLink key={key} entry={entry} />;
+        })}
+        {!loading && (
+          <InfiniteScrollSentinel
+            hasMore={hasMore}
+            onLoadMore={loadMore}
+            loadedCount={visibleCount}
+          />
         )}
-        {fruits && fruits.length > 0 && (
-          <>
-            <p className="text-white/70 mb-4">
-              Showing {visibleCount} of {total}
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {visibleItems.map((fruit) => (
-                <FruitCard key={fruit.id} fruit={fruit} />
-              ))}
-              <InfiniteScrollSentinel
-                hasMore={hasMore}
-                onLoadMore={loadMore}
-                loadedCount={visibleCount}
-              />
-            </div>
-          </>
-        )}
-      </section>
+      </div>
     </div>
   );
-};
-
-const useDebouncedValue = (value: string, delay: number) => {
-  const [debounced, setDebounced] = useState(value);
-
-  useEffect(() => {
-    const handle = window.setTimeout(() => setDebounced(value), delay);
-    return () => window.clearTimeout(handle);
-  }, [value, delay]);
-
-  return debounced;
-};
+}
