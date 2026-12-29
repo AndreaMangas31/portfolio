@@ -79,7 +79,7 @@ export const personalProjects: PersonalProject[] = [
       "I used **React and TypeScript** to turn REST API data into a responsive catalogue of characters and Devil Fruits. I designed the layout in Tailwind so each entry stays **readable on a phone**.",
     stack: ["React", "TypeScript", "Tailwind CSS"],
     poster: "image",
-    cover: { animated: onePieceCover, still: onePieceCoverStill, width: 848, height: 480 },
+    cover: { animated: onePieceCover, still: onePieceCoverStill, width: 1696, height: 960 },
     preview: {
       src: onePiecePreview,
       width: 1160,
@@ -104,7 +104,7 @@ export const personalProjects: PersonalProject[] = [
       "For my Multimedia Engineering degree, I mapped the learning journey, designed the screens and programmed the game in GDevelop. I used **adaptive difficulty** and **tested the experience with children**.",
     stack: ["GDevelop", "Figma", "User research"],
     poster: "image",
-    cover: { animated: mathGameCover, still: mathGameCoverStill, width: 848, height: 480 },
+    cover: { animated: mathGameCover, still: mathGameCoverStill, width: 1696, height: 960 },
     preview: {
       src: mathGamePreview,
       width: 1160,
