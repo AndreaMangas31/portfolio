@@ -1,3 +1,4 @@
+import { comic, pageWidth } from "../../../ui/styles";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -22,13 +23,13 @@ export const CharacterCardSection = () => {
   return (
     <section
       id="crew"
-      className="page-width pt-9 lg:pt-12"
+      className={`${pageWidth} pt-9 lg:pt-12`}
       aria-labelledby="crew-title"
     >
       <div className="mb-3 flex items-center justify-between gap-2">
         <h2
           id="crew-title"
-          className="comic flex items-center gap-2 text-[clamp(1.45rem,6.6vw,2.1rem)] sm:gap-4 lg:text-[clamp(2.4rem,3.55vw,3.8rem)]"
+          className={`${comic} flex items-center gap-2 leading-none text-[clamp(1.45rem,6.6vw,2.1rem)] sm:gap-4 lg:text-[clamp(2.4rem,3.55vw,3.8rem)]`}
         >
           <img src="/images/hat.svg" alt="" className="w-[1.35em]" />
           Straw Hat Crew

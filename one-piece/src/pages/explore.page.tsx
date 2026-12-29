@@ -1,3 +1,4 @@
+import { comic, pageWidth } from "../ui/styles";
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -87,8 +88,8 @@ function Catalog({ section }: { section: Section }) {
   const crew = visibleItems.filter(isStrawHat);
   const rest = visibleItems.filter((entry) => !isStrawHat(entry));
   return (
-    <div className="page-width space-y-6 py-10">
-      <h1 className="comic text-5xl lg:text-7xl">
+    <div className={`${pageWidth} space-y-6 py-10`}>
+      <h1 className={`${comic} text-5xl lg:text-7xl`}>
         {section === "all" ? "Explore the Grand Line" : sections[section]}
       </h1>
       {section === "all" && (

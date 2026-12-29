@@ -1,3 +1,4 @@
+import { action } from "../../../ui/styles";
 import { createContext, ReactNode, useContext, useState } from "react";
 import { Bookmark } from "lucide-react";
 import type { Entry } from "../../catalog/hooks/useCatalog";
@@ -74,7 +75,7 @@ export function BookmarkButton({ id }: { id: BookmarkId }) {
   const active = saved.includes(id);
   return (
     <button
-      className="action aria-pressed:bg-ink aria-pressed:text-white"
+      className={`${action} aria-pressed:bg-ink aria-pressed:text-white`}
       type="button"
       aria-pressed={active}
       onClick={() => toggle(id)}

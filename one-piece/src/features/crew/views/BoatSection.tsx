@@ -1,3 +1,4 @@
+import { action, comic, pageWidth } from "../../../ui/styles";
 import { Ship } from "lucide-react";
 import { Link } from "react-router-dom";
 import { STRAW_HAT_CREW_ID } from "../../../api/interfaces";
@@ -15,7 +16,7 @@ export const BoatSection = () => {
   } = useGetBoatsByCrew(STRAW_HAT_CREW_ID);
   const boat = boats?.[0];
   return (
-    <section className="page-width pb-16">
+    <section className={`${pageWidth} pb-16`}>
       {isLoading && <LoadingState label="Loading the ship..." />}
       {error ? <ErrorState error={error} compact /> : null}
       {!isLoading && !error && !boat && (
@@ -24,7 +25,7 @@ export const BoatSection = () => {
       {boat && (
         <div className="overflow-hidden rounded-2xl bg-ink bg-[url(/images/background.webp)] bg-cover bg-[position:76%_center]">
           <div className="bg-gradient-to-t from-ink via-ink/80 p-7 pt-48 text-white sm:bg-gradient-to-r sm:p-[6%]">
-            <h2 className="comic text-4xl sm:text-5xl">
+            <h2 className={`${comic} text-4xl sm:text-5xl`}>
               {boatName(boat.name)}
             </h2>
             <p className="my-6 max-w-md text-lg">
@@ -33,7 +34,7 @@ export const BoatSection = () => {
                   ? "From the East Blue to the skies above Jaya, the Straw Hats’ first ship carried them farther than anyone imagined."
                   : boat.roman_name)}
             </p>
-            <Link className="action" to={"/ship/" + boat.id}>
+            <Link className={action} to={"/ship/" + boat.id}>
               <Ship />
               Meet the ship
             </Link>

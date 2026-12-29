@@ -1,3 +1,4 @@
+import { panel } from "../styles";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { RefreshCw } from "lucide-react";
@@ -17,7 +18,7 @@ export const CharacterCard = ({ character }: { character: Character }) => {
 
   if (!style || (character.crew && character.crew.id !== STRAW_HAT_CREW_ID)) {
     return (
-      <Link to={to} className="panel flex items-center gap-3 hover:border-ink">
+      <Link to={to} className={`${panel} flex items-center gap-3 hover:border-ink`}>
         <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-orange-100 font-bold">
           <CharacterThumbnail
             name={character.name}

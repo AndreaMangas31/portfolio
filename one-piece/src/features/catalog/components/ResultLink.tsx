@@ -1,3 +1,4 @@
+import { panel } from "../../../ui/styles";
 import { Anchor, Cherry, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { boatName, characterName, displayValue } from "../../../shared/helpers";
@@ -30,7 +31,7 @@ export function ResultLink({ entry }: { entry: Entry }) {
   return (
     <Link
       to={entryPath(entry)}
-      className="panel flex min-w-0 items-center gap-3 hover:border-ink"
+      className={`${panel} flex min-w-0 items-center gap-3 hover:border-ink`}
     >
       <span
         className={

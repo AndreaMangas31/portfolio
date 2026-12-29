@@ -1,3 +1,4 @@
+import { panel } from "../styles";
 import { Link } from "react-router-dom";
 import { Fruit } from "../../api/interfaces";
 import { displayValue } from "../../shared/helpers";
@@ -7,7 +8,7 @@ export const FruitCard = ({ fruit }: { fruit: Fruit }) => {
   return (
     <Link
       to={`/fruit/${fruit.id}`}
-      className="panel flex flex-col gap-2 hover:border-ink"
+      className={`${panel} flex flex-col gap-2 hover:border-ink`}
     >
       <FruitArt name={fruit.name} filename={fruit.filename} />
       <h3 className="font-bold leading-snug">{fruit.name}</h3>

@@ -1,3 +1,4 @@
+import { comic, pageWidth } from "../ui/styles";
 import { Link, useParams } from "react-router-dom";
 import { BookmarkButton } from "../features/bookmarks/components/Bookmarks";
 import { useGetCharacterById } from "../features/character/hooks/useGetCharacterById";
@@ -33,7 +34,7 @@ export const CharacterDetailPage = () => {
     ["Bounty", formatBounty(character.bounty)],
   ];
   return (
-    <article className="page-width space-y-8 py-10">
+    <article className={`${pageWidth} space-y-8 py-10`}>
       <Link to="/explore?tab=characters" className="font-bold underline">
         Back to characters
       </Link>
@@ -46,7 +47,7 @@ export const CharacterDetailPage = () => {
           />
         </div>
         <div className="space-y-6">
-          <h1 className="comic text-5xl lg:text-7xl">
+          <h1 className={`${comic} text-5xl lg:text-7xl`}>
             {characterName(character.name)}
           </h1>
           <dl className="flex flex-wrap gap-x-8 gap-y-4">
@@ -80,7 +81,7 @@ export const CharacterDetailPage = () => {
       </div>
       <div className="grid items-start gap-6 md:grid-cols-2">
         <section>
-          <h2 className="comic mb-4 text-3xl">Crew</h2>
+          <h2 className={`${comic} mb-4 text-3xl`}>Crew</h2>
           {character.crew ? (
             <CrewCard crew={character.crew} />
           ) : (
@@ -88,7 +89,7 @@ export const CharacterDetailPage = () => {
           )}
         </section>
         <section>
-          <h2 className="comic mb-4 text-3xl">Devil Fruit</h2>
+          <h2 className={`${comic} mb-4 text-3xl`}>Devil Fruit</h2>
           {character.fruit ? (
             <FruitCard fruit={character.fruit} />
           ) : (

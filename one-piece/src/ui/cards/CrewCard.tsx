@@ -1,3 +1,4 @@
+import { panel } from "../styles";
 import { Link } from "react-router-dom";
 import { Crew } from "../../api/interfaces";
 import { displayValue, formatBounty, isYonkoCrew } from "../../shared/helpers";
@@ -5,7 +6,7 @@ import { displayValue, formatBounty, isYonkoCrew } from "../../shared/helpers";
 export const CrewCard = ({ crew }: { crew: Crew }) => (
   <Link
     to={`/crew/${crew.id}`}
-    className="panel flex flex-col gap-2 hover:border-ink"
+    className={`${panel} flex flex-col gap-2 hover:border-ink`}
   >
     <div className="flex items-start justify-between gap-2">
       <h3 className="font-bold text-lg leading-snug">{crew.name}</h3>

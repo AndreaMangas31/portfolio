@@ -1,3 +1,4 @@
+import { comic, pageWidth } from "../ui/styles";
 import { Link, useParams } from "react-router-dom";
 import { BookmarkButton } from "../features/bookmarks/components/Bookmarks";
 import { sections, useCatalog } from "../features/catalog/hooks/useCatalog";
@@ -17,7 +18,7 @@ export function CatalogDetailPage({ kind }: { kind: "fruits" | "ships" }) {
   if (entry.kind !== "fruits" && entry.kind !== "ships") return null;
   const { item } = entry;
   return (
-    <article className="page-width space-y-8 py-12">
+    <article className={`${pageWidth} space-y-8 py-12`}>
       <Link to={"/explore?tab=" + kind} className="font-bold underline">
         Back to {sections[kind]}
       </Link>
@@ -34,7 +35,7 @@ export function CatalogDetailPage({ kind }: { kind: "fruits" | "ships" }) {
           )}
         </div>
         <div className="space-y-5">
-          <h1 className="comic text-5xl lg:text-6xl">
+          <h1 className={`${comic} text-5xl lg:text-6xl`}>
             {kind === "ships" ? boatName(item.name) : item.name}
           </h1>
           <p>

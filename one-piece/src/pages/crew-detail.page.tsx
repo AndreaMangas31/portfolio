@@ -1,3 +1,4 @@
+import { comic, pageWidth } from "../ui/styles";
 import { Link, useParams } from "react-router-dom";
 import { BookmarkButton } from "../features/bookmarks/components/Bookmarks";
 import { ResultLink } from "../features/catalog/components/ResultLink";
@@ -21,12 +22,12 @@ export const CrewDetailPage = () => {
       <ErrorState error={error ?? new Error("This crew could not be found.")} />
     );
   return (
-    <article className="page-width space-y-10 py-10">
+    <article className={`${pageWidth} space-y-10 py-10`}>
       <Link to="/explore?tab=crews" className="font-bold underline">
         Back to crews
       </Link>
       <header className="space-y-5">
-        <h1 className="comic text-5xl lg:text-7xl">{crew.name}</h1>
+        <h1 className={`${comic} text-5xl lg:text-7xl`}>{crew.name}</h1>
         <p>
           {crew.roman_name}
           {isYonkoCrew(crew.is_yonko) && " · Yonko Crew"}
@@ -49,7 +50,7 @@ export const CrewDetailPage = () => {
         <BookmarkButton id={`crews/${crew.id}`} />
       </header>
       <section>
-        <h2 className="comic mb-5 text-4xl">Members</h2>
+        <h2 className={`${comic} mb-5 text-4xl`}>Members</h2>
         {members.isLoading ? (
           <LoadingState label="Loading members…" />
         ) : members.error ? (
@@ -65,7 +66,7 @@ export const CrewDetailPage = () => {
         )}
       </section>
       <section>
-        <h2 className="comic mb-5 text-4xl">Ships</h2>
+        <h2 className={`${comic} mb-5 text-4xl`}>Ships</h2>
         {boats.isLoading ? (
           <LoadingState label="Loading ships…" />
         ) : boats.error ? (

@@ -1,20 +1,6 @@
 :root {
   --bar: clamp(68px, 6.8vw, 100px);
 }
-@layer components {
-  .page-width {
-    @apply mx-auto w-[90%] max-w-[1420px] xl:w-[87%];
-  }
-  .comic {
-    @apply font-comic font-normal leading-none tracking-wide;
-  }
-  .action {
-    @apply inline-flex items-center gap-2 rounded-lg bg-gold px-5 py-3 font-extrabold text-ink shadow-[0_3px_0_#dc9317] hover:bg-yellow-300;
-  }
-  .panel {
-    @apply rounded-xl border border-ink/15 bg-white/70 p-5;
-  }
-}
 :focus-visible {
   outline: 3px solid #0284c7;
   outline-offset: 3px;

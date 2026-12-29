@@ -1,3 +1,4 @@
+import { pageWidth } from "./styles";
 import { Bookmark, Menu, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
@@ -53,7 +54,7 @@ export const Header = () => {
       >
         <nav
           ref={nav}
-          className="page-width relative flex h-[var(--bar)] items-center justify-between"
+          className={`${pageWidth} relative flex h-[var(--bar)] items-center justify-between`}
           aria-label="Main"
         >
           <Link
