@@ -4,12 +4,61 @@ import asdPost3 from "../../../assets/experience/asd-post-3.webp";
 import asdWeb from "../../../assets/experience/asd-web.webp";
 import off2onWeb from "../../../assets/experience/off2on-web.webp";
 import salescalingWeb from "../../../assets/experience/salescaling-web.webp";
-import { professionalExperience } from "../../projects/services/data";
+import { ProjectExperience } from "./interfaces";
 import { DetailPage } from "../../details/services/interfaces";
 
 /** Year the career started (OFF2ON internship), for "+N years of experience". */
 export const CAREER_START_YEAR = 2021;
 export const yearsOfExperience = () => new Date().getFullYear() - CAREER_START_YEAR;
+
+export const professionalExperience: ProjectExperience[] = [
+  {
+    id: "asdaudit",
+    name: "ASD Smart Audit Solutions — Auditor & Quality Platform",
+    company: "ASD Smart Audit Solutions",
+    role: "Team Lead / Lead Front-End Developer",
+    period: "2024 - Present",
+    description:
+      "Lead the shared front-end that powers Auditor, Quality, and Confirmation. I set architecture standards, mentor developers, review production releases, and keep UI, performance, and accessibility consistent across products. I also work with React, AI, and agents on the same platform.",
+    link: "https://asdaudit.com/en/",
+    photo: "/asd-web.png",
+    tags: ["Vue 3", "React", "AI", "Agents"],
+    shortVideo: [
+      "https://www.linkedin.com/posts/auditing-software-distributor-sl_asd-auditorcloud-auditoraedadigital-activity-7374695861815107584-7B7p?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVaprkBzhP2Mi9AEsV_JnUUXMEVm5PvlnE",
+      "https://www.linkedin.com/posts/auditing-software-distributor-sl_asd-auditorcloud-auditoraedadigital-ugcPost-7376879885149097984-p-_r?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVaprkBzhP2Mi9AEsV_JnUUXMEVm5PvlnE",
+      "https://www.linkedin.com/posts/auditing-software-distributor-sl_asd-asdauditorcloud-auditoraedafinanciera-activity-7351563892105330693-IMSu?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVaprkBzhP2Mi9AEsV_JnUUXMEVm5PvlnE",
+    ],
+    shortVideoThumbnails: [
+      "/asd-post-1.png",
+      "/asd-post-2.png",
+      "/asd-post-3.png",
+    ],
+  },
+  {
+    id: "salescaling",
+    name: "Salescaling Platform",
+    company: "Salescaling",
+    role: "Frontend Developer",
+    period: "2023 - 2024",
+    description:
+      "Built the public website and the internal SaaS from scratch: a sales automation product with a scalable React architecture, SEO, and a UI aligned with the brand. Worked with design and backend to ship a cohesive product experience.",
+    link: "https://www.salescaling.com/",
+    photo: "/salescaling-web.png",
+    tags: ["React", "TypeScript", "Tailwind CSS", "SaaS"],
+  },
+  {
+    id: "off2on",
+    name: "OFF2ON (Devio)",
+    company: "OFF2ON",
+    role: "Front-End Developer",
+    period: "2022 - 2023",
+    description:
+      "Shipped modern React interfaces with Tailwind and Node.js, translating Figma and Adobe XD prototypes into accessible, responsive experiences. Improved legacy performance and learned REST integrations on the job.",
+    link: "/experience",
+    photo: "/off2on-web.png",
+    tags: ["React", "Tailwind CSS", "WCAG", "Figma"],
+  },
+];
 
 const previous = (id: string) => professionalExperience.find((item) => item.id === id);
 

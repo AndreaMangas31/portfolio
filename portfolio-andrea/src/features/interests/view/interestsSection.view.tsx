@@ -7,7 +7,7 @@ import { pill, transitionBase } from "../../../components/ui/styles";
 import { useReveal } from "../../../hooks/useReveal";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { fadeUpEnter } from "../../../utils/motion.utils";
-import { personalInterests } from "../../projects/services/data";
+import { personalInterests } from "../services/data";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const star = "absolute font-[Arial] font-normal leading-none text-interest-star [text-shadow:0_3px_theme(colors.interest-star-shadow)]";

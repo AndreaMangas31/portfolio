@@ -7,60 +7,11 @@ import onePieceCover from "../../../assets/projects/one-piece-cover.webp";
 import onePieceCoverStill from "../../../assets/projects/one-piece-cover-still.webp";
 import mathGameCover from "../../../assets/projects/math-game-cover.webp";
 import mathGameCoverStill from "../../../assets/projects/math-game-cover-still.webp";
-import { Interest, PersonalProject, ProjectExperience, Skill } from "./interfaces";
+import { PersonalProject } from "./interfaces";
 
 /** TFG report on Drive (used to come from VITE_DRIVE_TFG_LINK, now fixed). */
 export const tfgThesisUrl =
   "https://drive.google.com/file/d/1zsIWXga0aYoxVeP5Vv0zoCTcq7k_-Ld_/view?usp=sharing";
-
-export const professionalExperience: ProjectExperience[] = [
-  {
-    id: "asdaudit",
-    name: "ASD Smart Audit Solutions — Auditor & Quality Platform",
-    company: "ASD Smart Audit Solutions",
-    role: "Team Lead / Lead Front-End Developer",
-    period: "2024 - Present",
-    description:
-      "Lead the shared front-end that powers Auditor, Quality, and Confirmation. I set architecture standards, mentor developers, review production releases, and keep UI, performance, and accessibility consistent across products. I also work with React, AI, and agents on the same platform.",
-    link: "https://asdaudit.com/en/",
-    photo: "/asd-web.png",
-    tags: ["Vue 3", "React", "AI", "Agents"],
-    shortVideo: [
-      "https://www.linkedin.com/posts/auditing-software-distributor-sl_asd-auditorcloud-auditoraedadigital-activity-7374695861815107584-7B7p?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVaprkBzhP2Mi9AEsV_JnUUXMEVm5PvlnE",
-      "https://www.linkedin.com/posts/auditing-software-distributor-sl_asd-auditorcloud-auditoraedadigital-ugcPost-7376879885149097984-p-_r?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVaprkBzhP2Mi9AEsV_JnUUXMEVm5PvlnE",
-      "https://www.linkedin.com/posts/auditing-software-distributor-sl_asd-asdauditorcloud-auditoraedafinanciera-activity-7351563892105330693-IMSu?utm_source=share&utm_medium=member_desktop&rcm=ACoAADVaprkBzhP2Mi9AEsV_JnUUXMEVm5PvlnE",
-    ],
-    shortVideoThumbnails: [
-      "/asd-post-1.png",
-      "/asd-post-2.png",
-      "/asd-post-3.png",
-    ],
-  },
-  {
-    id: "salescaling",
-    name: "Salescaling Platform",
-    company: "Salescaling",
-    role: "Frontend Developer",
-    period: "2023 - 2024",
-    description:
-      "Built the public website and the internal SaaS from scratch: a sales automation product with a scalable React architecture, SEO, and a UI aligned with the brand. Worked with design and backend to ship a cohesive product experience.",
-    link: "https://www.salescaling.com/",
-    photo: "/salescaling-web.png",
-    tags: ["React", "TypeScript", "Tailwind CSS", "SaaS"],
-  },
-  {
-    id: "off2on",
-    name: "OFF2ON (Devio)",
-    company: "OFF2ON",
-    role: "Front-End Developer",
-    period: "2022 - 2023",
-    description:
-      "Shipped modern React interfaces with Tailwind and Node.js, translating Figma and Adobe XD prototypes into accessible, responsive experiences. Improved legacy performance and learned REST integrations on the job.",
-    link: "/experience",
-    photo: "/off2on-web.png",
-    tags: ["React", "Tailwind CSS", "WCAG", "Figma"],
-  },
-];
 
 export const personalProjects: PersonalProject[] = [
   {
@@ -172,80 +123,5 @@ export const personalProjects: PersonalProject[] = [
     link: "/multimedia-engineering",
     photo: "/tfg-image.png",
     tags: ["UX/UI", "GDevelop", "Pedagogy"],
-  },
-];
-
-export const softSkills: Skill[] = [
-  { name: "Leadership", percentage: 90 },
-  { name: "Team collaboration", percentage: 87 },
-  { name: "Problem-solving", percentage: 85 },
-  { name: "Attention to detail", percentage: 100 },
-  { name: "Adaptability", percentage: 88 },
-  { name: "Communication", percentage: 82 },
-  { name: "Time management", percentage: 85 },
-  { name: "Mentoring", percentage: 80 },
-];
-
-/** Interests, same order as the design buttons. */
-export const personalInterests: Interest[] = [
-  {
-    name: "Anime & Video Games",
-    label: "Anime & video games",
-    description:
-      "I’m passionate about immersive stories and expressive art styles. Anime and games inspire me to think creatively and explore unique worlds.",
-    story:
-      "One Piece got me curious about building a world you could browse. So I made an explorer for its characters and Devil Fruits.",
-    related: { label: "Visit the explorer", href: "/projects/one-piece" },
-    callout: "One more level?",
-  },
-  {
-    name: "Drawing",
-    label: "Drawing",
-    description:
-      "I enjoy sketching and digital illustration — it helps me relax and express ideas visually beyond the screen.",
-    story:
-      "I like to sketch an idea before opening Figma. Drawing lets me play with expressions, shapes and colour without worrying about a grid.",
-    related: { label: "From sketch to interface", href: "/coding-design" },
-    callout: "Pencil first!",
-  },
-  {
-    name: "Travel & Nature",
-    label: "Travel & nature",
-    description:
-      "I like discovering new places and cultures — it helps me find inspiration and fresh perspectives.",
-    story:
-      "A walk somewhere new gives me time to look around. I notice the colours of a trail, a street sign or a hand-drawn map.",
-    related: { label: "How I learnt to design", href: "/multimedia-engineering" },
-    callout: "Outside for a bit!",
-  },
-  {
-    name: "UI/UX Design",
-    label: "UI/UX design",
-    description:
-      "I love crafting interfaces that feel intuitive and visually consistent, combining aesthetics and usability.",
-    story:
-      "I love the small decisions that make an interface feel obvious. In my maths game, I could see exactly where kids got stuck.",
-    related: { label: "See the game", href: "/projects/math-game" },
-    callout: "Try it out!",
-  },
-  {
-    name: "Web Performance Optimization",
-    label: "Web performance",
-    description:
-      "I enjoy experimenting with performance audits and improving loading speed through code optimization.",
-    story:
-      "I like finding the reason a page feels slow. I follow a click through the network requests, the data and the render, then measure it again.",
-    related: { label: "Explore my stack", href: "/toolkit" },
-    callout: "Every ms counts.",
-  },
-  {
-    name: "AI Tools & Automation",
-    label: "AI & automation",
-    description:
-      "Exploring ways to integrate AI into development workflows to save time and improve creativity.",
-    story:
-      "I build agents at work and experiment at home. My voice assistant can practise Japanese with me and control the TV.",
-    related: { label: "Meet Besto Friendo", href: "/projects/besto-friendo" },
-    callout: "Hey, Besto!",
   },
 ];
