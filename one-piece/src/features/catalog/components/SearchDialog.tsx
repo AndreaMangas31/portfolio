@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, X } from "lucide-react";
-import { entryPath, matches, normalize, useCatalog } from "../hooks/useCatalog";
+import { normalize } from "../../../shared/helpers";
+import { entryPath, matches, useCatalog } from "../hooks/useCatalog";
 import { ResultLink } from "./ResultLink";
 
 export function SearchDialog({ close }: { close: () => void }) {

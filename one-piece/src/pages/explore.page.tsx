@@ -10,7 +10,6 @@ import { useBookmarks } from "../features/bookmarks/components/Bookmarks";
 import {
   entryPath,
   matches,
-  normalize,
   parseSection,
   Section,
   sections,
@@ -19,7 +18,7 @@ import {
 } from "../features/catalog/hooks/useCatalog";
 import { ResultLink } from "../features/catalog/components/ResultLink";
 import { useInfiniteSlice } from "../features/fruit/hooks/useInfiniteSlice";
-import { isYonkoCrew } from "../shared/helpers";
+import { isYonkoCrew, normalize } from "../shared/helpers";
 import { CharacterCard } from "../ui/cards/CharacterCard";
 import { FruitCard } from "../ui/cards/FruitCard";
 import { CrewCard } from "../ui/cards/CrewCard";

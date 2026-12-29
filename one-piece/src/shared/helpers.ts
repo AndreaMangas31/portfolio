@@ -1,3 +1,10 @@
+export function normalize(value: string) {
+  return value
+    .normalize("NFD")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
 const portraitFolders = [
   "luffy",
   "zoro",

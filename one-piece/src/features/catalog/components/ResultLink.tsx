@@ -1,13 +1,14 @@
 import { Anchor, Cherry, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { boatName, characterName, displayValue } from "../../../shared/helpers";
+import { CharacterThumbnail } from "../../../ui/media/CharacterThumbnail";
 import { ShipArt } from "../../../ui/media/ShipArt";
 import { entryPath, Entry } from "../hooks/useCatalog";
 
 export function ResultLink({ entry }: { entry: Entry }) {
   const { kind, item } = entry;
   const Icon = {
-    characters: Anchor,
+    characters: null,
     fruits: Cherry,
     crews: Users,
     ships: null,
@@ -36,7 +37,12 @@ export function ResultLink({ entry }: { entry: Entry }) {
           "grid size-12 shrink-0 place-items-center rounded-lg " + color
         }
       >
-        {Icon ? (
+        {kind === "characters" ? (
+          <CharacterThumbnail
+            name={item.name}
+            fallback={<Anchor aria-hidden="true" />}
+          />
+        ) : Icon ? (
           <Icon aria-hidden="true" />
         ) : (
           <ShipArt id={item.id} thumbnail />

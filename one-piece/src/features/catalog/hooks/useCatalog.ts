@@ -8,7 +8,7 @@ import {
   type Crew,
   type Fruit,
 } from "../../../api/interfaces";
-import { boatName } from "../../../shared/helpers";
+import { boatName, normalize } from "../../../shared/helpers";
 import { useGetFruits } from "../../fruit/hooks/useGetFruits";
 
 export const sections = {
@@ -36,12 +36,6 @@ export type Entry =
 
 export function entryPath({ kind, item }: Entry) {
   return "/" + kind.slice(0, -1) + "/" + item.id;
-}
-export function normalize(value: string) {
-  return value
-    .normalize("NFD")
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, "");
 }
 export function matches({ kind, item }: Entry, term: string) {
   return (

@@ -5,6 +5,7 @@ import { Character, STRAW_HAT_CREW_ID } from "../../api/interfaces";
 import { CharacterDescription } from "../../features/character/components/CharacterDescription";
 import { portraitStyles } from "../../features/character/components/portraitStyles";
 import { characterName, displayValue, getInitials } from "../../shared/helpers";
+import { CharacterThumbnail } from "../media/CharacterThumbnail";
 import { CharacterArt } from "../media/CharacterArt";
 
 export const CharacterCard = ({ character }: { character: Character }) => {
@@ -18,7 +19,10 @@ export const CharacterCard = ({ character }: { character: Character }) => {
     return (
       <Link to={to} className="panel flex items-center gap-3 hover:border-ink">
         <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-orange-100 font-bold">
-          {getInitials(character.name)}
+          <CharacterThumbnail
+            name={character.name}
+            fallback={getInitials(character.name)}
+          />
         </span>
         <span className="min-w-0 break-words">
           <b>{characterName(character.name)}</b>

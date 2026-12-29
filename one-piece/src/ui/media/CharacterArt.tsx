@@ -1,3 +1,4 @@
+import { portraitUrl } from "../../features/character/portraitLookup";
 import { useState } from "react";
 import {
   CharacterPose,
@@ -20,10 +21,10 @@ export const CharacterArt = ({
   alt,
   onLoad,
 }: CharacterArtProps) => {
-  const [failed, setFailed] = useState(false);
-  const src = getCharacterArtPath(name, pose);
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const src = getCharacterArtPath(name, pose) ?? portraitUrl(name);
 
-  if (!src || failed) {
+  if (!src || src === failedSrc) {
     if (pose === "attack" && onLoad) return null;
     return (
       <div
@@ -41,7 +42,8 @@ export const CharacterArt = ({
       onLoad={onLoad}
       alt={alt ?? name}
       className={className}
-      onError={() => setFailed(true)}
+      referrerPolicy="no-referrer"
+      onError={() => setFailedSrc(src)}
     />
   );
 };
