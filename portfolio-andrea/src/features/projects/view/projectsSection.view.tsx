@@ -1,4 +1,3 @@
-import "../projects.css";
 import { Eyebrow, Section, SectionTitle } from "../../../components/ui/section.component";
 import { TextLink } from "../../../components/ui/textLink.component";
 import { AvatarImage } from "../../../components/ui/avatarImage.component";
@@ -6,36 +5,45 @@ import { useReveal } from "../../../hooks/useReveal";
 import { personalProjects } from "../services/data";
 import { ProjectCard } from "../components/projectCard.component";
 import { PosterArt } from "../components/posters.component";
+import { posterClasses } from "../components/posters.styles";
 
 export const ProjectsSection = () => {
   const headRef = useReveal<HTMLDivElement>();
   return (
-    <Section id="projects">
-      <div className="phead" ref={headRef}>
+    <Section id="projects" className="bg-card">
+      <div className="mb-11 flex items-end justify-between single:mb-[26px]" ref={headRef}>
         <div>
           <Eyebrow>Selected projects</Eyebrow>
-          <SectionTitle highlight="curiosity.">Built out of</SectionTitle>
+          <SectionTitle
+            highlight="curiosity."
+            className="narrow:text-[length:5.1vw] compact:text-[length:5.8vw] single:text-[length:clamp(38px,10.4vw,55px)] xxs:text-[35px]"
+            highlightClassName="single:block"
+          >
+            Built out of
+          </SectionTitle>
         </div>
-        <div className="peek">
-          <span>Things I’ve built</span>
-          <AvatarImage name="cto" alt="Andrea holding her laptop" />
+        <div className="relative w-[154px] self-stretch narrow:w-[124px] single:w-[29%] single:flex-none xxs:w-[26%]">
+          <span className="absolute bottom-[15px] right-[95%] rotate-[-9deg] whitespace-nowrap font-pen text-[25px] font-normal leading-[normal] narrow:text-[22px] compact:hidden">
+            Things I’ve built
+          </span>
+          <AvatarImage name="cto" alt="Andrea holding her laptop" className="absolute bottom-[-46px] right-0 w-full single:bottom-[-28px]" />
         </div>
       </div>
-      <div className="projectgrid">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-[52px] single:grid-cols-1 single:gap-[34px]">
         {personalProjects.map((project, index) => (
           <ProjectCard
             key={project.id}
             title={project.name.replace(" (TFG)", "")}
             subtitle={project.subtitle}
             href={`/projects/${project.slug}`}
-            posterClassName={project.poster}
+            posterClassName={posterClasses[project.poster]}
             poster={<PosterArt kind={project.poster} />}
             previewImage={project.preview}
             revealDelay={index % 2 ? 90 : 0}
           />
         ))}
       </div>
-      <TextLink className="next" href="#about" icon="down">
+      <TextLink className="mx-auto mb-0 mt-[55px] single:mt-9" href="#about" icon="down">
         The story behind the game
       </TextLink>
     </Section>

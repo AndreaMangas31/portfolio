@@ -4,35 +4,39 @@ import { Icon } from "../../../components/ui/icon.component";
 import { useReveal } from "../../../hooks/useReveal";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { PreviewImage } from "../services/interfaces";
+import { posterBox } from "./posters.styles";
 
 interface ProjectCardProps {
   title: string;
   subtitle: string;
-  /** Ruta de la ficha de detalle. */
+  /** Detail route. */
   href: string;
-  /** Clase de la ilustración (voice, trend, pirate, math). */
+  /** Poster background classes (see posterClasses). */
   posterClassName: string;
-  /** Ilustración decorativa de la portada. */
+  /** Decorative poster art. */
   poster: ReactNode;
   /**
-   * Captura real: aparece con un fundido al pasar el ratón o enfocar con teclado.
-   * Sin movimiento el cambio es instantáneo. En pantallas táctiles se mantiene la ilustración
-   * (la captura se ve dentro de la ficha).
+   * Real screenshot: fades in on hover or keyboard focus (instant with motion off).
+   * Touch screens keep the art; the screenshot shows up in the detail.
    */
   previewImage?: PreviewImage;
-  /** Retraso de la entrada al hacer scroll (las tarjetas pares entran un poco después). */
+  /** Scroll-in delay (every other card comes a bit later). */
   revealDelay?: number;
 }
 
 export const ProjectCard = ({ title, subtitle, href, posterClassName, poster, previewImage, revealDelay = 0 }: ProjectCardProps) => {
   const ref = useReveal<HTMLAnchorElement>({ delay: revealDelay });
   return (
-    <SmartLink ref={ref} href={href} className="project">
-      <div className={cx("poster", posterClassName)} aria-hidden="true">
+    <SmartLink ref={ref} href={href} className="group block min-w-0 text-left">
+      <div
+        // hover zooms every layer of the poster a little
+        className={cx(posterBox, posterClassName, "[&>*]:[transition:scale_.45s_cubic-bezier(.2,.82,.22,1)] group-hover:[&>*]:[scale:1.05]")}
+        aria-hidden="true"
+      >
         {poster}
         {previewImage && (
           <img
-            className="preview"
+            className="absolute inset-0 z-[1] h-full w-full object-cover opacity-0 ![transition:opacity_.35s_ease,scale_.45s_cubic-bezier(.2,.82,.22,1)] group-hover:opacity-100 group-focus-visible:opacity-100 touch:hidden"
             src={previewImage.src}
             width={previewImage.width}
             height={previewImage.height}
@@ -42,12 +46,17 @@ export const ProjectCard = ({ title, subtitle, href, posterClassName, poster, pr
           />
         )}
       </div>
-      <div className="caption">
+      <div className="mt-[19px] flex items-center justify-between gap-[15px] single:mt-[13px]">
         <div>
-          <h3>{title}</h3>
-          <span>{subtitle}</span>
+          <h3 className="text-[length:clamp(23px,2.1vw,32px)] leading-[1.15] tracking-[-0.05em]">{title}</h3>
+          <span className="mt-1.5 block tracking-[-0.02em] text-soft single:mt-[3px] single:text-[14px] xxs:text-[13px]">
+            {subtitle}
+          </span>
         </div>
-        <Icon name="ne" />
+        <Icon
+          name="ne"
+          className="h-[42px] w-[42px] rounded-[50%] border border-line p-2.5 [transition:all_.25s] group-hover:rotate-[8deg] group-hover:bg-ink group-hover:text-contrast single:h-[34px] single:w-[34px] single:p-[7px]"
+        />
       </div>
     </SmartLink>
   );
