@@ -39,6 +39,7 @@
   --peach: #fff0e2;
   --contrast: #fff;
   --dark: #112c24;
+  --lead-bg: #fffbef;
 }
 :root.dark {
   --ink: #f4f8ef;
@@ -52,6 +53,7 @@
   --peach: #352b25;
   --contrast: #112721;
   --dark: #0a1512;
+  --lead-bg: #22231c;
   color-scheme: dark;
 }
 
