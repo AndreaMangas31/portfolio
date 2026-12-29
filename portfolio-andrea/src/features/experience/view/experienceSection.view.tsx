@@ -43,7 +43,7 @@ export const ExperienceSection = () => {
   return (
     <Section id="work">
       <Eyebrow>Experience</Eyebrow>
-      <SectionTitle highlight="tech.">My path in</SectionTitle>
+      <SectionTitle highlight="tech">My path in</SectionTitle>
       <div className="workgrid">
         <div className="guide" ref={guideRef}>
           <SpeechBubble live bubbleRef={speechRef}>
