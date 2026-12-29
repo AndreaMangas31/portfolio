@@ -1,4 +1,4 @@
-export type CaseVisual = "compare" | "timeline" | "merge";
+export type CaseVisual = "compare" | "timeline" | "merge" | "layers";
 
 export interface ImpactCase {
   id: string;
@@ -79,6 +79,21 @@ export const impactCases: ImpactCase[] = [
       href: "https://www.linkedin.com/posts/asd-2026-ugcPost-7539684826014990337-uq73/",
     },
   },
+  {
+    id: "pqc",
+    topic: "Security",
+    headline: "Post-quantum encryption",
+    short: "Post-quantum",
+    caption: "Work in progress",
+    value: "3",
+    unit: "areas covered",
+    visual: "layers",
+    title: "Getting ready for quantum computers",
+    paragraphs: [
+      "As CTO, I decided we’re moving to **post-quantum encryption**. Data encrypted today could be decrypted by future quantum computers, so I want us ready before that happens.",
+      "The change covers three areas: **data in transit**, **passwords** and **storage on AWS**. It’s **work in progress**.",
+    ],
+  },
 ];
 
 /** Bug comparison for the refactor case: November 2025 vs March 2025 (the baseline). */
@@ -86,3 +101,6 @@ export const bugComparison = [
   { label: "March 2025", bar: "w-[64cqw] opacity-40" },
   { label: "November 2025", bar: "w-[12.8cqw]" },
 ];
+
+/** Areas covered by the post-quantum encryption case. */
+export const pqcLayers = ["In transit", "Passwords", "AWS storage"];
