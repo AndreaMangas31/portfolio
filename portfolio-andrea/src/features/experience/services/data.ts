@@ -49,7 +49,7 @@ export interface Job {
 export const jobs: Job[] = [
   {
     id: "asd",
-    company: "ASD Audit",
+    company: "ASD Smart Audit Solutions",
     meta: "Since 2024 · Now Full Stack Engineer & CTO",
     summary:
       "I build the AI agents our developers use every day, from a coding assistant to an AWS alert monitor. I also work on the shared frontend for Auditor, Quality and Confirmation.",
@@ -200,7 +200,7 @@ export const careerPages: Record<string, DetailPage> = {
         ],
       },
       {
-        title: previous("asdaudit")?.name ?? "ASD Audit",
+        title: previous("asdaudit")?.name ?? "ASD Smart Audit Solutions",
         meta: previous("asdaudit")?.tags?.join(" · "),
         paragraphs: [previous("asdaudit")?.description ?? ""],
       },
