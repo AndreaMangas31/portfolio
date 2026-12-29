@@ -40,6 +40,7 @@
   --contrast: #fff;
   --dark: #112c24;
   --lead-bg: #fffbef;
+  --logo-dot: #2bbb7c;
 }
 :root.dark {
   --ink: #f4f8ef;
@@ -54,6 +55,7 @@
   --contrast: #112721;
   --dark: #0a1512;
   --lead-bg: #22231c;
+  --logo-dot: #78ebad;
   color-scheme: dark;
 }
 

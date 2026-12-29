@@ -91,6 +91,8 @@ export interface Job {
   /** Speech bubble line when this job is open. */
   quote: string;
   more: { label: string; href: string };
+  /** Optional second link next to `more`, e.g. "Meet the agents". */
+  extra?: { label: string; href: string };
   posts?: boolean;
 }
 
@@ -105,6 +107,7 @@ export const jobs: Job[] = [
     tags: ["React", "Vue 3", "Node.js", "AI agents"],
     quote: "I build tools for the developers I work with.",
     more: { label: "Explore all 3 roles ↗", href: "/experience/asd" },
+    extra: { label: "Meet the agents ↓", href: "#agents" },
     posts: true,
   },
   {

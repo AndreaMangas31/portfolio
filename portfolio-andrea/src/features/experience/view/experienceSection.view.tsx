@@ -36,9 +36,16 @@ export const ExperienceSection = () => {
       <>
         <p className={cx(bodyText, "max-w-[95%] pb-3.5 pt-[17px] text-[17px] leading-[1.6] narrow:text-[16px] single:text-[16px]")}><RichText text={job.summary} /></p>
         <Tags items={job.tags} />
-        <SmartLink className="inline-block border-b pt-[15px] border-b-line font-bold hover:text-brand" href={job.more.href}>
-          {job.more.label}
-        </SmartLink>
+        <div className="flex flex-wrap gap-x-5">
+          <SmartLink className="inline-block border-b pt-[15px] border-b-line font-bold hover:text-brand" href={job.more.href}>
+            {job.more.label}
+          </SmartLink>
+          {job.extra && (
+            <SmartLink className="inline-block border-b pt-[15px] border-b-line font-bold hover:text-brand" href={job.extra.href}>
+              {job.extra.label}
+            </SmartLink>
+          )}
+        </div>
         {job.posts && <AsdPosts onDark />}
       </>
     ),

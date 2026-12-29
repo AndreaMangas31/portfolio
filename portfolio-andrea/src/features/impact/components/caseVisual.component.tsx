@@ -1,11 +1,13 @@
+import { Icon } from "../../../components/ui/icon.component";
 import { cx } from "../../../utils/generalFunctions.utils";
-import { bugComparison, ImpactCase } from "../services/data";
+import { bugComparison, ImpactCase, pqcLayers } from "../services/data";
 
 // each case paints its visual with its own tint (text) + background
 const paints = {
   compare: "bg-case-fix-paint text-case-fix-tint",
   timeline: "bg-case-ship-paint text-case-ship-tint",
   merge: "bg-case-unify-paint text-case-unify-tint",
+  layers: "bg-case-secure-paint text-case-secure-tint",
 };
 
 const smallLabel = "text-[length:clamp(13px,4.7cqw,19px)] tiny:text-[11px]";
@@ -75,7 +77,36 @@ const Merge = () => (
   </div>
 );
 
-const visuals = { compare: Compare, timeline: Timeline, merge: Merge };
+// rows rise in one after another once the section is seen
+const layerDelays = ["", "[animation-delay:120ms]", "[animation-delay:240ms]"];
+
+// plain list (no boxes), rows packed at the top of a taller slot than the other visuals (26cqw vs 20cqw)
+// so there's more room above the card's bottom edge
+const Layers = () => (
+  <div
+    className="flex h-[26cqw] flex-col justify-start gap-[2.4cqw]"
+    role="img"
+    aria-label="Post-quantum encryption for data in transit, passwords and storage on AWS"
+  >
+    {pqcLayers.map((label, i) => (
+      <div
+        key={label}
+        className={cx(
+          "flex items-center gap-[2.6cqw] font-medium tracking-[-0.03em] group-[.seen]/cases:animate-unveil",
+          smallLabel,
+          layerDelays[i],
+        )}
+      >
+        <span className="grid h-[6.4cqw] w-[6.4cqw] flex-none place-items-center rounded-[50%] bg-case-secure-tint text-case-secure-paint">
+          <Icon name="lock" className="h-[3.4cqw] w-[3.4cqw]" />
+        </span>
+        {label}
+      </div>
+    ))}
+  </div>
+);
+
+const visuals = { compare: Compare, timeline: Timeline, merge: Merge, layers: Layers };
 
 /** Coloured card on the left of a case: caption, big figure and a small graphic. */
 export const CaseVisual = ({ study }: { study: ImpactCase }) => {
