@@ -102,8 +102,8 @@ export const Header = () => {
               className="flex items-center gap-2 rounded-full border-current/40 p-2.5 font-bold sm:border xl:px-4"
             >
               <Search size={20} />
-              <span className="hidden xl:inline">Search</span>
-              <kbd className="ml-5 hidden rounded border border-current/40 px-1.5 text-sm xl:inline">
+              <span className="hidden pr-5 xl:inline">Search</span>
+              <kbd className="hidden rounded border border-current/40 px-1.5 text-sm xl:inline">
                 /
               </kbd>
             </button>

@@ -20,7 +20,7 @@ export const FruitArt = ({
   const useFallback = !filename || failed;
 
   return (
-    <figure className="mb-2">
+    <figure className="pb-2">
       <img
         loading="lazy"
         src={useFallback ? MISSING_FRUIT_SRC : filename}

@@ -23,10 +23,10 @@ export const CharacterCardSection = () => {
   return (
     <section
       id="crew"
-      className={`${pageWidth} pt-9 lg:pt-12`}
+      className={`${pageWidth} flex flex-col gap-3 pt-9 lg:pt-12`}
       aria-labelledby="crew-title"
     >
-      <div className="mb-3 flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2">
         <h2
           id="crew-title"
           className={`${comic} flex items-center gap-2 leading-none text-[clamp(1.45rem,6.6vw,2.1rem)] sm:gap-4 lg:text-[clamp(2.4rem,3.55vw,3.8rem)]`}
@@ -34,15 +34,16 @@ export const CharacterCardSection = () => {
           <img src="/images/hat.svg" alt="" className="w-[1.35em]" />
           Straw Hat Crew
         </h2>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-5">
           <Link
             to={"/crew/" + STRAW_HAT_CREW_ID}
-            className="mr-3 hidden border-b-2 border-ink font-bold hover:text-customRed-700 sm:block"
+            className="hidden border-b-2 border-ink font-bold hover:text-customRed-700 sm:block"
           >
             View crew
           </Link>
-          {members?.length
-            ? [ChevronLeft, ChevronRight].map((Icon, i) => (
+          {members?.length ? (
+            <div className="flex gap-2">
+              {[ChevronLeft, ChevronRight].map((Icon, i) => (
                 <button
                   key={i}
                   type="button"
@@ -54,8 +55,9 @@ export const CharacterCardSection = () => {
                 >
                   <Icon size={20} aria-hidden="true" />
                 </button>
-              ))
-            : null}
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
       {isLoading && <LoadingState label="Loading the crew..." />}

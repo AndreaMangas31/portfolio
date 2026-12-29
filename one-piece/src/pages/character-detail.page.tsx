@@ -58,8 +58,8 @@ export const CharacterDetailPage = () => {
               </div>
             ))}
           </dl>
-          <div>
-            <h2 className="mb-1 text-sm text-slate-600">Haki</h2>
+          <div className="grid gap-1">
+            <h2 className="text-sm text-slate-600">Haki</h2>
             {loadingHaki ? (
               "Loading…"
             ) : hakiError ? (
@@ -80,16 +80,16 @@ export const CharacterDetailPage = () => {
         </div>
       </div>
       <div className="grid items-start gap-6 md:grid-cols-2">
-        <section>
-          <h2 className={`${comic} mb-4 text-3xl`}>Crew</h2>
+        <section className="grid gap-4">
+          <h2 className={`${comic} text-3xl`}>Crew</h2>
           {character.crew ? (
             <CrewCard crew={character.crew} />
           ) : (
             <p>None recorded</p>
           )}
         </section>
-        <section>
-          <h2 className={`${comic} mb-4 text-3xl`}>Devil Fruit</h2>
+        <section className="grid gap-4">
+          <h2 className={`${comic} text-3xl`}>Devil Fruit</h2>
           {character.fruit ? (
             <FruitCard fruit={character.fruit} />
           ) : (

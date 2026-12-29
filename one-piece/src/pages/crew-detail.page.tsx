@@ -49,8 +49,8 @@ export const CrewDetailPage = () => {
         </dl>
         <BookmarkButton id={`crews/${crew.id}`} />
       </header>
-      <section>
-        <h2 className={`${comic} mb-5 text-4xl`}>Members</h2>
+      <section className="grid gap-5">
+        <h2 className={`${comic} text-4xl`}>Members</h2>
         {members.isLoading ? (
           <LoadingState label="Loading members…" />
         ) : members.error ? (
@@ -65,8 +65,8 @@ export const CrewDetailPage = () => {
           </div>
         )}
       </section>
-      <section>
-        <h2 className={`${comic} mb-5 text-4xl`}>Ships</h2>
+      <section className="grid gap-5">
+        <h2 className={`${comic} text-4xl`}>Ships</h2>
         {boats.isLoading ? (
           <LoadingState label="Loading ships…" />
         ) : boats.error ? (

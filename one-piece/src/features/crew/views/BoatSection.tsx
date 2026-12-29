@@ -24,11 +24,11 @@ export const BoatSection = () => {
       )}
       {boat && (
         <div className="overflow-hidden rounded-2xl bg-ink bg-[url(/images/background.webp)] bg-cover bg-[position:76%_center]">
-          <div className="bg-gradient-to-t from-ink via-ink/80 p-7 pt-48 text-white sm:bg-gradient-to-r sm:p-[6%]">
+          <div className="flex flex-col items-start gap-6 bg-gradient-to-t from-ink via-ink/80 p-7 pt-48 text-white sm:bg-gradient-to-r sm:p-[6%]">
             <h2 className={`${comic} text-4xl sm:text-5xl`}>
               {boatName(boat.name)}
             </h2>
-            <p className="my-6 max-w-md text-lg">
+            <p className="max-w-md text-lg">
               {boat.description ||
                 (boat.id === 1
                   ? "From the East Blue to the skies above Jaya, the Straw Hats’ first ship carried them farther than anyone imagined."

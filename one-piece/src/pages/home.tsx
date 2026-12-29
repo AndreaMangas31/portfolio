@@ -18,7 +18,7 @@ export const MainPage = () => (
       </div>
     </section>
     <CharacterCardSection />
-    <section className={`${pageWidth} my-12 flex flex-col items-center justify-around gap-8 md:my-20 md:flex-row`}>
+    <section className={`${pageWidth} flex flex-col items-center justify-around gap-8 py-12 md:py-20 md:flex-row`}>
       <div className="max-w-lg space-y-5 text-lg leading-relaxed">
         <h2 className={`${comic} text-4xl sm:text-5xl`}>What is One Piece?</h2>
         <p>

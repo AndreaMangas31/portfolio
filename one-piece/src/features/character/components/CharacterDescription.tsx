@@ -15,12 +15,12 @@ export const CharacterDescription = ({
     <h3 className={`${comic} text-[clamp(1rem,12cqw,2.1rem)] leading-none`}>
       {characterName(character.name)}
     </h3>
-    <p className="mt-1 text-[clamp(.8rem,7cqw,1.15rem)]">
+    <p className="pt-1 text-[clamp(.8rem,7cqw,1.15rem)]">
       {displayValue(character.job)}
     </p>
     <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 group-data-[active]:grid-rows-[1fr] group-data-[active]:opacity-100 motion-reduce:transition-none">
       <div className="overflow-hidden text-[clamp(.72rem,6.6cqw,1.1rem)]">
-        <p className="mb-1 mt-2 text-gold">{formatBounty(character.bounty)}</p>
+        <p className="pb-1 pt-2 text-gold">{formatBounty(character.bounty)}</p>
         <p>Height {displayValue(character.size)}</p>
       </div>
     </div>
