@@ -5,7 +5,7 @@ import { BoatSection } from "../features/crew/views/BoatSection";
 
 export const MainPage = () => (
   <>
-    <section className="grid min-h-[calc(var(--bar)+clamp(395px,110vw,575px))] items-end overflow-hidden border-b-[5px] border-ink bg-oceanBlue-500 bg-[url(/images/background.png)] bg-cover bg-[position:75%_center] pt-[var(--bar)] sm:min-h-[calc(var(--bar)+clamp(355px,41vw,840px))] sm:items-center sm:bg-[position:50%_64%]">
+    <section className="grid min-h-[calc(var(--bar)+clamp(395px,110vw,575px))] items-end overflow-hidden border-b-[5px] border-ink bg-oceanBlue-500 bg-[url(/images/background.webp)] bg-cover bg-[position:75%_center] pt-[var(--bar)] sm:min-h-[calc(var(--bar)+clamp(355px,41vw,840px))] sm:items-center sm:bg-[position:50%_64%]">
       <div className="page-width pb-[5%] sm:pb-0">
         <h1 className="w-fit origin-left -rotate-[5deg] font-comic text-[clamp(3.55rem,13.7vw,5rem)] leading-[.96] tracking-[.012em] text-white drop-shadow-[.028em_.055em_0_#071a35] [-webkit-text-stroke:.077em_#071a35] [paint-order:stroke_fill] sm:text-[min(7.7vw,10rem)]">
           <Link to="/explore">

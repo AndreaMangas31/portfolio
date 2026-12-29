@@ -34,7 +34,7 @@ export function getCharacterArtPath(
   const folder = getFolderName(apiName);
   if (!folder) return null;
   const filePose = pose === "idle" ? "iddle" : "attack";
-  return `/images/characters/${folder}/${folder}-${filePose}.png`;
+  return `/images/characters/${folder}/${folder}-${filePose}.webp`;
 }
 
 export function getInitials(name: string): string {

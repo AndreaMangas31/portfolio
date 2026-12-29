@@ -1,7 +1,7 @@
 import type { Fruit } from "../../api/interfaces";
 import { useState } from "react";
 
-const MISSING_FRUIT_SRC = "/images/missing-fruit.png";
+const MISSING_FRUIT_SRC = "/images/missing-fruit.webp";
 
 interface FruitArtProps {
   name: string;

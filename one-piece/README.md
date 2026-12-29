@@ -43,8 +43,8 @@ Rutas en `src/api/apiRoute.ts`. Datos vía hooks `useX` en `src/features/<nombre
 
 Drop local art into `public/images/`:
 
-- `background.png`, `logo.png`, `description-photo.png`, `treasure.png`
-- `characters/{name}/{name}-iddle.png` and `{name}-attack.png` for Straw Hats
+- `background.webp`, `logo.png`, `description-photo.png`, `favicon.png`, `icon-192.png`
+- `characters/{name}/{name}-iddle.webp` and `{name}-attack.webp` for Straw Hats (WebP, max 1200px)
 
 Hover or focus a Straw Hat card to reveal its bounty and height. On touchscreens, use the pose button. The idle portrait stays visible until the attack image loads. Adjust the crops for each pair in `src/features/character/components/portraitStyles.ts`.
 

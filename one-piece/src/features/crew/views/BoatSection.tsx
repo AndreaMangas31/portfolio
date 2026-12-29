@@ -22,7 +22,7 @@ export const BoatSection = () => {
         <EmptyState message="No ship found for this crew." />
       )}
       {boat && (
-        <div className="overflow-hidden rounded-2xl bg-ink bg-[url(/images/background.png)] bg-cover bg-[position:76%_center]">
+        <div className="overflow-hidden rounded-2xl bg-ink bg-[url(/images/background.webp)] bg-cover bg-[position:76%_center]">
           <div className="bg-gradient-to-t from-ink via-ink/80 p-7 pt-48 text-white sm:bg-gradient-to-r sm:p-[6%]">
             <h2 className="comic text-4xl sm:text-5xl">
               {boatName(boat.name)}

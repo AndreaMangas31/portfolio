@@ -15,7 +15,7 @@ export function ShipArt({ id, thumbnail = false }: ShipArtProps) {
 
   return (
     <img
-      src="/images/background.png"
+      src="/images/background.webp"
       alt={thumbnail ? "" : "Going Merry"}
       loading={thumbnail ? "lazy" : "eager"}
       className={

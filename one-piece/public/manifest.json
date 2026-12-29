@@ -3,7 +3,7 @@
   "name": "One Piece Character Explorer",
   "icons": [
     {
-      "src": "/images/treasure.png",
+      "src": "/images/icon-192.png",
       "type": "image/png",
       "sizes": "192x192"
     }
