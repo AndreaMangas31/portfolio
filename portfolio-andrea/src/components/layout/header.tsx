@@ -10,7 +10,7 @@ import { interactive, transitionBase, pageContainer } from "../ui/styles";
 import { Logo } from "./logo";
 
 const navClasses = cx(
-  "absolute left-1/2 flex -translate-x-1/2 items-center gap-[38px] text-[15px]",
+  "absolute left-1/2 flex -translate-x-1/2 items-center gap-[clamp(12px,1.8vw,28px)] text-[15px]",
   "narrow:gap-[23px] compact:gap-5 compact:text-[14px]",
   "tablet:static tablet:transform-none tablet:gap-4 tablet:text-[14px] tight:gap-[11px] tight:text-[13px]",
   // mobile: dropdown under the bar
@@ -60,6 +60,7 @@ export const Header = () => {
               className={cx(
                 linkClasses,
                 item.mobileOnly && "hidden tablet:block single:flex",
+                item.highlight && "text-brand",
                 active === item.href.slice(1) && activeClasses,
               )}
               aria-current={active === item.href.slice(1) ? "true" : undefined}

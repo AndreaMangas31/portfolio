@@ -18,5 +18,7 @@ export const DEFAULT_LOOK = 1;
 
 export const heroCopy = {
   greeting: "Hello, world!",
-  lead: "I build interfaces in React and Vue, connect them to APIs and make AI agents for developers.",
+  lead: "I build web apps with React and Vue,",
+  leadLink: "lead an engineering team",
+  leadEnd: "and create AI tools for developers.",
 };
