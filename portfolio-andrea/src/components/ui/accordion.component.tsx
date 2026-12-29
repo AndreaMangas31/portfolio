@@ -9,16 +9,13 @@ export interface AccordionItem {
 
 interface AccordionProps {
   items: AccordionItem[];
-  /** Índice abierto al principio (null = todos cerrados). */
+  /** Open index at start (null = all closed). */
   defaultOpen?: number | null;
-  /** Avisa al abrir o cerrar; recibe el índice abierto o null. */
+  /** Called on open/close with the open index or null. */
   onChange?: (open: number | null) => void;
 }
 
-/**
- * Acordeón con <details>/<summary> nativos: se maneja con teclado (Tab + Enter/Espacio)
- * sin JavaScript extra. Solo un panel abierto a la vez.
- */
+/** Native <details>/<summary> accordion: keyboard works for free. One panel open at a time. */
 export const Accordion = ({ items, defaultOpen = 0, onChange }: AccordionProps) => {
   const [open, setOpen] = useState<number | null>(defaultOpen);
   return (
@@ -26,6 +23,8 @@ export const Accordion = ({ items, defaultOpen = 0, onChange }: AccordionProps) 
       {items.map((item, index) => (
         <details
           key={item.id}
+          // the panel content fades in when it opens
+          className="group border-b border-b-line py-[25px] single:py-[21px] [&[open]>*:not(summary)]:animate-unveil"
           open={open === index}
           onToggle={(event) => {
             const isOpen = event.currentTarget.open;
@@ -38,9 +37,9 @@ export const Accordion = ({ items, defaultOpen = 0, onChange }: AccordionProps) 
             }
           }}
         >
-          <summary>
+          <summary className="flex cursor-pointer items-center [list-style:none] justify-between text-[length:clamp(25px,2.35vw,36px)] font-bold leading-[1.16] tracking-[-0.045em] [&::-webkit-details-marker]:hidden">
             {item.summary}
-            <Icon name="plus" />
+            <Icon name="plus" className="[transition:all_.3s] group-open:rotate-45" />
           </summary>
           {item.content}
         </details>
