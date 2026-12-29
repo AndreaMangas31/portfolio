@@ -1,11 +1,13 @@
+import { Icon } from "../../../components/ui/icon.component";
 import { cx } from "../../../utils/generalFunctions.utils";
-import { bugComparison, ImpactCase } from "../services/data";
+import { bugComparison, ImpactCase, pqcLayers } from "../services/data";
 
 // each case paints its visual with its own tint (text) + background
 const paints = {
   compare: "bg-case-fix-paint text-case-fix-tint",
   timeline: "bg-case-ship-paint text-case-ship-tint",
   merge: "bg-case-unify-paint text-case-unify-tint",
+  layers: "bg-case-secure-paint text-case-secure-tint",
 };
 
 const smallLabel = "text-[length:clamp(13px,4.7cqw,19px)] tiny:text-[11px]";
@@ -75,7 +77,32 @@ const Merge = () => (
   </div>
 );
 
-const visuals = { compare: Compare, timeline: Timeline, merge: Merge };
+// rows rise in one after another once the section is seen
+const layerDelays = ["", "[animation-delay:120ms]", "[animation-delay:240ms]"];
+
+const Layers = () => (
+  <div
+    className="flex h-[20cqw] flex-col justify-between gap-[1.6cqw]"
+    role="img"
+    aria-label="Post-quantum encryption for data in transit, passwords and storage on AWS"
+  >
+    {pqcLayers.map((label, i) => (
+      <div
+        key={label}
+        className={cx(
+          "flex flex-1 items-center gap-[2.4cqw] rounded-[1.6cqw] border-[0.5cqw] border-current bg-white/40 px-[3cqw] font-bold tracking-[-0.03em] group-[.seen]/cases:animate-unveil",
+          smallLabel,
+          layerDelays[i],
+        )}
+      >
+        <Icon name="lock" className="h-[4cqw] w-[4cqw]" />
+        {label}
+      </div>
+    ))}
+  </div>
+);
+
+const visuals = { compare: Compare, timeline: Timeline, merge: Merge, layers: Layers };
 
 /** Coloured card on the left of a case: caption, big figure and a small graphic. */
 export const CaseVisual = ({ study }: { study: ImpactCase }) => {

@@ -142,6 +142,8 @@ export default {
         "case-ship-paint": "#ffe1c9",
         "case-unify-tint": "#473680",
         "case-unify-paint": "#e5e0ff",
+        "case-secure-tint": "#1d4a78",
+        "case-secure-paint": "#d9eafb",
 
         // agents section (fixed pastel art, same in light and dark)
         "agent-selected": "#15352b",
