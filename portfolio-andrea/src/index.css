@@ -72,33 +72,10 @@
   transition: none !important;
 }
 
-/* shared keyframes still used by section css (they move to tailwind.config as sections migrate) */
-@keyframes blink {
-  50% { opacity: 0; }
-}
+/* keyframes still used by css that hasn't moved to tailwind yet (the rest live in tailwind.config) */
 @keyframes grow {
   from { transform: scaleX(0); }
 }
-@keyframes rise {
-  from { transform: scaleY(0.04); }
-}
-@keyframes drift {
-  50% { translate: 0 -7px; rotate: 4deg; }
-}
-@keyframes glint {
-  50% { scale: 1.095; rotate: 12deg; }
-}
 @keyframes unveil {
   from { opacity: 0; translate: 0 9px; }
-}
-@keyframes write {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
-}
-@keyframes popIn {
-  from { opacity: 0.3; translate: 0 30px; }
-}
-@keyframes pulse {
-  from { transform: scaleY(0.6); }
-  to { transform: scaleY(1.25); }
 }

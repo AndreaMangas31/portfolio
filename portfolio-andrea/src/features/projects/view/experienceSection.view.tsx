@@ -32,13 +32,12 @@ export const ProjectsSection = () => {
   }, []);
 
   return (
-    <SectionTemplate id="work">
+    <SectionTemplate>
       <div className="w-full text-center">
         <GradientTitle text="Experience & Skills" />
       </div>
 
       <div
-        id="projects"
         className="flex flex-col lg:flex-row w-full items-start md:items-center h-full gap-8"
       >
         <Tabs

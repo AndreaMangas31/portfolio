@@ -12,27 +12,27 @@ span {
 
 /******** Hide scrollbar *****/
 .main-layout::-webkit-scrollbar {
-  width: 0px; /* Ajusta el ancho de la scrollbar */
-  background: transparent; /* Fondo transparente */
+  width: 0px; /* scrollbar width */
+  background: transparent; /* transparent bg */
 }
 .main-layout {
-  scrollbar-width: thin; /* Reduce el ancho de la scrollbar */
-  scrollbar-color: transparent transparent; /* Colores transparentes para la scrollbar y el fondo */
+  scrollbar-width: thin; /* thinner scrollbar */
+  scrollbar-color: transparent transparent; /* transparent thumb and track */
 }
 ::-webkit-scrollbar {
-  width: 0px; /* Ancho del scrollbar */
-  height: 0px; /* Altura para scroll horizontal */
-  background: transparent; /* Fondo transparente para el scrollbar */
+  width: 0px; /* scrollbar width */
+  height: 0px; /* horizontal scrollbar height */
+  background: transparent; /* transparent scrollbar bg */
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: transparent; /* Fondo transparente para el pulgar */
+  background-color: transparent; /* transparent thumb */
 }
 
 /* Firefox */
 * {
-  scrollbar-width: none; /* Hace la barra de desplazamiento más delgada */
-  scrollbar-color: transparent transparent; /* Pulgar y pista transparentes */
+  scrollbar-width: none; /* hide scrollbar */
+  scrollbar-color: transparent transparent; /* transparent thumb and track */
 }
 
 /* Circles moving around the screen background */
@@ -43,7 +43,7 @@ span {
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  z-index: 0; /* Detrás del contenido */
+  z-index: 0; /* behind the content */
 }
 
 .blob {
@@ -121,7 +121,7 @@ html {
   color: white;
 }
 .dark .flipped-card-front {
-  background-color: #6ef29ef0; /* Verde oscuro para modo oscuro */
+  background-color: #6ef29ef0; /* dark mode color */
   color: black;
 }
 .dark .flipped-card-back {

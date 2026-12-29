@@ -1,9 +1,9 @@
 import { HTMLAttributes, ReactNode } from "react";
-import { wrap } from "./styles";
+import { pageContainer } from "./styles";
 import { cx } from "../../utils/generalFunctions.utils";
 
 /** Small mono caps label with the «//» prefix. */
-export const Eyebrow = ({ children, className }: { children: ReactNode; className?: string }) => (
+export const SectionLabel = ({ children, className }: { children: ReactNode; className?: string }) => (
   <div
     className={cx(
       "flex items-center gap-[9px] font-mono text-[13px] font-normal uppercase tracking-[0.085em] text-brand single:text-[11px]",
@@ -22,9 +22,10 @@ interface SectionTitleProps {
   /** Puts the highlight on a new line. */
   breakBefore?: boolean;
   className?: string;
+  highlightClassName?: string;
 }
 
-export const SectionTitle = ({ children, highlight, breakBefore, className }: SectionTitleProps) => (
+export const SectionTitle = ({ children, highlight, breakBefore, className, highlightClassName }: SectionTitleProps) => (
   <h2
     className={cx(
       // relative/left + pt instead of margins: same spot, no margin
@@ -37,7 +38,7 @@ export const SectionTitle = ({ children, highlight, breakBefore, className }: Se
     {highlight && (
       <>
         {breakBefore ? <br /> : " "}
-        <em className="not-italic text-brand">{highlight}</em>
+        <em className={cx("not-italic text-brand", highlightClassName)}>{highlight}</em>
       </>
     )}
   </h2>
@@ -58,7 +59,7 @@ export const Section = ({ id, wrapClassName, className, children, after, ...rest
     {...rest}
     className={cx(id !== "home" && "border-t border-t-line py-[100px] compact:py-[74px] single:py-16", className)}
   >
-    <div className={cx(wrap, wrapClassName)}>{children}</div>
+    <div className={cx(pageContainer, wrapClassName)}>{children}</div>
     {after}
   </section>
 );

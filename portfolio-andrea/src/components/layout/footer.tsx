@@ -1,7 +1,7 @@
 import { site } from "../../config/site";
 import { IconLink } from "../ui/button.component";
 import { Icon } from "../ui/icon.component";
-import { interactive, wrap } from "../ui/styles";
+import { interactive, pageContainer } from "../ui/styles";
 import { cx } from "../../utils/generalFunctions.utils";
 import { Logo } from "./logo";
 
@@ -10,7 +10,7 @@ const linkIcon = "h-4 w-4 single:h-[13px] single:w-[13px]";
 
 export const Footer = () => (
   <footer
-    className={cx(wrap, "flex items-center justify-between gap-[30px] border-t border-t-line py-7 single:gap-4 single:py-6")}
+    className={cx(pageContainer, "flex items-center justify-between gap-[30px] border-t border-t-line py-7 single:gap-4 single:py-6")}
   >
     <Logo
       label="Andrea Mangas, back to top"

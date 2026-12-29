@@ -22,15 +22,15 @@ export const Logo = ({ label, className, bloomClassName }: LogoProps) => (
   >
     <span
       className={cx(
-        "grid h-[34px] w-[34px] rotate-[12deg] place-items-center [transition:transform_.65s] group-hover:rotate-[102deg] single:h-[26px] single:w-[26px]",
+        "grid h-[34px] w-[34px] rotate-[12deg] place-items-center transition-transform duration-[650ms] ease-[ease] group-hover:rotate-[102deg] single:h-[26px] single:w-[26px]",
         bloomClassName,
       )}
       aria-hidden="true"
     >
       {PETALS.map((deg) => (
-        <b
+        <span
           key={deg}
-          className="h-[34px] w-[7px] rounded-[6px] bg-brand [grid-area:1/1] single:h-[26px] single:w-[5.5px]"
+          className="[font-size:inherit] h-[34px] w-[7px] rounded-[6px] bg-brand [grid-area:1/1] single:h-[26px] single:w-[5.5px]"
           style={{ transform: `rotate(${deg}deg)` }}
         />
       ))}
