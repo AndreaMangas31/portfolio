@@ -80,7 +80,7 @@ export function BookmarkButton({ id }: { id: BookmarkId }) {
       aria-pressed={active}
       onClick={() => toggle(id)}
     >
-      <Bookmark size={19} fill={active ? "#ffcf39" : "none"} />
+      <Bookmark size={19} className={active ? "fill-gold" : ""} />
       {active ? "Bookmarked" : "Bookmark"}
     </button>
   );

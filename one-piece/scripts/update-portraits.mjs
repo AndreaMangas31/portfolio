@@ -4,12 +4,12 @@ import { copyFile, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import source from "../src/features/character/portraitSource.json" with { type: "json" };
 
 const output = fileURLToPath(
   new URL("../src/features/character/portraits/", import.meta.url)
 );
-const root =
-  "https://hlryizauzapedkefdviw.supabase.co/storage/v1/object/public/characters/";
+const root = source.baseUrl;
 const columns = 8;
 const perSheet = columns * columns;
 const normalize = (name) =>

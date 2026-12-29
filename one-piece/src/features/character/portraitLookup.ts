@@ -1,8 +1,8 @@
 import { normalize } from "../../shared/helpers";
 import { columns, portraits, sheets } from "./portraits";
+import source from "./portraitSource.json";
 
-const baseUrl =
-  "https://hlryizauzapedkefdviw.supabase.co/storage/v1/object/public/characters/";
+const { baseUrl } = source;
 const byName = new Map(
   portraits.map(([key, file], index) => [key, { file, index }])
 );

@@ -113,7 +113,7 @@ export const Header = () => {
               aria-label="Bookmarks"
               onClick={() => setOpen(false)}
             >
-              <Bookmark fill={saved.length ? "#ffcf39" : "none"} />
+              <Bookmark className={saved.length ? "fill-gold" : ""} />
             </Link>
             <button
               type="button"
