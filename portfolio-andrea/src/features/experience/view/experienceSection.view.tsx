@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { site } from "../../../config/site";
 import { Accordion } from "../../../components/ui/accordion.component";
 import { AvatarImage } from "../../../components/ui/avatarImage.component";
-import { Eyebrow, Section, SectionTitle } from "../../../components/ui/section.component";
+import { SectionLabel, Section, SectionTitle } from "../../../components/ui/section.component";
 import { SmartLink } from "../../../components/ui/smartLink.component";
 import { SpeechBubble } from "../../../components/ui/speechBubble.component";
 import { Tags } from "../../../components/ui/tags.component";
@@ -49,7 +49,7 @@ export const ExperienceSection = () => {
       // dark section: re-tint the tokens for everything inside
       className="bg-deep text-experience-ink [--green:theme(colors.experience-green)] [--ink:theme(colors.experience-ink)] [--line:theme(colors.experience-line)] [--pop:theme(colors.experience-pop)] [--soft:theme(colors.experience-soft)]"
     >
-      <Eyebrow>Experience</Eyebrow>
+      <SectionLabel>Experience</SectionLabel>
       <SectionTitle highlight="tech">My path in</SectionTitle>
       <div className="grid pt-[60px] grid-cols-[40%_53%] items-start justify-between narrow:grid-cols-[42%_52%] single:pt-[30px] single:flex single:flex-col single:items-stretch single:gap-5">
         <div

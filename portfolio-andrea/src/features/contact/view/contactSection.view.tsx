@@ -2,7 +2,7 @@ import { site } from "../../../config/site";
 import { Footer } from "../../../components/layout/footer";
 import { AvatarImage } from "../../../components/ui/avatarImage.component";
 import { LinkButton } from "../../../components/ui/button.component";
-import { Eyebrow, Section, SectionTitle } from "../../../components/ui/section.component";
+import { SectionLabel, Section, SectionTitle } from "../../../components/ui/section.component";
 import { bodyText } from "../../../components/ui/styles";
 import { useReveal } from "../../../hooks/useReveal";
 import { cx } from "../../../utils/generalFunctions.utils";
@@ -17,7 +17,7 @@ export const ContactSection = () => {
       after={<Footer />}
     >
       <div className="pb-[50px] pt-[18px] single:pb-2.5 single:pt-0">
-        <Eyebrow>Contact</Eyebrow>
+        <SectionLabel>Contact</SectionLabel>
         <SectionTitle className="text-[length:clamp(78px,9vw,136px)] leading-[1.03] tracking-[-0.088em] compact:text-[length:9.7vw] single:text-[length:17vw]">
           Let’s talk
         </SectionTitle>

@@ -1,6 +1,6 @@
 import { AvatarImage } from "../../../components/ui/avatarImage.component";
 import { Icon } from "../../../components/ui/icon.component";
-import { Eyebrow, Section, SectionTitle } from "../../../components/ui/section.component";
+import { SectionLabel, Section, SectionTitle } from "../../../components/ui/section.component";
 import { SkillBar } from "../../../components/ui/skillBar.component";
 import { TextLink } from "../../../components/ui/textLink.component";
 import { useReveal } from "../../../hooks/useReveal";
@@ -14,7 +14,7 @@ export const SkillsSection = () => {
   const gridRef = useReveal<HTMLDivElement>();
   return (
     <Section id="skills">
-      <Eyebrow>Skills</Eyebrow>
+      <SectionLabel>Skills</SectionLabel>
       <div className="flex items-center justify-between">
         <SectionTitle highlight="build">How I</SectionTitle>
         <div className="flex items-center justify-between gap-5 self-end" ref={tipRef}>

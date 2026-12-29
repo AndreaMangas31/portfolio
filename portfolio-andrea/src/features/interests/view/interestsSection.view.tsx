@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AvatarImage } from "../../../components/ui/avatarImage.component";
-import { Eyebrow, Section, SectionTitle } from "../../../components/ui/section.component";
+import { SectionLabel, Section, SectionTitle } from "../../../components/ui/section.component";
 import { SpeechBubble } from "../../../components/ui/speechBubble.component";
 import { TextLink } from "../../../components/ui/textLink.component";
 import { pill, transitionBase } from "../../../components/ui/styles";
@@ -54,7 +54,7 @@ export const InterestsSection = () => {
         </SpeechBubble>
       </div>
       <div className="single:contents" ref={offRef}>
-        <Eyebrow className="single:order-[-2]">Interests</Eyebrow>
+        <SectionLabel className="single:order-[-2]">Interests</SectionLabel>
         <SectionTitle highlight="drives me" className="single:order-[-1] single:mt-[-17px]">
           What
         </SectionTitle>
