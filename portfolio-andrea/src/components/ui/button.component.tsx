@@ -1,5 +1,5 @@
 import { AnchorHTMLAttributes, ButtonHTMLAttributes, forwardRef } from "react";
-import { Glyph, Icon, IconName } from "./icon.component";
+import { IconSvg, Icon, IconName } from "./icon.component";
 import { interactive, transitionBase } from "./styles";
 import { cx, externalProps } from "../../utils/generalFunctions.utils";
 
@@ -62,7 +62,7 @@ export const IconLink = ({ icon, label, className, href, ...rest }: IconLinkProp
     {...rest}
     className={cx(iconBox, className)}
   >
-    <Glyph name={icon} />
+    <IconSvg name={icon} />
   </a>
 );
 
@@ -80,7 +80,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(({ icon
     {...rest}
     className={cx(iconBox, className)}
   >
-    <Glyph name={icon} />
+    <IconSvg name={icon} />
   </button>
 ));
 IconButton.displayName = "IconButton";
