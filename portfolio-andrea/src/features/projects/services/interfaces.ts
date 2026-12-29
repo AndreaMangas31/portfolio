@@ -9,12 +9,6 @@ export interface Project {
   link: string;
 }
 
-export interface ProjectExperience extends Card {
-  company: string;
-  role: string;
-  period: string;
-}
-
 /** Cover art per project: css art, or "image" for a picture (see `cover`). */
 export type ProjectCoverKind = "voice" | "trend" | "image";
 
@@ -56,14 +50,4 @@ export interface PersonalProject extends Card {
   /** Real screenshot shown on card hover/focus. */
   preview: PreviewImage;
   links: DetailLink[];
-}
-
-export interface Skill {
-  name: string;
-  percentage: number;
-}
-
-export interface Interest {
-  name: string;
-  description: string;
 }
