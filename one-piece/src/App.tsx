@@ -6,6 +6,7 @@ import { MainPage } from "./pages/home";
 import { CharacterDetailPage } from "./pages/character-detail.page";
 import { ExplorePage } from "./pages/explore.page";
 import { CrewDetailPage } from "./pages/crew-detail.page";
+import { NotFoundPage } from "./pages/not-found.page";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -35,6 +36,7 @@ function App() {
               path="/fruit/:id"
               element={<CatalogDetailPage kind="fruits" />}
             />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </MainLayout>
       </QueryClientProvider>
