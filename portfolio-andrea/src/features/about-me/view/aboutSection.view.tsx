@@ -15,11 +15,11 @@ export const AboutSection = () => {
       id="about"
       className="bg-peach"
       // two columns; on mobile the article "melts" so label, title and art can be reordered
-      wrapClassName="grid grid-cols-[46%_46%] items-center justify-between narrow:grid-cols-[44%_50%] single:flex single:flex-col single:items-stretch single:gap-[26px]"
+      wrapClassName="grid grid-cols-[46%_46%] items-center justify-between narrow:grid-cols-[44%_50%] single:flex single:flex-col single:items-stretch single:gap-0"
     >
       <div
         className={cx(
-          "relative isolate flex aspect-[1.04] items-end overflow-hidden rounded-[28px] bg-[#ffdbc1] single:order-[-1] single:aspect-[1.3]",
+          "relative isolate flex aspect-[1.04] items-end single:justify-center overflow-hidden rounded-[28px] bg-[#ffdbc1] single:order-[-1] single:aspect-[1.3]",
           gridPattern,
         )}
         ref={artRef}
@@ -33,7 +33,8 @@ export const AboutSection = () => {
         </span>
         <AvatarImage
           name="teacher"
-          className="mb-[-5%] w-full narrow:ml-[-3%] narrow:w-[106%] single:mx-auto single:mb-[-6%] single:w-[87%]"
+          // pokes out the bottom: top % is of the art height (5% of width at 1.04, 6% at 1.3)
+          className="relative top-[5.2%] z-[-1] narrow:left-[-3%] narrow:w-[106%] single:left-0 single:top-[7.8%] single:w-[87%]"
         />
       </div>
       <article className="single:contents">
@@ -41,17 +42,17 @@ export const AboutSection = () => {
         <SectionTitle
           highlight="a classroom"
           breakBefore
-          className="mb-7 compact:text-[44px] single:order-[-2] single:m-0 single:mt-[-12px] single:text-[length:clamp(38px,10.4vw,55px)]"
+          className="pb-7 compact:text-[44px] single:order-[-2] single:pb-[26px] single:pt-[14px] single:text-[length:clamp(38px,10.4vw,55px)]"
         >
           Lessons from
         </SectionTitle>
         {aboutParagraphs.map((text, index) => (
-          <p key={text} className={cx(bodyText, "narrow:text-[16px]", index > 0 && "mt-4 single:mt-[-13px]")}>
+          <p key={text} className={cx(bodyText, "narrow:text-[16px]", index > 0 ? "pt-4 single:pt-[13px]" : "single:pt-[26px]")}>
             {text}
           </p>
         ))}
         <div
-          className="mt-[27px] grid grid-cols-2 gap-x-6 gap-y-0 tablet:grid-cols-1 tablet:gap-0 single:m-0 single:grid-cols-1 single:gap-0"
+          className="grid grid-cols-2 gap-x-6 gap-y-0 pt-[27px] tablet:grid-cols-1 tablet:gap-0 single:grid-cols-1 single:pt-[26px] single:gap-0"
           ref={pathsRef}
         >
           {aboutPaths.map((path) => (

@@ -10,8 +10,8 @@ import { posterClasses } from "../components/posters.styles";
 export const ProjectsSection = () => {
   const headRef = useReveal<HTMLDivElement>();
   return (
-    <Section id="projects" className="bg-card">
-      <div className="mb-11 flex items-end justify-between single:mb-[26px]" ref={headRef}>
+    <Section id="projects" className="bg-card" wrapClassName="flex flex-col">
+      <div className="flex items-end justify-between pb-11 single:pb-[26px]" ref={headRef}>
         <div>
           <Eyebrow>Selected projects</Eyebrow>
           <SectionTitle
@@ -26,7 +26,7 @@ export const ProjectsSection = () => {
           <span className="absolute bottom-[15px] right-[95%] rotate-[-9deg] whitespace-nowrap font-pen text-[25px] font-normal leading-[normal] narrow:text-[22px] compact:hidden">
             Things I’ve built
           </span>
-          <AvatarImage name="cto" alt="Andrea holding her laptop" className="absolute bottom-[-46px] right-0 w-full single:bottom-[-28px]" />
+          <AvatarImage name="cto" alt="Me holding my laptop" className="absolute bottom-[-46px] right-0 w-full single:bottom-[-28px]" />
         </div>
       </div>
       <div className="grid grid-cols-2 gap-x-8 gap-y-[52px] single:grid-cols-1 single:gap-[34px]">
@@ -43,7 +43,7 @@ export const ProjectsSection = () => {
           />
         ))}
       </div>
-      <TextLink className="mx-auto mb-0 mt-[55px] single:mt-9" href="#about" icon="down">
+      <TextLink className="self-center pt-[55px] single:pt-9" href="#about" icon="down">
         The story behind the game
       </TextLink>
     </Section>

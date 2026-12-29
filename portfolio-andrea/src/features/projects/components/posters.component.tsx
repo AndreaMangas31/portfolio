@@ -56,24 +56,26 @@ const fakeRow =
 const FakeRow = ({ children }: { children: string }) => (
   <div className={fakeRow}>
     <span className="h-[2cqw] w-[2cqw] rounded-[50%] bg-[#a5baff]" />
-    {children} <b className="ml-auto">↗</b>
+    <span className="flex-1">{children}</span>
+    <b>↗</b>
   </div>
 );
 
 const TrendPoster = ({ live }: ArtProps) => (
-  <div className="absolute left-[11%] top-[15%] w-[78%] rotate-[-4deg] rounded-t-[2.6cqw] bg-[#131e20] px-[4cqw] py-[3.2cqw] font-dm text-[length:2.5cqw] font-bold leading-[normal] tracking-[-0.03em] text-white shadow-[0_3cqw_6cqw_#1422293d]">
+  <div className="absolute left-[11%] top-[15%] flex w-[78%] rotate-[-4deg] flex-col gap-[2cqw] rounded-t-[2.6cqw] bg-[#131e20] px-[4cqw] py-[3.2cqw] font-dm text-[length:2.5cqw] font-bold leading-[normal] tracking-[-0.03em] text-white shadow-[0_3cqw_6cqw_#1422293d]">
     <div className="flex items-center gap-[1cqw]">
-      <span className="font-[Arial] text-[length:4cqw] font-normal leading-none text-[#b4ff9b]">✳</span>{" IntelliTrends "}
-      <small className="ml-auto font-[Mono] text-[length:1.6cqw] font-normal leading-[normal] text-[#b1edc1]">● &nbsp; Live feed</small>
+      <span className="font-[Arial] text-[length:4cqw] font-normal leading-none text-[#b4ff9b]">✳</span>
+      <span className="flex-1">IntelliTrends</span>
+      <small className="font-[Mono] text-[length:1.6cqw] font-normal leading-[normal] text-[#b1edc1]">● &nbsp; Live feed</small>
     </div>
-    <div className="mt-[2cqw] border-t border-t-[#fff2] pt-[2cqw] text-[length:4cqw] tracking-[-0.05em]">
+    <div className="border-t border-t-[#fff2] pt-[2cqw] text-[length:4cqw] tracking-[-0.05em]">
       <div>
         Today’s briefing
-        <div className="my-[1cqw] font-[Mono] text-[length:1.5cqw] font-normal leading-[normal] tracking-[0] text-[#b0beb9]">
+        <div className="py-[1cqw] font-[Mono] text-[length:1.5cqw] font-normal leading-[normal] tracking-[0] text-[#b0beb9]">
           Technology &nbsp; / &nbsp; Top stories
         </div>
       </div>
-      <div className="mb-[2cqw] flex h-[14cqw] gap-[0.62cqw] [align-items:end] overflow-hidden">
+      <div className="flex h-[16cqw] pb-[2cqw] gap-[0.62cqw] [align-items:end] overflow-hidden">
         <Bars
           heights={chartHeights}
           className={cx(

@@ -27,7 +27,7 @@ interface ProjectCardProps {
 export const ProjectCard = ({ title, subtitle, href, posterClassName, poster, previewImage, revealDelay = 0 }: ProjectCardProps) => {
   const ref = useReveal<HTMLAnchorElement>({ delay: revealDelay });
   return (
-    <SmartLink ref={ref} href={href} className="group block min-w-0 text-left">
+    <SmartLink ref={ref} href={href} className="group flex min-w-0 flex-col gap-[19px] text-left single:gap-[13px]">
       <div
         // hover zooms every layer of the poster a little
         className={cx(posterBox, posterClassName, "[&>*]:[transition:scale_.45s_cubic-bezier(.2,.82,.22,1)] group-hover:[&>*]:[scale:1.05]")}
@@ -46,10 +46,10 @@ export const ProjectCard = ({ title, subtitle, href, posterClassName, poster, pr
           />
         )}
       </div>
-      <div className="mt-[19px] flex items-center justify-between gap-[15px] single:mt-[13px]">
-        <div>
-          <h3 className="text-[length:clamp(23px,2.1vw,32px)] leading-[1.15] tracking-[-0.05em]">{title}</h3>
-          <span className="mt-1.5 block tracking-[-0.02em] text-soft single:mt-[3px] single:text-[14px] xxs:text-[13px]">
+      <div className="flex items-center justify-between gap-[15px]">
+        <div className="flex flex-col gap-1.5 single:gap-[3px]">
+          <h3 className="text-[length:clamp(23px,2.1vw,32px)] font-bold leading-[1.15] tracking-[-0.05em]">{title}</h3>
+          <span className="tracking-[-0.02em] text-soft single:text-[14px] xxs:text-[13px]">
             {subtitle}
           </span>
         </div>

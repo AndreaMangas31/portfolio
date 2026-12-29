@@ -11,7 +11,7 @@ interface DetailDialogProps {
 }
 
 /** Big images inside a dialog: fit the screen, sit on the wash color. */
-export const dialogImage = "max-h-[85dvh] bg-wash object-contain object-[center_bottom]";
+export const dialogImage = "max-h-[85dvh] w-full bg-wash object-contain object-[center_bottom]";
 
 /** Text column under the poster/scene of a detail. */
 export const DetailInfo = ({ children }: { children: ReactNode }) => (
@@ -20,7 +20,7 @@ export const DetailInfo = ({ children }: { children: ReactNode }) => (
 
 /** Detail title (h2). */
 export const DetailTitle = ({ id, children }: { id?: string; children: ReactNode }) => (
-  <h2 id={id} className="mb-4 text-[length:clamp(30px,5vw,47px)] font-bold leading-[1.03] tracking-[-0.07em]">
+  <h2 id={id} className="pb-4 text-[length:clamp(30px,5vw,47px)] font-bold leading-[1.03] tracking-[-0.07em]">
     {children}
   </h2>
 );
@@ -54,7 +54,7 @@ export const DetailDialog = ({ onClose, children, labelledBy, label }: DetailDia
       aria-labelledby={labelledBy}
       aria-label={labelledBy ? undefined : label}
       // every <p> inside reads like body copy
-      className="max-h-[90dvh] w-[min(92%,660px)] max-w-[96vw] overscroll-contain rounded-[24px] border-0 bg-paper p-0 text-ink backdrop:bg-[#081a13ac] backdrop:backdrop-blur-[8px] [&_p+p]:mt-3 [&_p]:text-[18px] [&_p]:leading-[1.6] [&_p]:tracking-[-0.015em] [&_p]:text-soft single:[&_p]:text-[16px]"
+      className="max-h-[90dvh] w-[min(92%,660px)] max-w-[96vw] overscroll-contain rounded-[24px] border-0 bg-paper p-0 text-ink backdrop:bg-[#081a13ac] backdrop:backdrop-blur-[8px] [&_p+p]:pt-3 [&_p]:text-[18px] [&_p]:leading-[1.6] [&_p]:tracking-[-0.015em] [&_p]:text-soft single:[&_p]:text-[16px]"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
@@ -65,6 +65,7 @@ export const DetailDialog = ({ onClose, children, labelledBy, label }: DetailDia
     >
       <IconButton
         ref={closeRef}
+        // negative bottom margin lets the floating button overlap the content, no gap/padding way to do that
         className="sticky right-[15px] top-[14px] z-[2] float-right mb-[-54px] mr-[14px] mt-[14px] h-10 w-10 rounded-[50%] bg-white p-2.5 text-[#183025] shadow-[0_3px_12px_#1112]"
         icon="x"
         label="Close dialog"

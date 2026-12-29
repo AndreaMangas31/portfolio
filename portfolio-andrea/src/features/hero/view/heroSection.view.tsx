@@ -36,11 +36,11 @@ export const HeroSection = () => {
           >
             <Icon name="term" className="single:w-[19px]" />
             {heroCopy.greeting}
-            <span className="ml-[-6px] h-[18px] w-2 animate-caret bg-pop single:h-4" />
+            <span className="relative left-[-6px] h-[18px] w-2 animate-caret bg-pop single:h-4" />
           </div>
           <h1
             data-enter
-            className="mb-[29px] ml-[-0.056em] mt-[23px] text-[length:clamp(90px,9.24vw,132px)] font-bold leading-[0.876] tracking-[-0.087em] narrow:text-[length:9.55vw] single:mb-[18px] single:ml-[-0.05em] single:mt-[14px] single:text-[length:min(18.9vw,100px)] single:leading-[0.91]"
+            className="relative left-[-0.056em] pb-[29px] pt-[23px] text-[length:clamp(90px,9.24vw,132px)] font-bold leading-[0.876] tracking-[-0.087em] narrow:text-[length:9.55vw] single:left-[-0.05em] single:pb-[18px] single:pt-[14px] single:text-[length:min(18.9vw,100px)] single:leading-[0.91]"
           >
             Andrea
             <br />
@@ -56,27 +56,30 @@ export const HeroSection = () => {
             data-enter
             className={cx(
               bodyText,
-              "mb-[30px] mt-[15px] max-w-[435px] text-pretty narrow:max-w-[96%] narrow:text-[17px] compact:text-[16px] single:mb-[18px] single:mt-[10px] single:max-w-[390px] single:text-[15px] single:leading-[1.43]",
+              "max-w-[435px] pb-[30px] pt-[15px] text-pretty narrow:max-w-[96%] narrow:text-[17px] compact:text-[16px] single:max-w-[390px] single:pb-[18px] single:pt-[10px] single:text-[15px] single:leading-[1.43]",
             )}
           >
             {heroCopy.lead}
           </p>
-          <div data-enter className="flex items-center gap-6 narrow:gap-5 compact:gap-4 single:gap-[21px] xxs:gap-[15px]">
-            <LinkButton href="#projects" icon="down" className="mr-2 narrow:mr-0 single:mr-0.5 single:h-11">
+          {/* button sits a bit further from the icons, so they get their own group */}
+          <div data-enter className="flex items-center gap-8 narrow:gap-5 compact:gap-4 single:gap-[23px] xxs:gap-[17px]">
+            <LinkButton href="#projects" icon="down" className="single:h-11">
               View projects
             </LinkButton>
-            <IconLink href={site.github} icon="git" label="GitHub" className={socialIcon} />
-            <IconLink href={site.linkedin} icon="in" label="LinkedIn" className={socialIcon} />
-            {site.cv.href && (
-              <IconLink
-                href={site.cv.href}
-                download={site.cv.fileName}
-                icon="download"
-                label="Download CV (PDF)"
-                title="Download CV"
-                className={socialIcon}
-              />
-            )}
+            <div className="flex items-center gap-6 narrow:gap-5 compact:gap-4 single:gap-[21px] xxs:gap-[15px]">
+              <IconLink href={site.github} icon="git" label="GitHub" className={socialIcon} />
+              <IconLink href={site.linkedin} icon="in" label="LinkedIn" className={socialIcon} />
+              {site.cv.href && (
+                <IconLink
+                  href={site.cv.href}
+                  download={site.cv.fileName}
+                  icon="download"
+                  label="Download CV (PDF)"
+                  title="Download CV"
+                  className={socialIcon}
+                />
+              )}
+            </div>
           </div>
         </div>
         <AvatarPose data-enter />

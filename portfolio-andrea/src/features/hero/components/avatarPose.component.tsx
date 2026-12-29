@@ -20,14 +20,14 @@ const poses = [
 ];
 const dot = "h-2.5 w-2.5 rounded-[50%] single:h-[7px] single:w-[7px]";
 
-/** «andrea.tsx» window with the Mini Andrea look picker and a zoomed view. */
+/** «andrea.tsx» window with my look picker and a zoomed view. */
 export const AvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data-enter"?: boolean }) => {
   const [mode, setMode] = useState(DEFAULT_LOOK);
   const [expanded, setExpanded] = useState(false);
   const current = avatars[looks[mode].avatar];
 
   return (
-    <div {...props} className="relative [container-type:inline-size] single:mx-auto single:w-[98%] single:max-w-[385px]">
+    <div {...props} className="relative [container-type:inline-size] single:w-[98%] single:justify-self-center single:max-w-[385px]">
       <div className="overflow-hidden rounded-[24px] border border-[#183b2938] bg-white shadow-[0_24px_48px_-23px_#182e232e,0_4px_0_#152c210b] single:rounded-[17px]">
         <div className="relative flex h-[46px] items-center justify-between px-[19px] text-[#294536] single:h-[34px] single:px-[14px]">
           <span className="flex gap-[7px] single:gap-[5px]" aria-hidden="true">
@@ -83,7 +83,7 @@ export const AvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data-enter
       <div
         className="absolute bottom-0 left-1/2 flex -translate-x-1/2 translate-y-1/2 items-center gap-1 rounded-[21px] border border-[#102f221c] bg-white p-[7px] text-[#152e25] shadow-[0_9px_22px_#1937291f,0_2px_3px_#1937290f] single:gap-0.5 single:rounded-[17px] single:p-[5px]"
         role="group"
-        aria-label="Choose Andrea’s look"
+        aria-label="Choose my look"
       >
         {looks.map((look, index) => (
           <IconButton

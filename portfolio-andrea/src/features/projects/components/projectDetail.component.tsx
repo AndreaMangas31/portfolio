@@ -27,15 +27,15 @@ export const ProjectDetail = () => {
         <PosterArt kind={project.poster} live />
       </div>
       <DetailInfo>
-        <div className="mb-2 font-mono text-[13px] font-normal leading-[normal] text-brand">{project.period}</div>
+        <div className="pb-2 font-mono text-[13px] font-normal leading-[normal] text-brand">{project.period}</div>
         <DetailTitle id="modalHeading">{project.name}</DetailTitle>
         <p>
           <strong>{project.question}</strong>
         </p>
         <p>{project.summary}</p>
         <p>{project.description}</p>
-        <Tags items={tags} className="mt-5" />
-        <figure className="mt-6">
+        <Tags items={tags} className="pt-5" />
+        <figure className="pt-6">
           <img
             className={cx(dialogImage, "h-auto rounded-2xl border border-line")}
             src={project.preview.src}
