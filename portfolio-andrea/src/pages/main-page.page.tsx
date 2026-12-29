@@ -1,6 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { AboutSection } from "../features/about-me/view/aboutSection.view";
-import { ContactSection } from "../features/contact/contactSection.view";
+import { ContactSection } from "../features/contact/view/contactSection.view";
 import { ExperienceSection } from "../features/experience/view/experienceSection.view";
 import { HeroSection } from "../features/hero/view/heroSection.view";
 import { InterestsSection } from "../features/interests/view/interestsSection.view";

@@ -1,11 +1,11 @@
-import { site } from "../../config/site";
-import { Footer } from "../../components/layout/footer";
-import { AvatarImage } from "../../components/ui/avatarImage.component";
-import { LinkButton } from "../../components/ui/button.component";
-import { Eyebrow, Section, SectionTitle } from "../../components/ui/section.component";
-import { bodyText } from "../../components/ui/styles";
-import { useReveal } from "../../hooks/useReveal";
-import { cx } from "../../utils/generalFunctions.utils";
+import { site } from "../../../config/site";
+import { Footer } from "../../../components/layout/footer";
+import { AvatarImage } from "../../../components/ui/avatarImage.component";
+import { LinkButton } from "../../../components/ui/button.component";
+import { Eyebrow, Section, SectionTitle } from "../../../components/ui/section.component";
+import { bodyText } from "../../../components/ui/styles";
+import { useReveal } from "../../../hooks/useReveal";
+import { cx } from "../../../utils/generalFunctions.utils";
 
 export const ContactSection = () => {
   const imageRef = useReveal<HTMLImageElement>();
