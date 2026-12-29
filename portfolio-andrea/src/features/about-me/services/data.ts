@@ -16,7 +16,7 @@ export const aboutParagraphs: string[] = [
 
 /** «About me» shortcuts (they replace the old flip cards). */
 export const aboutPaths: AboutPath[] = [
-  { label: "Multimedia Engineering", href: "/multimedia-engineering", icon: "ne" },
+  { label: "Engineering & MBA", href: "/multimedia-engineering", icon: "ne" },
   { label: "Experience overview", href: "/experience", icon: "ne" },
   { label: "3 software companies", href: "#work", icon: "down" },
   { label: "Coding & Design", href: "/coding-design", icon: "ne" },

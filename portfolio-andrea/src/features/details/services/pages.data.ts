@@ -10,7 +10,7 @@ const DEGREE_URL = "https://www.salleurl.edu/es/estudios/grado-en-ingenieria-mul
 /** "About me" and "Skills" details. */
 const pages: Record<string, DetailPage> = {
   "multimedia-engineering": {
-    title: "Multimedia Engineering",
+    title: "Engineering & MBA",
     scene: "My degree",
     avatar: "teacher",
     description: "Game Design · La Salle, Universitat Ramon Llull, Barcelona · 2018 – 2022",
