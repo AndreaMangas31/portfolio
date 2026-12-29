@@ -12,7 +12,7 @@ export const ContactSection = () => {
     <Section id="contact" wrapClassName="contact" after={<Footer />}>
       <div>
         <Eyebrow>Contact</Eyebrow>
-        <SectionTitle dot>Let’s talk</SectionTitle>
+        <SectionTitle>Let’s talk</SectionTitle>
         <p>What are you working on? I’d love to hear about it.</p>
         <LinkButton href={`mailto:${site.email}`} icon="ne">
           Email me

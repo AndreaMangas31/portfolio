@@ -15,7 +15,7 @@ export const SkillsSection = () => {
     <Section id="skills">
       <Eyebrow>Skills</Eyebrow>
       <div className="skillsTop">
-        <SectionTitle highlight="build.">How I</SectionTitle>
+        <SectionTitle highlight="build">How I</SectionTitle>
         <div className="tip" ref={tipRef}>
           <span>
             Try navigating with <kbd>Tab</kbd>

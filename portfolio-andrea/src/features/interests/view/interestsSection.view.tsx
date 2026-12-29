@@ -41,7 +41,7 @@ export const InterestsSection = () => {
       </div>
       <div className="off" ref={offRef}>
         <Eyebrow>Interests</Eyebrow>
-        <SectionTitle highlight="drives me.">What</SectionTitle>
+        <SectionTitle highlight="drives me">What</SectionTitle>
         <div className="choices" role="group" aria-label="Explore interests">
           {personalInterests.map((item, index) => (
             <button key={item.name} type="button" aria-pressed={index === active} onClick={() => choose(index)}>
