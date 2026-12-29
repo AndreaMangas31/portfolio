@@ -13,7 +13,7 @@ export const leadershipCopy = {
   more: "See the decisions I’ve made",
 };
 
-/ The three ways I lead, top to bottom. */
+/** The three ways I lead, top to bottom. */
 export const leadershipWays: LeadershipWay[] = [
   {
     icon: "talk",
