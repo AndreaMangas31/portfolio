@@ -4,7 +4,7 @@ import { SectionLabel, Section, SectionTitle } from "../../../components/ui/sect
 import { SkillBar } from "../../../components/ui/skillBar.component";
 import { TextLink } from "../../../components/ui/textLink.component";
 import { useReveal } from "../../../hooks/useReveal";
-import { initialSoftSkills } from "../../projects/services/data";
+import { softSkills } from "../../projects/services/data";
 import { stackRows } from "../services/data";
 
 const cardTitle = "text-[length:clamp(23px,2.1vw,30px)] font-bold leading-[1.15] tracking-[-0.05em]";
@@ -66,7 +66,7 @@ export const SkillsSection = () => {
             </span>
           </div>
           <div>
-            {initialSoftSkills.map((skill, index) => (
+            {softSkills.map((skill, index) => (
               <SkillBar key={skill.name} name={skill.name} value={skill.percentage} index={index} />
             ))}
           </div>
