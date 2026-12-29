@@ -37,7 +37,7 @@ Optional `.env`:
 VITE_API_BASE=https://api.api-onepiece.com/v2
 ```
 
-Rutas en `src/api/apiRoute.ts`. Datos vía hooks `useX` en `src/features/<nombre>/hooks/`.
+Routes live in `src/api/apiRoute.ts`. Data comes from `useX` hooks in `src/features/<name>/hooks/`.
 
 ## Images
 
