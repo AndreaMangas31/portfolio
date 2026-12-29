@@ -1,6 +1,7 @@
 import { KeyboardEvent, useRef, useState } from "react";
 import { SectionLabel, Section, SectionTitle } from "../../../components/ui/section.component";
 import { interactive } from "../../../components/ui/styles";
+import { TextLink } from "../../../components/ui/textLink.component";
 import { useReveal } from "../../../hooks/useReveal";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { fadeUpEnter } from "../../../utils/motion.utils";
@@ -124,6 +125,11 @@ export const ImpactSection = () => {
                   {text}
                 </p>
               ))}
+              {item.link && (
+                <TextLink href={item.link.href} icon="ne">
+                  {item.link.label}
+                </TextLink>
+              )}
             </div>
           </div>
         ))}

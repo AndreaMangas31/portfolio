@@ -15,6 +15,8 @@ export interface ImpactCase {
   visual: CaseVisual;
   title: string;
   paragraphs: string[];
+  /** Optional LinkedIn post that backs the case. */
+  link?: { label: string; href: string };
 }
 
 export const impactCopy = {
@@ -52,6 +54,10 @@ export const impactCases: ImpactCase[] = [
       "The Product Owners outlined what customers needed. I used those priorities to plan the next three months of work with the team.",
       "We launched on time. Both existing and new customers bought the product, and the launch exceeded expectations.",
     ],
+    link: {
+      label: "See the launch",
+      href: "https://www.linkedin.com/feed/update/urn:li:activity:7513199528448122880/",
+    },
   },
   {
     id: "platform",
@@ -67,6 +73,10 @@ export const impactCases: ImpactCase[] = [
       "We’re unifying our software suites in one application. I work on the architecture and lead discussions about the trade-offs behind each technical choice.",
       "We’re using AI to speed up development. I’m building security and shared coding practices into the work from day one, mindful of what we learned from our MVP.",
     ],
+    link: {
+      label: "See the suite",
+      href: "https://www.linkedin.com/posts/asd-2026-ugcPost-7539684826014990337-uq73/",
+    },
   },
 ];
 
