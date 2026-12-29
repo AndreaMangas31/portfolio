@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import "../experience.css";
 import { site } from "../../../config/site";
 import { Accordion } from "../../../components/ui/accordion.component";
 import { AvatarImage } from "../../../components/ui/avatarImage.component";
@@ -9,6 +8,8 @@ import { SpeechBubble } from "../../../components/ui/speechBubble.component";
 import { Tags } from "../../../components/ui/tags.component";
 import { TextLink } from "../../../components/ui/textLink.component";
 import { useReveal } from "../../../hooks/useReveal";
+import { bodyText } from "../../../components/ui/styles";
+import { cx } from "../../../utils/generalFunctions.utils";
 import { enter } from "../../../utils/motion.utils";
 import { AsdPosts } from "../components/asdPosts.component";
 import { NO_JOB_QUOTE, jobs } from "../services/data";
@@ -23,35 +24,47 @@ export const ExperienceSection = () => {
     id: job.id,
     summary: (
       <span>
-        <small>{job.meta}</small>
+        <small className="mb-[9px] block gap-[9px] font-mono text-[12px] font-normal uppercase tracking-[0.085em] text-brand single:text-[11px]">
+          {job.meta}
+        </small>
         {job.company}
-        {job.aside && <span className="muted"> {job.aside}</span>}
+        {job.aside && <span className="text-soft"> {job.aside}</span>}
       </span>
     ),
     content: (
       <>
-        <p>{job.summary}</p>
+        <p className={cx(bodyText, "mb-3.5 mt-[17px] max-w-[95%] text-[17px] leading-[1.6] narrow:text-[16px] single:text-[16px]")}>{job.summary}</p>
         <Tags items={job.tags} />
-        <SmartLink className="more" href={job.more.href}>
+        <SmartLink className="mt-[15px] inline-block border-b border-b-line font-bold hover:text-brand" href={job.more.href}>
           {job.more.label}
         </SmartLink>
-        {job.posts && <AsdPosts />}
+        {job.posts && <AsdPosts onDark />}
       </>
     ),
   }));
 
   return (
-    <Section id="work">
+    <Section
+      id="work"
+      // dark section: re-tint the tokens for everything inside
+      className="bg-deep text-[#f2faef] [--green:#a4f3bc] [--ink:#f2faef] [--line:#ffffff33] [--pop:#60d79a] [--soft:#c2d4cb]"
+    >
       <Eyebrow>Experience</Eyebrow>
       <SectionTitle highlight="tech">My path in</SectionTitle>
-      <div className="workgrid">
-        <div className="guide" ref={guideRef}>
+      <div className="mt-[60px] grid grid-cols-[40%_53%] [align-items:start] justify-between narrow:grid-cols-[42%_52%] single:mt-[30px] single:flex single:flex-col single:items-stretch single:gap-5">
+        <div
+          className="relative isolate aspect-[0.96] overflow-hidden rounded-[25px] bg-[#264b40] compact:aspect-[0.81] single:aspect-[2.1] single:rounded-[19px] xs:aspect-[1.8] tiny:aspect-[1.75]"
+          ref={guideRef}
+        >
           <SpeechBubble live bubbleRef={speechRef}>
             {quote}
           </SpeechBubble>
-          <AvatarImage name="intro" />
+          <AvatarImage
+            name="intro"
+            className="absolute bottom-[-4%] right-[-2%] w-[85%] compact:w-[93%] midtab:w-[80%] single:bottom-[-6%] single:right-0 single:w-[53%]"
+          />
         </div>
-        <div className="jobs" ref={jobsRef}>
+        <div className="border-t border-t-line" ref={jobsRef}>
           <Accordion
             items={items}
             onChange={(open) => {

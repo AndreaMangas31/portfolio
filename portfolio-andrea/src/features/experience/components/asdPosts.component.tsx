@@ -1,15 +1,32 @@
 import { Icon } from "../../../components/ui/icon.component";
+import { pill } from "../../../components/ui/styles";
+import { cx } from "../../../utils/generalFunctions.utils";
 import { asdPosts } from "../services/data";
 
-/** Publicaciones de ASD en LinkedIn como píldoras. */
-export const AsdPosts = () => (
-  <div className="posts">
-    <span>
-      <Icon name="in" />
+/** ASD LinkedIn posts as pills. `onDark`: inside the dark experience section. */
+export const AsdPosts = ({ className, onDark }: { className?: string; onDark?: boolean }) => (
+  <div
+    className={cx(
+      "mt-[22px] flex flex-wrap items-center gap-2.5 border-t border-t-line pt-[18px] text-[14px] font-bold single:gap-2",
+      className,
+    )}
+  >
+    <span className="mr-1.5 flex flex-wrap items-center gap-[7px] single:w-full">
+      <Icon name="in" className="h-[18px] w-[18px]" />
       ASD on LinkedIn
     </span>
     {asdPosts.map((post) => (
-      <a key={post.href} href={post.href} target="_blank" rel="noopener noreferrer">
+      <a
+        key={post.href}
+        href={post.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cx(
+          pill,
+          "px-[13px] py-[7px] hover:bg-ink single:px-2.5 single:py-1.5 single:text-[13px] xs:px-2 xs:py-[5px] xs:text-[12px]",
+          onDark ? "hover:text-[#102b21]" : "hover:text-contrast",
+        )}
+      >
         {post.label} ↗
       </a>
     ))}
