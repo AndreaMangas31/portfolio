@@ -5,7 +5,7 @@ import { Icon } from "../../../components/ui/icon.component";
 import { bodyText, wrap } from "../../../components/ui/styles";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { enter } from "../../../utils/motion.utils";
-import { AvatarPose } from "../components/avatarPose.component";
+import { AndreaAvatarPose } from "../components/andreaAvatarPose.component";
 import { heroCopy } from "../services/data";
 
 const socialIcon = "h-[23px] w-[23px] hover:text-brand compact:w-5";
@@ -82,7 +82,7 @@ export const HeroSection = () => {
             </div>
           </div>
         </div>
-        <AvatarPose data-enter />
+        <AndreaAvatarPose data-enter />
       </div>
     </section>
   );

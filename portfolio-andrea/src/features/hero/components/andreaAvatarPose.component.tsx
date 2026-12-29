@@ -21,7 +21,7 @@ const poses = [
 const dot = "h-2.5 w-2.5 rounded-[50%] single:h-[7px] single:w-[7px]";
 
 /** «andrea.tsx» window with my look picker and a zoomed view. */
-export const AvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data-enter"?: boolean }) => {
+export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data-enter"?: boolean }) => {
   const [mode, setMode] = useState(DEFAULT_LOOK);
   const [expanded, setExpanded] = useState(false);
   const current = avatars[looks[mode].avatar];
