@@ -118,6 +118,21 @@ export default {
         "interest-dot": "#9c99d579",
         "interest-orb": "#aaa1ed",
         "interest-orb-end": "#d1cbfb",
+
+        // leadership art
+        "lead-bg": "var(--lead-bg)",
+        "lead-glow": "#fff3cb88",
+        "lead-glow-dark": "#49381460",
+        "lead-stroke": "#f5b848",
+        "lead-sun": "#ffdf94",
+        "lead-sun-end": "#ffd073",
+        "lead-sun-dark": "#af773b",
+        "lead-sun-dark-end": "#644c21",
+        "lead-rays": "#e69722",
+        "lead-note-ink": "#23372c",
+        "lead-note-shadow": "#3b2a1714",
+        "lead-note-shadow-soft": "#3b2a1708",
+        "lead-portrait-shadow": "#683e1512",
       },
       // design breakpoints (max-width, like the original css). Order matters: later ones win.
       screens: {
@@ -151,6 +166,7 @@ export default {
         "pop-in": "popIn 0.66s cubic-bezier(0.2, 0.8, 0.2, 1)",
         wave: "pulse 0.65s calc(-40ms * var(--step)) ease-in-out infinite alternate",
         rise: "rise 0.75s ease-out calc(13ms * var(--step)) backwards",
+        "stroke-line": "strokeLine 0.65s 0.33s ease-out backwards",
         "grow-bar": "grow 0.85s cubic-bezier(0.15, 0.83, 0.3, 1) calc(45ms * var(--n)) backwards",
         unveil: "unveil 0.4s ease-out",
       },
@@ -162,6 +178,7 @@ export default {
         popIn: { from: { opacity: "0.3", translate: "0 30px" } },
         pulse: { from: { transform: "scaleY(0.6)" }, to: { transform: "scaleY(1.25)" } },
         rise: { from: { transform: "scaleY(0.04)" } },
+        strokeLine: { from: { transform: "rotate(-3deg) scaleX(0)" } },
         grow: { from: { transform: "scaleX(0)" } },
         unveil: { from: { opacity: "0", translate: "0 9px" } },
       },

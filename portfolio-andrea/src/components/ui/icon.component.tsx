@@ -4,12 +4,15 @@ import {
   ArrowUp,
   ArrowUpRight,
   BriefcaseBusiness,
+  CalendarCheck,
   Code,
   Download,
   Gamepad2,
+  GitPullRequest,
   Layers,
   Maximize,
   Menu,
+  MessageCircleMore,
   Moon,
   Pause,
   Play,
@@ -40,6 +43,9 @@ const lucide = {
   menu: Menu,
   x: X,
   plus: Plus,
+  talk: MessageCircleMore,
+  pull: GitPullRequest,
+  calendar: CalendarCheck,
 } satisfies Record<string, LucideIcon>;
 
 const brands = { git: "github", in: "linkedin" } as const;

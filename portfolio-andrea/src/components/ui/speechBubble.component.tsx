@@ -12,11 +12,13 @@ const variants = {
   // handwritten note over the interests art
   callout:
     "absolute right-[5%] top-[9%] rotate-[7deg] rounded-[19px_19px_19px_4px] bg-speech-note-bg px-4 py-[9px] font-pen text-[length:clamp(20px,2.1vw,30px)] font-normal leading-[normal] text-speech-note-ink shadow-[0_5px_16px_theme(colors.speech-note-shadow)] tablet:top-[5%] single:right-[4%] single:top-[10%] single:px-[11px] single:py-[5px]",
+  // handwritten note over the leadership art (cqw = % of the art width, parent is @container)
+  note: "absolute right-[-1%] top-[5%] rotate-[7deg] whitespace-nowrap rounded-[6cqw_6cqw_6cqw_0.6cqw] bg-white px-[5cqw] py-[2.5cqw] font-pen text-[length:7cqw] font-normal leading-none text-lead-note-ink shadow-[0_6px_18px_theme(colors.lead-note-shadow),0_1px_3px_theme(colors.lead-note-shadow-soft)] single:right-[-4%] single:top-0",
 };
 
 interface SpeechBubbleProps {
   children: ReactNode;
-  /** `speech`: big bubble (experience). `callout`: handwritten note (interests). */
+  /** `speech`: big bubble (experience). `callout`: handwritten note (interests). `note`: handwritten note (leadership). */
   variant?: keyof typeof variants;
   /** Announce changes to screen readers. */
   live?: boolean;
