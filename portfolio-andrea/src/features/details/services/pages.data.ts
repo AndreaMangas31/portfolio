@@ -6,7 +6,7 @@ import { DetailPage } from "./interfaces";
 
 const DEGREE_URL = "https://www.salleurl.edu/es/estudios/grado-en-ingenieria-multimedia-mencion-en-videojuegos";
 
-/** Fichas de «About me» y «Skills». */
+/** "About me" and "Skills" details. */
 const pages: Record<string, DetailPage> = {
   "multimedia-engineering": {
     title: "Multimedia Engineering",
@@ -172,5 +172,5 @@ const pages: Record<string, DetailPage> = {
   },
 };
 
-/** Todas las fichas de página, por ruta sin la barra inicial. */
+/** All page details, keyed by route without the leading slash. */
 export const detailPages: Record<string, DetailPage> = { ...pages, ...careerPages };

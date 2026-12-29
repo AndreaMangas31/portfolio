@@ -3,11 +3,11 @@ import { IconName } from "../../../components/ui/icon.component";
 export interface StackRow {
   icon: IconName;
   title: string;
-  /** Dos líneas de tecnologías. */
+  /** Two lines of tech. */
   lines: [string, string];
 }
 
-/** Resumen del stack (la lista completa está en la ficha /toolkit). */
+/** Stack summary (the full list is in the /toolkit detail). */
 export const stackRows: StackRow[] = [
   { icon: "code", title: "Front end", lines: ["React · Vue 3 · Next.js", "JavaScript · TypeScript · HTML · CSS"] },
   { icon: "layers", title: "Interface design", lines: ["Design systems · Tailwind CSS", "Figma · WCAG accessibility"] },

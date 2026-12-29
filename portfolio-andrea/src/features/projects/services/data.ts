@@ -186,7 +186,7 @@ export const softSkills: Skill[] = [
   { name: "Mentoring", percentage: 80 },
 ];
 
-/** Intereses en el orden de los botones del diseño. */
+/** Interests, same order as the design buttons. */
 export const personalInterests: Interest[] = [
   {
     name: "Anime & Video Games",

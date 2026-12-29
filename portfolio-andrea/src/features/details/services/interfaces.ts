@@ -1,7 +1,7 @@
 import { AvatarName } from "../../../assets/avatars/avatars";
 import { DetailLink } from "../../projects/services/interfaces";
 
-/** Bloque de una ficha: título, línea mono opcional, párrafos y/o lista. */
+/** Block in a detail: title, optional mono line, paragraphs and/or list. */
 export interface DetailBlock {
   title: string;
   meta?: string;
@@ -9,7 +9,7 @@ export interface DetailBlock {
   bullets?: string[];
 }
 
-/** Imagen de una ficha (captura, publicación…), opcionalmente enlazada. */
+/** Detail image (screenshot, post…), optionally linked. */
 export interface DetailFigure {
   src: string;
   width: number;
@@ -20,18 +20,18 @@ export interface DetailFigure {
 
 export interface DetailPage {
   title: string;
-  /** Texto destacado bajo el título. */
+  /** Highlighted text under the title. */
   description: string;
-  /** Rótulo manuscrito de la cabecera de la ficha. */
+  /** Handwritten label in the detail header. */
   scene: string;
   avatar: AvatarName;
-  /** Párrafos extra bajo la descripción (texto del portfolio anterior). */
+  /** Extra paragraphs under the description (old portfolio text). */
   intro?: string[];
-  /** Etiquetas en mono bajo la introducción. */
+  /** Mono tags under the intro. */
   facts?: string[];
   blocks: DetailBlock[];
   figures?: DetailFigure[];
   links: DetailLink[];
-  /** Muestra las publicaciones de ASD en LinkedIn. */
+  /** Shows the ASD LinkedIn posts. */
   posts?: boolean;
 }

@@ -7,7 +7,7 @@ import salescalingWeb from "../../../assets/experience/salescaling-web.webp";
 import { professionalExperience } from "../../projects/services/data";
 import { DetailPage } from "../../details/services/interfaces";
 
-/** Año en que empezó la carrera (prácticas en OFF2ON), para «+N years of experience». */
+/** Year the career started (OFF2ON internship), for "+N years of experience". */
 export const CAREER_START_YEAR = 2021;
 export const yearsOfExperience = () => new Date().getFullYear() - CAREER_START_YEAR;
 
@@ -34,18 +34,18 @@ export const asdPosts = [
 export interface Job {
   id: string;
   company: string;
-  /** Texto atenuado tras la empresa, p. ej. «(Devio)». */
+  /** Muted text after the company, e.g. "(Devio)". */
   aside?: string;
   meta: string;
   summary: string;
   tags: string[];
-  /** Frase del bocadillo cuando este puesto está abierto. */
+  /** Speech bubble line when this job is open. */
   quote: string;
   more: { label: string; href: string };
   posts?: boolean;
 }
 
-/** Acordeón de «My path in tech», del más reciente al más antiguo. */
+/** "My path in tech" accordion, newest first. */
 export const jobs: Job[] = [
   {
     id: "asd",
@@ -93,7 +93,7 @@ export const jobs: Job[] = [
 
 export const NO_JOB_QUOTE = "Pick a team to hear what I worked on.";
 
-/** Pestañas de las fichas de carrera, en orden. */
+/** Career detail tabs, in order. */
 export const careerChapters = [
   { label: "Overview", href: "/experience" },
   { label: "ASD", href: "/experience/asd" },
@@ -102,7 +102,7 @@ export const careerChapters = [
   { label: "OFF2ON", href: "/experience/off2on" },
 ];
 
-/** Fichas de experiencia. Cada una une el texto del rediseño con el del portfolio anterior. */
+/** Experience details. Each one mixes the redesign text with the old portfolio one. */
 export const careerPages: Record<string, DetailPage> = {
   experience: {
     title: "Overview",
