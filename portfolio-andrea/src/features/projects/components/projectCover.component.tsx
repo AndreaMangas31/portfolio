@@ -35,14 +35,14 @@ const VoicePoster = ({ live }: ArtProps) => (
       <Bars
         heights={waveHeights}
         className={cx(
-          "w-[0.76cqw] rounded-[1cqw] bg-[image:linear-gradient(white,theme(colors.poster-voice-bar-end))]",
+          "w-[0.76cqw] rounded-[1cqw] bg-[image:linear-gradient(theme(colors.poster-voice-bar),theme(colors.poster-voice-bar-end))]",
           live ? barAnimations.wave.live : barAnimations.wave.card,
         )}
       />
     </div>
-    <div className="flex aspect-square w-[29%] -translate-y-[9%] items-center justify-center gap-[3.3cqw] rounded-[50%] bg-[image:radial-gradient(ellipse_at_34%_10%,theme(colors.poster-voice-shine),transparent_42%),radial-gradient(circle_at_38%_30%,theme(colors.poster-voice-orb-1),theme(colors.poster-voice-orb-2)_49%,theme(colors.poster-voice-orb-3)_73%,theme(colors.poster-voice-orb-4)_100%)] shadow-[inset_0_0_2cqw_theme(colors.white-60),0_3cqw_6cqw_-2cqw_theme(colors.poster-voice-shadow)]">
-      <span aria-hidden="true" className="[font-size:inherit] h-[20%] w-[9%] rounded-[50px] bg-poster-voice-eye shadow-[0_0.4cqw_0.6cqw_theme(colors.white-53)]" />
-      <span aria-hidden="true" className="[font-size:inherit] h-[20%] w-[9%] rounded-[50px] bg-poster-voice-eye shadow-[0_0.4cqw_0.6cqw_theme(colors.white-53)]" />
+    <div className="flex aspect-square w-[29%] -translate-y-[9%] items-center justify-center gap-[3.3cqw] rounded-[50%] bg-[image:radial-gradient(ellipse_at_34%_10%,theme(colors.poster-voice-shine),transparent_42%),radial-gradient(circle_at_38%_30%,theme(colors.poster-voice-orb-1),theme(colors.poster-voice-orb-2)_49%,theme(colors.poster-voice-orb-3)_73%,theme(colors.poster-voice-orb-4)_100%)] shadow-[inset_0_0_2cqw_theme(colors.poster-voice-rim),0_3cqw_6cqw_-2cqw_theme(colors.poster-voice-shadow),0_0_7cqw_1.5cqw_theme(colors.poster-voice-halo)]">
+      <span aria-hidden="true" className="[font-size:inherit] h-[20%] w-[9%] rounded-[50px] bg-poster-voice-eye shadow-[0_0_1.2cqw_0.3cqw_theme(colors.poster-voice-eye-glow)]" />
+      <span aria-hidden="true" className="[font-size:inherit] h-[20%] w-[9%] rounded-[50px] bg-poster-voice-eye shadow-[0_0_1.2cqw_0.3cqw_theme(colors.poster-voice-eye-glow)]" />
     </div>
     <div className="absolute bottom-[8%] font-dm text-[length:3.1cqw] font-bold leading-[normal] tracking-[-0.04em] text-poster-voice-ink">
       Listening<span>…</span>
