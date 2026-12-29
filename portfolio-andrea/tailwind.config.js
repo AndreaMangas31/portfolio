@@ -97,6 +97,27 @@ export default {
         "poster-trend-bg-glow": "#d1fe95",
         "poster-trend-bg": "#a4e7d0",
         "poster-trend-bg-end": "#48bb9f",
+
+        // sections (experience, skills, interests, speech bubbles)
+        "speech-bg": "#edf6d2",
+        "speech-ink": "#152d23",
+        "speech-note-bg": "#fffdf1",
+        "speech-note-ink": "#182a1f",
+        "speech-note-shadow": "#33315a18",
+        "skills-avatar": "#caecd8",
+        "experience-ink": "#f2faef",
+        "experience-green": "#a4f3bc",
+        "experience-line": "#ffffff33",
+        "experience-pop": "#60d79a",
+        "experience-soft": "#c2d4cb",
+        "experience-scene": "#264b40",
+        "experience-post-hover": "#102b21",
+        "interest-star": "#fff4c0",
+        "interest-star-shadow": "#d39150",
+        "interest-bg": "#dedcf9",
+        "interest-dot": "#9c99d579",
+        "interest-orb": "#aaa1ed",
+        "interest-orb-end": "#d1cbfb",
       },
       // design breakpoints (max-width, like the original css). Order matters: later ones win.
       screens: {

@@ -4,14 +4,14 @@ import { cx } from "../../utils/generalFunctions.utils";
 const variants = {
   // big bubble over the experience guide
   speech: cx(
-    "absolute left-[6%] top-[6%] z-[1] max-w-[70%] rotate-[-3deg] rounded-[19px_19px_19px_4px] bg-[#edf6d2] px-[21px] py-[17px] text-[length:clamp(15px,1.3vw,19px)] font-bold leading-[1.35] tracking-[-0.025em] text-[#152d23]",
+    "absolute left-[6%] top-[6%] z-[1] max-w-[70%] rotate-[-3deg] rounded-[19px_19px_19px_4px] bg-speech-bg px-[21px] py-[17px] text-[length:clamp(15px,1.3vw,19px)] font-bold leading-[1.35] tracking-[-0.025em] text-speech-ink",
     "narrow:max-w-[80%] narrow:px-[15px] narrow:py-[13px] narrow:text-[15px] desk:top-[5%] desk:max-w-[78%] compact:max-w-[86%]",
     "midtab:left-[5%] midtab:top-[5%] midtab:max-w-[88%] midtab:px-[14px] midtab:py-3",
     "single:left-[4%] single:top-[12%] single:max-w-[49%] single:p-3 single:text-[length:clamp(13px,3.8vw,20px)] single:leading-[1.26] xxs:p-2 xxs:text-[12px]",
   ),
   // handwritten note over the interests art
   callout:
-    "absolute right-[5%] top-[9%] rotate-[7deg] rounded-[19px_19px_19px_4px] bg-[#fffdf1] px-4 py-[9px] font-pen text-[length:clamp(20px,2.1vw,30px)] font-normal leading-[normal] text-[#182a1f] shadow-[0_5px_16px_#33315a18] tablet:top-[5%] single:right-[4%] single:top-[10%] single:px-[11px] single:py-[5px]",
+    "absolute right-[5%] top-[9%] rotate-[7deg] rounded-[19px_19px_19px_4px] bg-speech-note-bg px-4 py-[9px] font-pen text-[length:clamp(20px,2.1vw,30px)] font-normal leading-[normal] text-speech-note-ink shadow-[0_5px_16px_theme(colors.speech-note-shadow)] tablet:top-[5%] single:right-[4%] single:top-[10%] single:px-[11px] single:py-[5px]",
 };
 
 interface SpeechBubbleProps {

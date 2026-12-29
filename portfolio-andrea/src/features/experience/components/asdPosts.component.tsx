@@ -25,7 +25,7 @@ export const AsdPosts = ({ className, onDark }: { className?: string; onDark?: b
           interactive,
           pill,
           "px-[13px] py-[7px] hover:bg-ink single:px-2.5 single:py-1.5 single:text-[13px] xs:px-2 xs:py-[5px] xs:text-[12px]",
-          onDark ? "hover:text-[#102b21]" : "hover:text-contrast",
+          onDark ? "hover:text-experience-post-hover" : "hover:text-contrast",
         )}
       >
         {post.label} ↗

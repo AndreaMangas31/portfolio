@@ -10,7 +10,7 @@ import { enter } from "../../../utils/motion.utils";
 import { personalInterests } from "../../projects/services/data";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const star = "absolute font-[Arial] font-normal leading-none text-[#fff4c0] [text-shadow:0_3px_#d39150]";
+const star = "absolute font-[Arial] font-normal leading-none text-interest-star [text-shadow:0_3px_theme(colors.interest-star-shadow)]";
 const story = "pt-3 text-[19px] leading-[1.6] tracking-[-0.025em] text-soft tablet:text-[17px] single:text-[17px]";
 
 export const InterestsSection = () => {
@@ -34,10 +34,10 @@ export const InterestsSection = () => {
       wrapClassName="grid grid-cols-[46%_47%] items-center justify-between gap-[4%] tablet:grid-cols-[43%_53%] single:flex single:flex-col single:items-stretch single:gap-[30px]"
     >
       <div
-        className="relative isolate aspect-[1.04] overflow-hidden rounded-[28px] bg-[#dedcf9] bg-[image:radial-gradient(#9c99d579_1px,transparent_1.4px)] bg-[length:18px_18px] tablet:aspect-[0.86] single:aspect-[1.2]"
+        className="relative isolate aspect-[1.04] overflow-hidden rounded-[28px] bg-interest-bg bg-[image:radial-gradient(theme(colors.interest-dot)_1px,transparent_1.4px)] bg-[length:18px_18px] tablet:aspect-[0.86] single:aspect-[1.2]"
         ref={artRef}
       >
-        <div className="absolute left-[9%] top-[15%] z-[-1] h-[86%] w-[82%] rounded-[50%] bg-[image:linear-gradient(155deg,#aaa1ed,#d1cbfb)]" />
+        <div className="absolute left-[9%] top-[15%] z-[-1] h-[86%] w-[82%] rounded-[50%] bg-[image:linear-gradient(155deg,theme(colors.interest-orb),theme(colors.interest-orb-end))]" />
         <span className={cx(star, "left-[10%] top-[16%] animate-glint text-[64px] leading-none tablet:text-[34px] single:text-[42px]")} aria-hidden="true">
           ✦
         </span>

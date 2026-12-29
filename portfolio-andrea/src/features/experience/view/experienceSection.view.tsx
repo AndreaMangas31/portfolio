@@ -47,13 +47,13 @@ export const ExperienceSection = () => {
     <Section
       id="work"
       // dark section: re-tint the tokens for everything inside
-      className="bg-deep text-[#f2faef] [--green:#a4f3bc] [--ink:#f2faef] [--line:#ffffff33] [--pop:#60d79a] [--soft:#c2d4cb]"
+      className="bg-deep text-experience-ink [--green:theme(colors.experience-green)] [--ink:theme(colors.experience-ink)] [--line:theme(colors.experience-line)] [--pop:theme(colors.experience-pop)] [--soft:theme(colors.experience-soft)]"
     >
       <Eyebrow>Experience</Eyebrow>
       <SectionTitle highlight="tech">My path in</SectionTitle>
       <div className="grid pt-[60px] grid-cols-[40%_53%] [align-items:start] justify-between narrow:grid-cols-[42%_52%] single:pt-[30px] single:flex single:flex-col single:items-stretch single:gap-5">
         <div
-          className="relative isolate aspect-[0.96] overflow-hidden rounded-[25px] bg-[#264b40] compact:aspect-[0.81] single:aspect-[2.1] single:rounded-[19px] xs:aspect-[1.8] tiny:aspect-[1.75]"
+          className="relative isolate aspect-[0.96] overflow-hidden rounded-[25px] bg-experience-scene compact:aspect-[0.81] single:aspect-[2.1] single:rounded-[19px] xs:aspect-[1.8] tiny:aspect-[1.75]"
           ref={guideRef}
         >
           <SpeechBubble live bubbleRef={speechRef}>

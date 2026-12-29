@@ -27,7 +27,7 @@ export const SkillsSection = () => {
           <AvatarImage
             name="dev"
             alt=""
-            className="h-[82px] w-[82px] rounded-[50%] bg-[#caecd8] object-cover mid:h-[65px] mid:w-[65px] single:h-14 single:w-14"
+            className="h-[82px] w-[82px] rounded-[50%] bg-skills-avatar object-cover mid:h-[65px] mid:w-[65px] single:h-14 single:w-14"
           />
         </div>
       </div>
