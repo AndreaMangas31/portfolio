@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { SemiCircleProgress } from "@mantine/core";
 import { motion } from "framer-motion";
-import { initialSoftSkills, techSkills } from "../services/data";
+import { softSkills, techSkills } from "../services/data";
 import { Skill } from "../services/interfaces";
 
 /**
@@ -37,7 +37,6 @@ const useSequentialProgress = (skills: Skill[], delay = 400) => {
 };
 
 export const SkillTabs = () => {
-  const softSkills = initialSoftSkills;
   const progressValues = useSequentialProgress(softSkills);
 
   return (

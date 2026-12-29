@@ -168,7 +168,7 @@ export const personalProjects: PersonalProject[] = [
   },
 ];
 
-export const initialSoftSkills: Skill[] = [
+export const softSkills: Skill[] = [
   { name: "Leadership", percentage: 90 },
   { name: "Team Collaboration", percentage: 87 },
   { name: "Problem-Solving", percentage: 85 },
