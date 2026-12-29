@@ -16,6 +16,7 @@ import {
   Moon,
   Pause,
   Play,
+  Check,
   Plus,
   Sun,
   Terminal,
@@ -46,6 +47,7 @@ const lucide = {
   talk: MessageCircleMore,
   pull: GitPullRequest,
   calendar: CalendarCheck,
+  check: Check,
 } satisfies Record<string, LucideIcon>;
 
 const brands = { git: "github", in: "linkedin" } as const;

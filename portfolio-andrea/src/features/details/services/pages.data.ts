@@ -4,6 +4,7 @@ import { careerPages } from "../../experience/services/data";
 import { tfgThesisUrl } from "../../projects/services/data";
 import { DetailPage } from "./interfaces";
 
+const AI_CERTIFICATE_URL = "https://certificates.mooc.fi/validate/37utp18q7zz";
 const DEGREE_URL = "https://www.salleurl.edu/es/estudios/grado-en-ingenieria-multimedia-mencion-en-videojuegos";
 
 /** "About me" and "Skills" details. */
@@ -56,9 +57,31 @@ const pages: Record<string, DetailPage> = {
         ],
       },
       {
-        title: "Further study",
-        paragraphs: [
-          "I completed Elements of AI with the University of Helsinki and MinnaLearn. I’m also doing an MBA at EAE Business School (in progress), to keep growing as a leader. Before university I studied the technological baccalaureate at IES Laietània in Badalona (2016–2018).",
+        title: "My studies",
+        studies: [
+          {
+            title: "Technological baccalaureate",
+            place: "IES Laietània, Badalona",
+            period: "2016 – 2018",
+            status: "done",
+          },
+          {
+            title: "Multimedia Engineering",
+            place: "La Salle, Universitat Ramon Llull, Barcelona",
+            period: "2018 – 2022",
+            status: "done",
+          },
+          {
+            title: "Elements of AI",
+            place: "University of Helsinki and MinnaLearn",
+            status: "done",
+            link: { label: "See the certificate", href: AI_CERTIFICATE_URL },
+          },
+          {
+            title: "MBA",
+            place: "EAE Business School",
+            status: "progress",
+          },
         ],
       },
     ],
@@ -69,7 +92,7 @@ const pages: Record<string, DetailPage> = {
     links: [
       { label: "Final degree project", href: tfgThesisUrl },
       { label: "Degree programme", href: DEGREE_URL },
-      { label: "Elements of AI certificate", href: "https://certificates.mooc.fi/validate/37utp18q7zz" },
+      { label: "Elements of AI certificate", href: AI_CERTIFICATE_URL },
       { label: "Game overview", href: "/projects/math-game" },
       { label: "Teaching", href: "/experience/teaching" },
     ],

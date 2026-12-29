@@ -11,6 +11,7 @@ import { asdPosts, careerChapters, careerPages } from "../../experience/services
 import { DetailActions } from "../../projects/components/detailActions.component";
 import { detailPages } from "../services/pages.data";
 import { DetailFigure } from "../services/interfaces";
+import { StudiesTimeline } from "./studiesTimeline.component";
 import { RichText } from "../../../components/ui/richText.component";
 
 const Figure = ({ figure }: { figure: DetailFigure }) => {
@@ -93,6 +94,7 @@ export const PageDetail = () => {
             {block.paragraphs?.filter(Boolean).map((text) => (
               <p key={text}><RichText text={text} /></p>
             ))}
+            {block.studies && <StudiesTimeline items={block.studies} />}
             {block.bullets && (
               <ul className="list-disc pt-2.5 pl-[1.1em] text-soft">
                 {block.bullets.map((text, index) => (

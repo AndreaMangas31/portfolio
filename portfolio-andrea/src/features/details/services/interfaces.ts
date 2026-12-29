@@ -1,12 +1,22 @@
 import { AvatarName } from "../../../assets/avatars/avatars";
 import { DetailLink } from "../../projects/services/interfaces";
 
-/** Block in a detail: title, optional mono line, paragraphs and/or list. */
+export interface StudyMilestone {
+  title: string;
+  place: string;
+  /** Years, only when the repo has them. */
+  period?: string;
+  status: "done" | "progress";
+  link?: DetailLink;
+}
+
+/** Block in a detail: title, optional mono line, paragraphs, list and/or studies timeline. */
 export interface DetailBlock {
   title: string;
   meta?: string;
   paragraphs?: string[];
   bullets?: string[];
+  studies?: StudyMilestone[];
 }
 
 /** Detail image (screenshot, post…), optionally linked. */
