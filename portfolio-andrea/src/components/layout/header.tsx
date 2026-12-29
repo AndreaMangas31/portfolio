@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { navItems } from "../../config/navigation";
-import { useActiveSection, useScrollProgress } from "../../hooks/useScrollSpy";
+import { useActiveSection } from "../../hooks/useActiveSection";
+import { useScrollProgress } from "../../hooks/useScrollProgress";
 import { cx } from "../../utils/generalFunctions.utils";
 import { IconButton, LinkButton } from "../ui/button.component";
 import { MotionToggle } from "../ui/motionToggle.component";
