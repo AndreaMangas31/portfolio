@@ -4,11 +4,11 @@ import { PosterKind } from "../services/interfaces";
 
 /** Background per poster (the box itself lives in ProjectCard / ProjectDetail). */
 export const posterClasses: Record<PosterKind, string> = {
-  voice: "bg-[image:radial-gradient(at_23%_12%,#f4eaff,transparent_58%),linear-gradient(120deg,#d2befe,#a6a6f1)]",
-  trend: "bg-[image:radial-gradient(ellipse_at_25%_80%,#d1fe95,transparent_66%),linear-gradient(125deg,#a4e7d0,#48bb9f)]",
+  voice: "bg-[image:radial-gradient(at_23%_12%,theme(colors.poster-voice-bg-glow),transparent_58%),linear-gradient(120deg,theme(colors.poster-voice-bg),theme(colors.poster-voice-bg-end))]",
+  trend: "bg-[image:radial-gradient(ellipse_at_25%_80%,theme(colors.poster-trend-bg-glow),transparent_66%),linear-gradient(125deg,theme(colors.poster-trend-bg),theme(colors.poster-trend-bg-end))]",
   pirate:
-    "bg-[image:repeating-radial-gradient(ellipse_at_30%_20%,transparent_0_5cqw,#fff2_5.1cqw_5.32cqw,transparent_5.4cqw_7cqw),linear-gradient(125deg,#96ddf5,#5298df)] [transform:translateZ(0)]",
-  math: "gap-[1.6cqw] bg-[image:radial-gradient(ellipse_at_50%_20%,#fff0c1,#ffc2a2)]",
+    "bg-[image:repeating-radial-gradient(ellipse_at_30%_20%,transparent_0_5cqw,theme(colors.white-13)_5.1cqw_5.32cqw,transparent_5.4cqw_7cqw),linear-gradient(125deg,theme(colors.poster-pirate-bg),theme(colors.poster-pirate-bg-end))] [transform:translateZ(0)]",
+  math: "gap-[1.6cqw] bg-[image:radial-gradient(ellipse_at_50%_20%,theme(colors.poster-math-bg),theme(colors.poster-math-bg-end))]",
 };
 
 /** Poster box shared by the card and the detail. */

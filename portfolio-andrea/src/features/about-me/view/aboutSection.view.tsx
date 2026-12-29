@@ -19,14 +19,14 @@ export const AboutSection = () => {
     >
       <div
         className={cx(
-          "relative isolate flex aspect-[1.04] items-end single:justify-center overflow-hidden rounded-[28px] bg-[#ffdbc1] single:order-[-1] single:aspect-[1.3]",
+          "relative isolate flex aspect-[1.04] items-end single:justify-center overflow-hidden rounded-[28px] bg-about-bg single:order-[-1] single:aspect-[1.3]",
           gridPattern,
         )}
         ref={artRef}
       >
-        <div className="absolute left-[10%] top-[16%] z-[-1] aspect-square w-[80%] rounded-[50%] bg-[image:linear-gradient(#ffab72,#ffcba1)]" />
+        <div className="absolute left-[10%] top-[16%] z-[-1] aspect-square w-[80%] rounded-[50%] bg-[image:linear-gradient(theme(colors.about-sun),theme(colors.about-sun-end))]" />
         <span
-          className="absolute left-[4%] top-[9%] rotate-[-12deg] font-pen text-[length:clamp(25px,3vw,46px)] font-normal leading-[normal] text-[#65381f]"
+          className="absolute left-[4%] top-[9%] rotate-[-12deg] font-pen text-[length:clamp(25px,3vw,46px)] font-normal leading-[normal] text-about-note"
           aria-hidden="true"
         >
           x + y = ?

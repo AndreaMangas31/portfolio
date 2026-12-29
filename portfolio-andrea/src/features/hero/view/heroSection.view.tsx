@@ -20,7 +20,7 @@ export const HeroSection = () => {
   }, []);
 
   return (
-    <section id="home" className="bg-[image:radial-gradient(ellipse_at_77%_55%,#6addac1f,transparent_55%)]">
+    <section id="home" className="bg-[image:radial-gradient(ellipse_at_77%_55%,theme(colors.hero-glow),transparent_55%)]">
       <div
         className={cx(
           wrap,

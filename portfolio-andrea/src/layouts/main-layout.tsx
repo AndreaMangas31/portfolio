@@ -22,7 +22,7 @@ export const MainLayout = ({ children }: { children: React.ReactNode }) => {
     <>
       <a
         href="#main"
-        className="sr-only focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#5995ff] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-contrast"
+        className="sr-only focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-focus focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-contrast"
       >
         Skip to content
       </a>

@@ -13,7 +13,7 @@ const navClasses = cx(
   "narrow:gap-[23px] compact:gap-5 compact:text-[14px]",
   "tablet:static tablet:transform-none tablet:gap-4 tablet:text-[14px] tight:gap-[11px] tight:text-[13px]",
   // mobile: dropdown under the bar
-  "single:absolute single:top-[66px] single:hidden single:w-full single:border-b single:border-b-line single:bg-paper single:px-[5.5%] single:pb-[22px] single:pt-3 single:shadow-[0_13px_15px_#17281f0a]",
+  "single:absolute single:top-[66px] single:hidden single:w-full single:border-b single:border-b-line single:bg-paper single:px-[5.5%] single:pb-[22px] single:pt-3 single:shadow-[0_13px_15px_theme(colors.menu-shadow)]",
 );
 const linkClasses = cx(interactive, transitionBase, "relative font-bold tracking-[-0.025em] hover:text-brand single:py-3 single:text-[18px]");
 // little dot under the current section

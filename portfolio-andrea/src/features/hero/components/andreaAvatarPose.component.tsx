@@ -8,9 +8,9 @@ import { DEFAULT_LOOK, looks } from "../services/data";
 
 // backdrop + "sun" colors per look (same order as looks)
 const scenes = [
-  { viewport: "bg-[#ffdabd]", sun: "bg-[#ffba8d] translate-y-[4%]" },
-  { viewport: "bg-[#c4efda]", sun: "bg-[image:linear-gradient(150deg,#efffc7,#abeea680)]" },
-  { viewport: "bg-[#dcdafc]", sun: "bg-[#fff3ca]" },
+  { viewport: "bg-scene-peach", sun: "bg-scene-peach-sun translate-y-[4%]" },
+  { viewport: "bg-scene-mint", sun: "bg-[image:linear-gradient(150deg,theme(colors.scene-mint-sun),theme(colors.scene-mint-sun-end))]" },
+  { viewport: "bg-scene-lilac", sun: "bg-scene-lilac-sun" },
 ];
 // each pose has its own size/offset
 const poses = [
@@ -28,12 +28,12 @@ export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data
 
   return (
     <div {...props} className="relative [container-type:inline-size] single:w-[98%] single:justify-self-center single:max-w-[385px]">
-      <div className="overflow-hidden rounded-[24px] border border-[#183b2938] bg-white shadow-[0_24px_48px_-23px_#182e232e,0_4px_0_#152c210b] single:rounded-[17px]">
-        <div className="relative flex h-[46px] items-center justify-between px-[19px] text-[#294536] single:h-[34px] single:px-[14px]">
+      <div className="overflow-hidden rounded-[24px] border border-window-border bg-white shadow-[0_24px_48px_-23px_theme(colors.window-shadow),0_4px_0_theme(colors.window-edge)] single:rounded-[17px]">
+        <div className="relative flex h-[46px] items-center justify-between px-[19px] text-window-title single:h-[34px] single:px-[14px]">
           <span className="flex gap-[7px] single:gap-[5px]" aria-hidden="true">
-            <span className={cx(dot, "[font-size:inherit] bg-[#ff8569]")} />
-            <span className={cx(dot, "[font-size:inherit] bg-[#ffc44f]")} />
-            <span className={cx(dot, "[font-size:inherit] bg-[#67c88b]")} />
+            <span className={cx(dot, "[font-size:inherit] bg-window-red")} />
+            <span className={cx(dot, "[font-size:inherit] bg-window-yellow")} />
+            <span className={cx(dot, "[font-size:inherit] bg-window-green")} />
           </span>
           <span className="absolute left-1/2 -translate-x-1/2 font-mono text-[14px] tracking-[-0.035em] single:text-[11px]">andrea.tsx</span>
           <IconButton
@@ -52,7 +52,7 @@ export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data
               <img
                 key={look.avatar}
                 className={cx(
-                  "absolute drop-shadow-[0_10px_12px_#39311e12] [transition:opacity_.28s,transform_.4s_ease]",
+                  "absolute drop-shadow-[0_10px_12px_theme(colors.portrait-shadow)] [transition:opacity_.28s,transform_.4s_ease]",
                   poses[index],
                   active ? "animate-pop-in" : "pointer-events-none invisible translate-y-[8%] opacity-0",
                 )}
@@ -69,19 +69,19 @@ export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data
         </div>
       </div>
       <div
-        className="pointer-events-none absolute left-[-5%] top-[30%] rotate-[-13deg] animate-drift rounded-[3cqw] border-2 border-white bg-[image:linear-gradient(155deg,#fff,#fbfbef)] px-[2.7cqw] py-[2.4cqw] font-dm text-[length:5cqw] font-bold leading-[normal] tracking-[-0.05em] text-[#163d31] shadow-[inset_0_-4px_5px_#aba8952b,0_5px_0_#d9dccd,0_11px_18px_#204a352b] single:border"
+        className="pointer-events-none absolute left-[-5%] top-[30%] rotate-[-13deg] animate-drift rounded-[3cqw] border-2 border-white bg-[image:linear-gradient(155deg,theme(colors.white),theme(colors.badge-end))] px-[2.7cqw] py-[2.4cqw] font-dm text-[length:5cqw] font-bold leading-[normal] tracking-[-0.05em] text-badge-ink shadow-[inset_0_-4px_5px_theme(colors.badge-shade),0_5px_0_theme(colors.badge-edge),0_11px_18px_theme(colors.badge-shadow)] single:border"
         aria-hidden="true"
       >
         &lt;/&gt;
       </div>
       <div
-        className="pointer-events-none absolute right-[-5%] top-[13%] rotate-[13deg] animate-glint font-[Arial] text-[length:17cqw] font-bold leading-none text-[#ffb258] [-webkit-text-stroke:1px_#ffcd83] [text-shadow:0_3px_#d47e24,0_7px_10px_#8e571732]"
+        className="pointer-events-none absolute right-[-5%] top-[13%] rotate-[13deg] animate-glint font-[Arial] text-[length:17cqw] font-bold leading-none text-spark [-webkit-text-stroke:1px_theme(colors.spark-stroke)] [text-shadow:0_3px_theme(colors.spark-shadow),0_7px_10px_theme(colors.spark-glow)]"
         aria-hidden="true"
       >
         ✦
       </div>
       <div
-        className="absolute bottom-0 left-1/2 flex -translate-x-1/2 translate-y-1/2 items-center gap-1 rounded-[21px] border border-[#102f221c] bg-white p-[7px] text-[#152e25] shadow-[0_9px_22px_#1937291f,0_2px_3px_#1937290f] single:gap-0.5 single:rounded-[17px] single:p-[5px]"
+        className="absolute bottom-0 left-1/2 flex -translate-x-1/2 translate-y-1/2 items-center gap-1 rounded-[21px] border border-picker-border bg-white p-[7px] text-picker-ink shadow-[0_9px_22px_theme(colors.picker-shadow),0_2px_3px_theme(colors.picker-shadow-soft)] single:gap-0.5 single:rounded-[17px] single:p-[5px]"
         role="group"
         aria-label="Choose my look"
       >
@@ -92,7 +92,7 @@ export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data
             label={look.label}
             title={look.label}
             aria-pressed={index === mode}
-            className="h-11 w-12 rounded-[14px] px-3 py-[11px] hover:bg-[#f0f3ed] aria-pressed:bg-[#153129] aria-pressed:text-[#b5ffcc] narrow:h-[39px] narrow:w-10 narrow:p-[9px] single:h-[37px] single:w-[42px] single:rounded-[11px] single:px-[11px] single:py-2"
+            className="h-11 w-12 rounded-[14px] px-3 py-[11px] hover:bg-picker-hover aria-pressed:bg-picker-active aria-pressed:text-picker-active-text narrow:h-[39px] narrow:w-10 narrow:p-[9px] single:h-[37px] single:w-[42px] single:rounded-[11px] single:px-[11px] single:py-2"
             onClick={() => setMode(index)}
           />
         ))}
