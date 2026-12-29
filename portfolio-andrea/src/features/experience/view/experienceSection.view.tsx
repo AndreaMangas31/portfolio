@@ -51,7 +51,7 @@ export const ExperienceSection = () => {
     >
       <Eyebrow>Experience</Eyebrow>
       <SectionTitle highlight="tech">My path in</SectionTitle>
-      <div className="grid pt-[60px] grid-cols-[40%_53%] [align-items:start] justify-between narrow:grid-cols-[42%_52%] single:pt-[30px] single:flex single:flex-col single:items-stretch single:gap-5">
+      <div className="grid pt-[60px] grid-cols-[40%_53%] items-start justify-between narrow:grid-cols-[42%_52%] single:pt-[30px] single:flex single:flex-col single:items-stretch single:gap-5">
         <div
           className="relative isolate aspect-[0.96] overflow-hidden rounded-[25px] bg-experience-scene compact:aspect-[0.81] single:aspect-[2.1] single:rounded-[19px] xs:aspect-[1.8] tiny:aspect-[1.75]"
           ref={guideRef}

@@ -42,11 +42,11 @@ export const Accordion = ({ items, defaultOpen = 0, onChange }: AccordionProps) 
           <summary
             className={cx(
               interactive,
-              "flex items-center [list-style:none] justify-between text-[length:clamp(25px,2.35vw,36px)] font-bold leading-[1.16] tracking-[-0.045em] [&::-webkit-details-marker]:hidden",
+              "flex items-center list-none justify-between text-[length:clamp(25px,2.35vw,36px)] font-bold leading-[1.16] tracking-[-0.045em] [&::-webkit-details-marker]:hidden",
             )}
           >
             {item.summary}
-            <Icon name="plus" className="[transition:all_.3s] group-open:rotate-45" />
+            <Icon name="plus" className="transition-all duration-300 ease-[ease] group-open:rotate-45" />
           </summary>
           {item.content}
         </details>

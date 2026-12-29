@@ -13,7 +13,7 @@ export const ContactSection = () => {
     <Section
       id="contact"
       className="bg-wash"
-      wrapClassName="flex items-center justify-between overflow-hidden single:flex-col single:[align-items:start]"
+      wrapClassName="flex items-center justify-between overflow-hidden single:flex-col single:items-start"
       after={<Footer />}
     >
       <div className="pb-[50px] pt-[18px] single:pb-2.5 single:pt-0">
@@ -29,7 +29,7 @@ export const ContactSection = () => {
       <AvatarImage
         ref={imageRef}
         name="wave"
-        className="mb-[-4%] w-[42%] single:pointer-events-none single:mb-[-5%] single:ml-0 single:mr-[-5%] single:mt-[-30px] single:w-[72%] single:max-w-[320px] single:[align-self:end]"
+        className="mb-[-4%] w-[42%] single:pointer-events-none single:mb-[-5%] single:ml-0 single:mr-[-5%] single:mt-[-30px] single:w-[72%] single:max-w-[320px] single:self-end"
       />
     </Section>
   );
