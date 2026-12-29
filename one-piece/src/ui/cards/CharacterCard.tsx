@@ -30,7 +30,7 @@ export const CharacterCard = ({ character }: { character: Character }) => {
 
   return (
     <div
-      className="portrait relative isolate aspect-[.77] overflow-hidden rounded-xl"
+      className="portrait relative isolate aspect-[.77] rounded-xl"
       style={style}
       data-ready={ready || undefined}
       data-active={hovered || pinned || undefined}
@@ -43,7 +43,9 @@ export const CharacterCard = ({ character }: { character: Character }) => {
         to={to}
         className="absolute inset-0 focus-visible:outline-offset-[-4px]"
       >
-        <CharacterArt name={character.name} alt="" className="idle" />
+        <span className="absolute inset-0 overflow-hidden rounded-xl">
+          <CharacterArt name={character.name} alt="" className="idle" />
+        </span>
         <CharacterArt
           name={character.name}
           alt=""

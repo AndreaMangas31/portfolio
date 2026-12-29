@@ -25,7 +25,7 @@ export const CharacterCardSection = () => {
       className="page-width pt-9 lg:pt-12"
       aria-labelledby="crew-title"
     >
-      <div className="mb-5 flex items-center justify-between gap-2 sm:mb-7">
+      <div className="mb-3 flex items-center justify-between gap-2">
         <h2
           id="crew-title"
           className="comic flex items-center gap-2 text-[clamp(1.45rem,6.6vw,2.1rem)] sm:gap-4 lg:text-[clamp(2.4rem,3.55vw,3.8rem)]"

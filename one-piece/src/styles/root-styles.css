@@ -20,13 +20,16 @@
   outline-offset: 3px;
 }
 
-/* Keep both transparent PNGs in a single, stable frame. */
+/* Reserve space inside each slide so the carousel can still clip its edges. */
 .portrait {
   container-type: inline-size;
+  margin-top: 24%;
+  clip-path: inset(-20% 0 0 round 0 0 0.75rem 0.75rem);
   background: var(--tone);
 }
 .portrait::before {
   content: "";
+  border-radius: inherit;
   position: absolute;
   inset: 0;
   background:
@@ -52,12 +55,19 @@
 .portrait .attack {
   width: var(--attack-width);
   left: var(--attack-left);
-  top: var(--attack-top);
+  top: calc(-20cqw - var(--attack-padding));
+  pointer-events: none;
+  filter: drop-shadow(0 -2px 0 white) drop-shadow(-2px 1px 0 white)
+    drop-shadow(2px 1px 0 white) drop-shadow(2px 5px 2px #091a3540);
   opacity: 0;
-  transform: scale(0.94);
+  transform: translateY(20cqw) scale(0.9);
+  transform-origin: 50% 35%;
+  transition:
+    opacity 0.16s,
+    transform 0.32s cubic-bezier(0.2, 0.8, 0.25, 1.08);
 }
 .portrait .caption {
-  background: linear-gradient(transparent, #06142dcc 58%, #06142df5);
+  background: linear-gradient(transparent, #06142dcc 58%, #06142d 96%);
   padding: 22% 3% 6%;
 }
 .portrait .stats {
@@ -74,7 +84,7 @@
 }
 .portrait[data-ready]:is([data-active], :has(a:focus-visible)) .attack {
   opacity: 1;
-  transform: scale(1);
+  transform: translateY(0) scale(1);
 }
 .portrait[data-ready]:is([data-active], :has(a:focus-visible)) .idle {
   opacity: 0;
@@ -89,6 +99,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .portrait img,
+  .portrait .attack,
   .portrait .stats {
     transition: none;
   }
