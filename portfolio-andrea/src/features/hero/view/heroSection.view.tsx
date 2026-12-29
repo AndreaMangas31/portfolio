@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { site } from "../../../config/site";
 import { IconLink, LinkButton } from "../../../components/ui/button.component";
 import { Icon } from "../../../components/ui/icon.component";
-import { bodyText, wrap } from "../../../components/ui/styles";
+import { bodyText, pageContainer } from "../../../components/ui/styles";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { enter } from "../../../utils/motion.utils";
 import { AndreaAvatarPose } from "../components/andreaAvatarPose.component";
@@ -23,7 +23,7 @@ export const HeroSection = () => {
     <section id="home" className="bg-[image:radial-gradient(ellipse_at_77%_55%,theme(colors.hero-glow),transparent_55%)]">
       <div
         className={cx(
-          wrap,
+          pageContainer,
           "grid grid-cols-[46%_48%] items-center justify-between pb-[clamp(104px,8.35vw,145px)] pt-[clamp(60px,5.6vw,90px)] min-[1600px]:pb-[155px] min-[1600px]:pt-[115px]",
           "narrow:grid-cols-[47%_47%] narrow:pb-[99px] narrow:pt-[58px] single:grid-cols-[100%] single:gap-[29px] single:pb-[66px] single:pt-[21px]",
         )}

@@ -1,7 +1,7 @@
 // Class bits shared by several components.
 
 /** Centered column: 1190px max, a bit wider on small screens. */
-export const wrap = "mx-auto w-[min(86%,1190px)] narrow:w-[88%] single:w-[89%]";
+export const pageContainer = "mx-auto w-[min(86%,1190px)] narrow:w-[88%] single:w-[89%]";
 
 /** Base for every link/button: no tap flash and our blue focus ring. */
 export const interactive =

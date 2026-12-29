@@ -1,5 +1,5 @@
 import { HTMLAttributes, ReactNode } from "react";
-import { wrap } from "./styles";
+import { pageContainer } from "./styles";
 import { cx } from "../../utils/generalFunctions.utils";
 
 /** Small mono caps label with the «//» prefix. */
@@ -59,7 +59,7 @@ export const Section = ({ id, wrapClassName, className, children, after, ...rest
     {...rest}
     className={cx(id !== "home" && "border-t border-t-line py-[100px] compact:py-[74px] single:py-16", className)}
   >
-    <div className={cx(wrap, wrapClassName)}>{children}</div>
+    <div className={cx(pageContainer, wrapClassName)}>{children}</div>
     {after}
   </section>
 );

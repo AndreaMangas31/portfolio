@@ -5,7 +5,7 @@ import { cx } from "../../utils/generalFunctions.utils";
 import { IconButton, LinkButton } from "../ui/button.component";
 import { MotionToggle } from "../ui/motionToggle.component";
 import { ThemeToggle } from "../ui/themeToggle.component";
-import { interactive, transitionBase, wrap } from "../ui/styles";
+import { interactive, transitionBase, pageContainer } from "../ui/styles";
 import { Logo } from "./logo";
 
 const navClasses = cx(
@@ -49,7 +49,7 @@ export const Header = () => {
 
   return (
     <header className="sticky top-0 z-[9] bg-[color:color-mix(in_srgb,var(--paper)_91%,transparent)] backdrop-blur-[19px]">
-      <div className={cx(wrap, "flex h-[86px] items-center justify-between compact:h-[74px] single:h-[67px]")}>
+      <div className={cx(pageContainer, "flex h-[86px] items-center justify-between compact:h-[74px] single:h-[67px]")}>
         <Logo label="Andrea Mangas, home" />
         <nav id="menu" aria-label="Primary" className={cx(navClasses, open && "single:grid single:gap-0")}>
           {navItems.map((item) => (
