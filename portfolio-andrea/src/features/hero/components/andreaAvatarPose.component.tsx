@@ -1,9 +1,10 @@
-import { HTMLAttributes, useState } from "react";
+import { HTMLAttributes, useEffect, useRef, useState } from "react";
 import { avatars } from "../../../assets/avatars/avatars";
 import { avatarEyes } from "../../../assets/avatars/eyes/eyes";
 import { IconButton } from "../../../components/ui/button.component";
 import { DetailDialog, dialogImage } from "../../../components/ui/detailDialog.component";
 import { gridPattern } from "../../../components/ui/styles";
+import { useMotion } from "../../../context/motion.context";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { DEFAULT_LOOK, looks } from "../services/data";
 
@@ -20,15 +21,77 @@ const poses = [
   "bottom-[-5%] left-[7%] w-[85%]",
 ];
 const dot = "h-2.5 w-2.5 rounded-[50%] single:h-[7px] single:w-[7px]";
+// how far the irises travel, as a share of the eye box width (they already look right, so less room that way)
+const eyeReach = { left: 0.075, right: 0.045, up: 0.035, down: 0.03 };
+// cursor distance (px) from an eye where it reaches the max
+const eyeRange = 360;
 
 /** «andrea.tsx» window with my look picker and a zoomed view. */
 export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data-enter"?: boolean }) => {
   const [mode, setMode] = useState(DEFAULT_LOOK);
   const [expanded, setExpanded] = useState(false);
   const current = avatars[looks[mode].avatar];
+  const rootRef = useRef<HTMLDivElement>(null);
+  const { motion } = useMotion();
+
+  // eyes follow the cursor anywhere in the hero: mouse only, and only w/ motion on
+  useEffect(() => {
+    const root = rootRef.current;
+    const hero = root?.closest("section");
+    if (!root || !hero || !motion || !window.matchMedia("(pointer: fine)").matches) return;
+    const reaches = looks.flatMap((look) => avatarEyes[look.avatar] ?? []).map((eye) => ({ ...eyeReach, ...eye.reach }));
+    const eyes = [...root.querySelectorAll<HTMLElement>("[data-eye]")].map((el, i) => ({ el, reach: reaches[i], x: 0, y: 0, toX: 0, toY: 0 }));
+    let frame = 0;
+
+    // lerp towards the target each frame, stop once they settle
+    const tick = () => {
+      let moving = false;
+      for (const eye of eyes) {
+        eye.x += (eye.toX - eye.x) * 0.18;
+        eye.y += (eye.toY - eye.y) * 0.18;
+        if (Math.abs(eye.toX - eye.x) + Math.abs(eye.toY - eye.y) > 0.02) moving = true;
+        else [eye.x, eye.y] = [eye.toX, eye.toY];
+        eye.el.style.setProperty("--eye-x", `${eye.x.toFixed(2)}px`);
+        eye.el.style.setProperty("--eye-y", `${eye.y.toFixed(2)}px`);
+      }
+      frame = moving ? requestAnimationFrame(tick) : 0;
+    };
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      for (const eye of eyes) {
+        const box = eye.el.getBoundingClientRect();
+        const dx = event.clientX - (box.left + box.width / 2);
+        const dy = event.clientY - (box.top + box.height / 2);
+        const dist = Math.hypot(dx, dy) || 1;
+        const pull = Math.min(dist / eyeRange, 1) / dist;
+        eye.toX = dx * pull * box.width * (dx < 0 ? eye.reach.left : eye.reach.right);
+        eye.toY = dy * pull * box.width * (dy < 0 ? eye.reach.up : eye.reach.down);
+      }
+      start();
+    };
+    const onLeave = () => {
+      for (const eye of eyes) [eye.toX, eye.toY] = [0, 0];
+      start();
+    };
+
+    hero.addEventListener("pointermove", onMove);
+    hero.addEventListener("pointerleave", onLeave);
+    return () => {
+      hero.removeEventListener("pointermove", onMove);
+      hero.removeEventListener("pointerleave", onLeave);
+      cancelAnimationFrame(frame);
+      for (const { el } of eyes) {
+        el.style.removeProperty("--eye-x");
+        el.style.removeProperty("--eye-y");
+      }
+    };
+  }, [motion]);
 
   return (
-    <div {...props} className="relative [container-type:inline-size] single:w-[98%] single:justify-self-center single:max-w-[385px]">
+    <div {...props} ref={rootRef} className="relative [container-type:inline-size] single:w-[98%] single:justify-self-center single:max-w-[385px]">
       <div className="overflow-hidden rounded-[24px] border border-window-border bg-white shadow-[0_24px_48px_-23px_theme(colors.window-shadow),0_4px_0_theme(colors.window-edge)] single:rounded-[17px]">
         <div className="relative flex h-[46px] items-center justify-between px-[19px] text-window-title single:h-[34px] single:px-[14px]">
           <span className="flex gap-[7px] single:gap-[5px]" aria-hidden="true">
@@ -71,9 +134,13 @@ export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data
                 />
                 {/* eye layers on top: sclera, iris, then the lid so the iris never goes over it */}
                 {eyes.map((eye) => (
-                  <div key={eye.iris} className={cx("absolute overflow-hidden", eye.box)} aria-hidden="true">
+                  <div key={eye.iris} data-eye className={cx("absolute overflow-hidden", eye.box)} aria-hidden="true">
                     <img className="absolute inset-0 h-full w-full" src={eye.sclera} alt="" />
-                    <img className="absolute inset-0 h-full w-full" src={eye.iris} alt="" />
+                    <img
+                      className="absolute inset-0 h-full w-full translate-x-[var(--eye-x,0px)] translate-y-[var(--eye-y,0px)]"
+                      src={eye.iris}
+                      alt=""
+                    />
                     <img className="absolute inset-0 h-full w-full" src={eye.lid} alt="" />
                   </div>
                 ))}
