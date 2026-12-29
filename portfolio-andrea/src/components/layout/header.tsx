@@ -90,7 +90,7 @@ export const Header = () => {
         </div>
       </div>
       <div
-        className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-pop [transform:scaleX(0)]"
+        className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-pop scale-x-0"
         ref={progressRef}
         aria-hidden="true"
       />

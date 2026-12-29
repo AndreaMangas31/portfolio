@@ -75,7 +75,7 @@ const TrendPoster = ({ live }: ArtProps) => (
           Technology &nbsp; / &nbsp; Top stories
         </div>
       </div>
-      <div className="flex h-[16cqw] pb-[2cqw] gap-[0.62cqw] [align-items:end] overflow-hidden">
+      <div className="flex h-[16cqw] pb-[2cqw] gap-[0.62cqw] items-end overflow-hidden">
         <Bars
           heights={chartHeights}
           className={cx(

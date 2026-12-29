@@ -30,7 +30,7 @@ export const ProjectCard = ({ title, subtitle, href, posterClassName, poster, pr
     <SmartLink ref={ref} href={href} className="group flex min-w-0 flex-col gap-[19px] text-left single:gap-[13px]">
       <div
         // hover zooms every layer of the poster a little
-        className={cx(posterBox, posterClassName, "[&>*]:[transition:scale_.45s_cubic-bezier(.2,.82,.22,1)] group-hover:[&>*]:[scale:1.05]")}
+        className={cx(posterBox, posterClassName, "[&>*]:transition-[scale] [&>*]:duration-[450ms] [&>*]:ease-[cubic-bezier(.2,.82,.22,1)] group-hover:[&>*]:[scale:1.05]")}
         aria-hidden="true"
       >
         {poster}
@@ -55,7 +55,7 @@ export const ProjectCard = ({ title, subtitle, href, posterClassName, poster, pr
         </div>
         <Icon
           name="ne"
-          className="h-[42px] w-[42px] rounded-[50%] border border-line p-2.5 [transition:all_.25s] group-hover:rotate-[8deg] group-hover:bg-ink group-hover:text-contrast single:h-[34px] single:w-[34px] single:p-[7px]"
+          className="h-[42px] w-[42px] rounded-[50%] border border-line p-2.5 transition-all duration-[250ms] ease-[ease] group-hover:rotate-[8deg] group-hover:bg-ink group-hover:text-contrast single:h-[34px] single:w-[34px] single:p-[7px]"
         />
       </div>
     </SmartLink>

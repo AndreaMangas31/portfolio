@@ -22,7 +22,7 @@ export const Logo = ({ label, className, bloomClassName }: LogoProps) => (
   >
     <span
       className={cx(
-        "grid h-[34px] w-[34px] rotate-[12deg] place-items-center [transition:transform_.65s] group-hover:rotate-[102deg] single:h-[26px] single:w-[26px]",
+        "grid h-[34px] w-[34px] rotate-[12deg] place-items-center transition-transform duration-[650ms] ease-[ease] group-hover:rotate-[102deg] single:h-[26px] single:w-[26px]",
         bloomClassName,
       )}
       aria-hidden="true"

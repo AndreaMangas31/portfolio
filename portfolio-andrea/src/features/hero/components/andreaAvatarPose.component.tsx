@@ -43,8 +43,8 @@ export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data
             onClick={() => setExpanded(true)}
           />
         </div>
-        <div className={cx("relative isolate aspect-[1.17] overflow-hidden [transition:background_.4s]", gridPattern, scenes[mode].viewport)}>
-          <div className={cx("absolute left-[11%] top-[10%] aspect-square w-[78%] rounded-[50%] [transition:transform_.45s]", scenes[mode].sun)} />
+        <div className={cx("relative isolate aspect-[1.17] overflow-hidden transition-[background] duration-[400ms] ease-[ease]", gridPattern, scenes[mode].viewport)}>
+          <div className={cx("absolute left-[11%] top-[10%] aspect-square w-[78%] rounded-[50%] transition-transform duration-[450ms] ease-[ease]", scenes[mode].sun)} />
           {looks.map((look, index) => {
             const image = avatars[look.avatar];
             const active = index === mode;
