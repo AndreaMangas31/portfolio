@@ -26,16 +26,16 @@ export const LeadershipSection = () => {
       className="bg-lead-bg bg-[image:linear-gradient(125deg,theme(colors.lead-glow),transparent_75%)] dark:bg-[image:linear-gradient(125deg,theme(colors.lead-glow-dark),transparent_70%)]"
       wrapClassName={cx(
         "grid grid-cols-[42%_51%] items-center justify-between narrow:grid-cols-[40%_55%]",
-        "midtab:grid-cols-[43%_51%]",
+        "[@media(min-width:741px)_and_(max-width:960px)]:grid-cols-[43%_51%]",
         "single:flex single:flex-col single:items-stretch",
       )}
     >
-      <div className="group/lead col-start-2 midtab:col-start-2 midtab:row-start-1" ref={introRef}>
+      <div className="group/lead col-start-2 [@media(min-width:741px)_and_(max-width:960px)]:col-start-2 [@media(min-width:741px)_and_(max-width:960px)]:row-start-1" ref={introRef}>
         <SectionLabel>{leadershipCopy.label}</SectionLabel>
         <SectionTitle
           highlight="lead"
           highlightClassName={leadStroke}
-          className="pt-[18px] text-[length:clamp(69px,7.3vw,106px)] leading-[0.98] tracking-[-0.085em] midtab:text-[7vw] single:pt-[14px] single:text-[length:clamp(58px,15vw,80px)]"
+          className="pt-[18px] text-[length:clamp(69px,7.3vw,106px)] leading-[0.98] tracking-[-0.085em] [@media(min-width:741px)_and_(max-width:960px)]:text-[7vw] single:pt-[14px] single:text-[length:clamp(58px,15vw,80px)]"
         >
           <span id="leadTitle">How I</span>
         </SectionTitle>
@@ -45,7 +45,7 @@ export const LeadershipSection = () => {
       </div>
 
       <div
-        className="relative isolate col-start-1 row-span-2 row-start-1 self-center midtab:row-span-1 single:w-[88%] single:max-w-[335px] single:self-center single:pb-2.5 single:pt-1"
+        className="relative isolate col-start-1 row-span-2 row-start-1 self-center [@media(min-width:741px)_and_(max-width:960px)]:row-span-1 single:w-[88%] single:max-w-[335px] single:self-center single:pb-2.5 single:pt-1"
         ref={artRef}
       >
         <div className="relative aspect-[0.86] [container-type:inline-size] single:aspect-[0.92]">
@@ -72,29 +72,29 @@ export const LeadershipSection = () => {
       </div>
 
       <div
-        className="col-start-2 midtab:col-span-2 midtab:col-start-1 midtab:grid midtab:grid-cols-3 midtab:gap-[22px] midtab:pt-[34px]"
+        className="col-start-2 [@media(min-width:741px)_and_(max-width:960px)]:col-span-2 [@media(min-width:741px)_and_(max-width:960px)]:col-start-1 [@media(min-width:741px)_and_(max-width:960px)]:grid [@media(min-width:741px)_and_(max-width:960px)]:grid-cols-3 [@media(min-width:741px)_and_(max-width:960px)]:gap-[22px] [@media(min-width:741px)_and_(max-width:960px)]:pt-[34px]"
         ref={waysRef}
       >
         {leadershipWays.map((way) => (
           <div
             key={way.title}
-            className="flex gap-[19px] py-5 narrow:gap-[14px] narrow:py-4 [&+&]:border-t [&+&]:border-t-line midtab:block midtab:border-t midtab:border-t-line midtab:pb-0 midtab:pt-[18px] single:gap-3 single:py-[18px] xs:gap-[9px]"
+            className="flex gap-[19px] py-5 narrow:gap-[14px] narrow:py-4 [&+&]:border-t [&+&]:border-t-line [@media(min-width:741px)_and_(max-width:960px)]:block [@media(min-width:741px)_and_(max-width:960px)]:border-t [@media(min-width:741px)_and_(max-width:960px)]:border-t-line [@media(min-width:741px)_and_(max-width:960px)]:pb-0 [@media(min-width:741px)_and_(max-width:960px)]:pt-[18px] single:gap-3 single:py-[18px] xs:gap-[9px]"
           >
             <Icon
               name={way.icon}
-              className="relative top-[3px] h-[23px] w-[23px] text-brand midtab:top-0 midtab:pb-3 midtab:h-[35px] single:h-5 single:w-5 xs:w-[18px]"
+              className="relative top-[3px] h-[23px] w-[23px] text-brand [@media(min-width:741px)_and_(max-width:960px)]:top-0 [@media(min-width:741px)_and_(max-width:960px)]:pb-3 [@media(min-width:741px)_and_(max-width:960px)]:h-[35px] single:h-5 single:w-5 xs:w-[18px]"
             />
             <div>
-              <h3 className="text-[length:clamp(19px,1.55vw,23px)] font-bold leading-[1.25] tracking-[-0.042em] midtab:text-[20px] single:text-[20px] xs:text-[18px]">
+              <h3 className="text-[length:clamp(19px,1.55vw,23px)] font-bold leading-[1.25] tracking-[-0.042em] [@media(min-width:741px)_and_(max-width:960px)]:text-[20px] single:text-[20px] xs:text-[18px]">
                 {way.title}
               </h3>
-              <p className="pt-1.5 text-[17px] leading-[1.55] tracking-[-0.012em] text-soft narrow:text-[16px] midtab:text-[15px] single:text-[16px] xs:text-[15px]">
+              <p className="pt-1.5 text-[17px] leading-[1.55] tracking-[-0.012em] text-soft narrow:text-[16px] [@media(min-width:741px)_and_(max-width:960px)]:text-[15px] single:text-[16px] xs:text-[15px]">
                 {way.text}
               </p>
             </div>
           </div>
         ))}
-        <TextLink href="#impact" icon="down" className="pt-2.5 midtab:col-span-3 single:text-[15px]">
+        <TextLink href="#impact" icon="down" className="pt-2.5 [@media(min-width:741px)_and_(max-width:960px)]:col-span-3 single:text-[15px]">
           {leadershipCopy.more}
         </TextLink>
       </div>
