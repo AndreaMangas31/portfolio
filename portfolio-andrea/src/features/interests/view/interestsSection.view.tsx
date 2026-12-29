@@ -6,7 +6,7 @@ import { TextLink } from "../../../components/ui/textLink.component";
 import { pill, transitionBase } from "../../../components/ui/styles";
 import { useReveal } from "../../../hooks/useReveal";
 import { cx } from "../../../utils/generalFunctions.utils";
-import { enter } from "../../../utils/motion.utils";
+import { fadeUpEnter } from "../../../utils/motion.utils";
 import { personalInterests } from "../../projects/services/data";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -23,8 +23,8 @@ export const InterestsSection = () => {
 
   const choose = (index: number) => {
     setActive(index);
-    enter(storyRef.current);
-    enter(calloutRef.current);
+    fadeUpEnter(storyRef.current);
+    fadeUpEnter(calloutRef.current);
   };
 
   return (

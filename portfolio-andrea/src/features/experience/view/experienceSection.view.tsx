@@ -10,7 +10,7 @@ import { TextLink } from "../../../components/ui/textLink.component";
 import { useReveal } from "../../../hooks/useReveal";
 import { bodyText } from "../../../components/ui/styles";
 import { cx } from "../../../utils/generalFunctions.utils";
-import { enter } from "../../../utils/motion.utils";
+import { fadeUpEnter } from "../../../utils/motion.utils";
 import { AsdPosts } from "../components/asdPosts.component";
 import { NO_JOB_QUOTE, jobs } from "../services/data";
 
@@ -69,7 +69,7 @@ export const ExperienceSection = () => {
             items={items}
             onChange={(open) => {
               setQuote(open === null ? NO_JOB_QUOTE : jobs[open].quote);
-              if (open !== null) enter(speechRef.current);
+              if (open !== null) fadeUpEnter(speechRef.current);
             }}
           />
           {site.cv.href && (
