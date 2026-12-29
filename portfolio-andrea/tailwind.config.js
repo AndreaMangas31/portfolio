@@ -141,6 +141,21 @@ export default {
         "case-ship-paint": "#ffe1c9",
         "case-unify-tint": "#473680",
         "case-unify-paint": "#e5e0ff",
+
+        // agents section (fixed pastel art, same in light and dark)
+        "agent-selected": "#15352b",
+        "agent-selected-arrow": "#b3f0c6",
+        "agent-panel-ink": "#192725",
+        "agent-panel-soft": "#374445",
+        "agent-panel-glow": "#ffffffaa",
+        "agent-zeus-bg": "#ffebc4",
+        "agent-zeus-shadow": "#a85606",
+        "agent-thor-bg": "#e4dfff",
+        "agent-thor-shadow": "#59469a",
+        "agent-argos-bg": "#cef3e3",
+        "agent-argos-shadow": "#267052",
+        "agent-ares-bg": "#ffded2",
+        "agent-ares-shadow": "#9e3b2b",
       },
       // design breakpoints (max-width, like the original css). Order matters: later ones win.
       screens: {

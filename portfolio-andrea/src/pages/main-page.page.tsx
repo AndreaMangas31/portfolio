@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { AboutSection } from "../features/about-me/view/aboutSection.view";
+import { AgentsSection } from "../features/agents/view/agentsSection.view";
 import { ContactSection } from "../features/contact/view/contactSection.view";
 import { ExperienceSection } from "../features/experience/view/experienceSection.view";
 import { HeroSection } from "../features/hero/view/heroSection.view";
@@ -18,6 +19,7 @@ export const MainPage = () => {
       <ExperienceSection />
       <LeadershipSection />
       <ImpactSection />
+      <AgentsSection />
       <SkillsSection />
       <InterestsSection />
       <ContactSection />
