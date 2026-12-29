@@ -1,5 +1,6 @@
 import { HTMLAttributes, useState } from "react";
 import { avatars } from "../../../assets/avatars/avatars";
+import { avatarEyes } from "../../../assets/avatars/eyes/eyes";
 import { IconButton } from "../../../components/ui/button.component";
 import { DetailDialog, dialogImage } from "../../../components/ui/detailDialog.component";
 import { gridPattern } from "../../../components/ui/styles";
@@ -48,22 +49,35 @@ export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data
           {looks.map((look, index) => {
             const image = avatars[look.avatar];
             const active = index === mode;
+            const eyes = avatarEyes[look.avatar] ?? [];
             return (
-              <img
+              <div
                 key={look.avatar}
                 className={cx(
                   "absolute drop-shadow-[0_10px_12px_theme(colors.portrait-shadow)] [transition:opacity_.28s,transform_.4s_ease]",
                   poses[index],
                   active ? "animate-pop-in" : "pointer-events-none invisible translate-y-[8%] opacity-0",
                 )}
-                src={image.src}
-                width={image.width}
-                height={image.height}
-                alt={image.alt}
                 aria-hidden={!active}
-                fetchPriority={index === DEFAULT_LOOK ? "high" : "low"}
-                decoding="async"
-              />
+              >
+                <img
+                  className="block w-full"
+                  src={image.src}
+                  width={image.width}
+                  height={image.height}
+                  alt={image.alt}
+                  fetchPriority={index === DEFAULT_LOOK ? "high" : "low"}
+                  decoding="async"
+                />
+                {/* eye layers on top: sclera, iris, then the lid so the iris never goes over it */}
+                {eyes.map((eye) => (
+                  <div key={eye.iris} className={cx("absolute overflow-hidden", eye.box)} aria-hidden="true">
+                    <img className="absolute inset-0 h-full w-full" src={eye.sclera} alt="" />
+                    <img className="absolute inset-0 h-full w-full" src={eye.iris} alt="" />
+                    <img className="absolute inset-0 h-full w-full" src={eye.lid} alt="" />
+                  </div>
+                ))}
+              </div>
             );
           })}
         </div>
