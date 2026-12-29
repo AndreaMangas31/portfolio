@@ -76,7 +76,7 @@ export const personalProjects: PersonalProject[] = [
     },
     links: [
       { label: "Launch app", href: "https://besto-friendo.vercel.app/" },
-      { label: "GitHub", href: "https://github.com/AndreaMangas31/besto-friendo" },
+      { label: "GitHub", href: `${site.github}/besto-friendo` },
     ],
     name: "Besto Friendo",
     period: "2026",
@@ -104,7 +104,7 @@ export const personalProjects: PersonalProject[] = [
     },
     links: [
       { label: "Launch app", href: "https://ai-dashboard-tendencies.vercel.app/" },
-      { label: "GitHub", href: "https://github.com/AndreaMangas31/ai-dashboard-tendencies" },
+      { label: "GitHub", href: `${site.github}/ai-dashboard-tendencies` },
     ],
     name: "IntelliTrends",
     period: "2026",
