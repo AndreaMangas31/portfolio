@@ -22,9 +22,10 @@ interface SectionTitleProps {
   /** Puts the highlight on a new line. */
   breakBefore?: boolean;
   className?: string;
+  highlightClassName?: string;
 }
 
-export const SectionTitle = ({ children, highlight, breakBefore, className }: SectionTitleProps) => (
+export const SectionTitle = ({ children, highlight, breakBefore, className, highlightClassName }: SectionTitleProps) => (
   <h2
     className={cx(
       // relative/left + pt instead of margins: same spot, no margin
@@ -37,7 +38,7 @@ export const SectionTitle = ({ children, highlight, breakBefore, className }: Se
     {highlight && (
       <>
         {breakBefore ? <br /> : " "}
-        <em className="not-italic text-brand">{highlight}</em>
+        <em className={cx("not-italic text-brand", highlightClassName)}>{highlight}</em>
       </>
     )}
   </h2>
