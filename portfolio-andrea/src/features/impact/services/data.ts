@@ -36,8 +36,8 @@ export const impactCases: ImpactCase[] = [
     visual: "compare",
     title: "Why I paused new features",
     paragraphs: [
-      "Our MVP was selling, and the feature requests kept coming. Each new addition made it harder to fix the shortcuts we’d taken to launch.",
-      "When I became Tech Lead, I paused feature work so the team could refactor the codebase. In November we recorded 80% fewer errors than in March. Sales grew too.",
+      "Our MVP was selling, and the feature requests kept coming. Each new addition made it harder to fix the **shortcuts we’d taken to launch**.",
+      "When I became Tech Lead, I **paused feature work** so the team could refactor the codebase. In November we recorded **80% fewer errors** than in March. Sales grew too.",
     ],
   },
   {
@@ -51,8 +51,8 @@ export const impactCases: ImpactCase[] = [
     visual: "timeline",
     title: "Turning a tight deadline into a plan",
     paragraphs: [
-      "The Product Owners outlined what customers needed. I used those priorities to plan the next three months of work with the team.",
-      "We launched on time. Both existing and new customers bought the product, and the launch exceeded expectations.",
+      "The Product Owners outlined what customers needed. I used those priorities to plan the **next three months** of work with the team.",
+      "We **launched on time**. Both existing and new customers bought the product, and the launch **exceeded expectations**.",
     ],
     link: {
       label: "See the launch",
@@ -70,8 +70,8 @@ export const impactCases: ImpactCase[] = [
     visual: "merge",
     title: "Bringing our products together",
     paragraphs: [
-      "We’re unifying our software suites in one application. I work on the architecture and lead discussions about the trade-offs behind each technical choice.",
-      "We’re using AI to speed up development. I’m building security and shared coding practices into the work from day one, mindful of what we learned from our MVP.",
+      "We’re unifying our software suites in **one application**. I work on the architecture and lead discussions about the **trade-offs** behind each technical choice.",
+      "We’re using **AI** to speed up development. I’m building **security and shared coding practices** into the work from day one, mindful of what we learned from our MVP.",
     ],
     link: {
       label: "See the suite",

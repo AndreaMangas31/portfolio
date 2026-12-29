@@ -8,9 +8,9 @@ export interface AboutPath {
 }
 
 export const aboutParagraphs: string[] = [
-  "At IES Laietània in Badalona, I taught maths, physics and computer science. When a student got stuck, I had to find another way to explain the idea.",
-  "For my Multimedia Engineering degree at La Salle Barcelona, I made a game that helps kids practise maths. Watching them play taught me which parts of the interface made sense and which needed work.",
-  "That’s still where I start when I design software. Where does someone get stuck, and what would help them move forward?",
+  "At IES Laietània in Badalona, I taught **maths, physics and computer science**. When a student got stuck, I had to **find another way to explain** the idea.",
+  "For my **Multimedia Engineering** degree at La Salle Barcelona, I made a **game** that helps kids practise maths. Watching them play taught me **which parts of the interface made sense** and which needed work.",
+  "That’s still where I start when I design software. **Where does someone get stuck**, and what would help them move forward?",
 ];
 
 /** «About me» shortcuts (they replace the old flip cards). */

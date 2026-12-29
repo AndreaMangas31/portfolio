@@ -8,6 +8,7 @@ import { cx } from "../../../utils/generalFunctions.utils";
 import { fadeUpEnter } from "../../../utils/motion.utils";
 import { AndreaAvatarPose } from "../components/andreaAvatarPose.component";
 import { heroCopy } from "../services/data";
+import { RichText } from "../../../components/ui/richText.component";
 
 const socialIcon = "h-[23px] w-[23px] hover:text-brand compact:w-5";
 
@@ -60,14 +61,14 @@ export const HeroSection = () => {
               "max-w-[435px] pb-[30px] pt-[15px] text-pretty narrow:max-w-[96%] narrow:text-[17px] compact:text-[16px] single:max-w-[390px] single:pb-[18px] single:pt-[10px] single:text-[15px] single:leading-[1.43]",
             )}
           >
-            {heroCopy.lead}{" "}
+            <RichText text={heroCopy.lead} />{" "}
             <SmartLink
               href="#leadership"
               className="font-bold text-brand underline decoration-pop decoration-1 underline-offset-4 hover:decoration-2"
             >
               {heroCopy.leadLink}
             </SmartLink>{" "}
-            {heroCopy.leadEnd}
+            <RichText text={heroCopy.leadEnd} />
           </p>
           {/* button sits a bit further from the icons, so they get their own group */}
           <div data-enter className="flex items-center gap-8 narrow:gap-5 compact:gap-4 single:gap-[23px] xxs:gap-[17px]">

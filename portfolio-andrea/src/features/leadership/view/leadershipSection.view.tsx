@@ -6,6 +6,7 @@ import { TextLink } from "../../../components/ui/textLink.component";
 import { useReveal } from "../../../hooks/useReveal";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { leadershipCopy, leadershipWays } from "../services/data";
+import { RichText } from "../../../components/ui/richText.component";
 
 // hand-drawn stroke under "lead", drawn in once the intro is seen
 const leadStroke = cx(
@@ -89,7 +90,7 @@ export const LeadershipSection = () => {
                 {way.title}
               </h3>
               <p className="pt-1.5 text-[17px] leading-[1.55] tracking-[-0.012em] text-soft narrow:text-[16px] [@media(min-width:741px)_and_(max-width:960px)]:text-[15px] single:text-[16px] xs:text-[15px]">
-                {way.text}
+                <RichText text={way.text} />
               </p>
             </div>
           </div>

@@ -7,6 +7,7 @@ import { cx } from "../../../utils/generalFunctions.utils";
 import { fadeUpEnter } from "../../../utils/motion.utils";
 import { CaseVisual } from "../components/caseVisual.component";
 import { impactCases, impactCopy } from "../services/data";
+import { RichText } from "../../../components/ui/richText.component";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -122,7 +123,7 @@ export const ImpactSection = () => {
                     i > 0 && "pt-3",
                   )}
                 >
-                  {text}
+                  <RichText text={text} />
                 </p>
               ))}
               {item.link && (

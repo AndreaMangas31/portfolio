@@ -13,6 +13,7 @@ import { cx } from "../../../utils/generalFunctions.utils";
 import { fadeUpEnter } from "../../../utils/motion.utils";
 import { AsdPosts } from "../components/asdPosts.component";
 import { DEFAULT_EXPERIENCE_QUOTE, jobs } from "../services/data";
+import { RichText } from "../../../components/ui/richText.component";
 
 export const ExperienceSection = () => {
   const [quote, setQuote] = useState(jobs[0].quote);
@@ -33,7 +34,7 @@ export const ExperienceSection = () => {
     ),
     content: (
       <>
-        <p className={cx(bodyText, "max-w-[95%] pb-3.5 pt-[17px] text-[17px] leading-[1.6] narrow:text-[16px] single:text-[16px]")}>{job.summary}</p>
+        <p className={cx(bodyText, "max-w-[95%] pb-3.5 pt-[17px] text-[17px] leading-[1.6] narrow:text-[16px] single:text-[16px]")}><RichText text={job.summary} /></p>
         <Tags items={job.tags} />
         <SmartLink className="inline-block border-b pt-[15px] border-b-line font-bold hover:text-brand" href={job.more.href}>
           {job.more.label}

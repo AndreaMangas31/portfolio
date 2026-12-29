@@ -11,6 +11,7 @@ import { asdPosts, careerChapters, careerPages } from "../../experience/services
 import { DetailActions } from "../../projects/components/detailActions.component";
 import { detailPages } from "../services/pages.data";
 import { DetailFigure } from "../services/interfaces";
+import { RichText } from "../../../components/ui/richText.component";
 
 const Figure = ({ figure }: { figure: DetailFigure }) => {
   const image = (
@@ -78,9 +79,9 @@ export const PageDetail = () => {
           </div>
         )}
         <DetailTitle id="modalHeading">{page.title}</DetailTitle>
-        <p>{page.description}</p>
+        <p><RichText text={page.description} /></p>
         {page.intro?.map((text) => (
-          <p key={text}>{text}</p>
+          <p key={text}><RichText text={text} /></p>
         ))}
         {page.facts && <Tags items={page.facts} className="pt-[18px]" />}
         {page.blocks.map((block) => (
@@ -90,7 +91,7 @@ export const PageDetail = () => {
             </h3>
             {block.meta && <Tags items={[block.meta]} className="pb-2" />}
             {block.paragraphs?.filter(Boolean).map((text) => (
-              <p key={text}>{text}</p>
+              <p key={text}><RichText text={text} /></p>
             ))}
             {block.bullets && (
               <ul className="list-disc pt-2.5 pl-[1.1em] text-soft">
@@ -102,7 +103,7 @@ export const PageDetail = () => {
                       index > 0 && "pt-1.5",
                     )}
                   >
-                    {text}
+                    <RichText text={text} />
                   </li>
                 ))}
               </ul>

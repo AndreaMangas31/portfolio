@@ -7,6 +7,7 @@ import { DetailActions } from "./detailActions.component";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { ProjectCover, ProjectCoverImage } from "./projectCover.component";
 import { projectCoverBox, projectCoverClasses } from "./projectCover.styles";
+import { RichText } from "../../../components/ui/richText.component";
 
 /** Project detail at /projects/:slug. */
 export const ProjectDetail = () => {
@@ -32,8 +33,8 @@ export const ProjectDetail = () => {
         <p>
           <strong>{project.question}</strong>
         </p>
-        <p>{project.summary}</p>
-        <p>{project.description}</p>
+        <p><RichText text={project.summary} /></p>
+        <p><RichText text={project.description} /></p>
         <Tags items={tags} className="pt-5" />
         <figure className="pt-6">
           <img

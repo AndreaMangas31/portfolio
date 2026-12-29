@@ -6,6 +6,7 @@ import { bodyText, gridPattern } from "../../../components/ui/styles";
 import { useReveal } from "../../../hooks/useReveal";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { aboutParagraphs, aboutPaths } from "../services/data";
+import { RichText } from "../../../components/ui/richText.component";
 
 export const AboutSection = () => {
   const artRef = useReveal<HTMLDivElement>({ innerSelector: "img" });
@@ -48,7 +49,7 @@ export const AboutSection = () => {
         </SectionTitle>
         {aboutParagraphs.map((text, index) => (
           <p key={text} className={cx(bodyText, "narrow:text-[16px]", index > 0 ? "pt-4 single:pt-[13px]" : "single:pt-[26px]")}>
-            {text}
+            <RichText text={text} />
           </p>
         ))}
         <div

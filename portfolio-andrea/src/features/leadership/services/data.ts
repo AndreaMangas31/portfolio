@@ -18,16 +18,16 @@ export const leadershipWays: LeadershipWay[] = [
   {
     icon: "talk",
     title: "Make it easy to ask for help",
-    text: "You can bring me a problem before you have a solution. Sometimes we debug it together. Other times I can get the right people involved to unblock a decision.",
+    text: "You can **bring me a problem before you have a solution**. Sometimes we debug it together. Other times I can get the right people involved to **unblock a decision**.",
   },
   {
     icon: "pull",
     title: "Use code reviews to teach",
-    text: "When I suggest a change, I explain why. I also run workshops so the team can practise together and apply what we learn to the next pull request.",
+    text: "When I suggest a change, **I explain why**. I also run **workshops** so the team can practise together and apply what we learn to the next pull request.",
   },
   {
     icon: "calendar",
     title: "Speak up for the team",
-    text: "I meet with our CEO every week. We agree on priorities, and I bring up anything the team needs help resolving.",
+    text: "I meet with our CEO every week. We **agree on priorities**, and I bring up anything the team needs help resolving.",
   },
 ];

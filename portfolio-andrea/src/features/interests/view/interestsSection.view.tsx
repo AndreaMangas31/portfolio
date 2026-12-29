@@ -8,6 +8,7 @@ import { useReveal } from "../../../hooks/useReveal";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { fadeUpEnter } from "../../../utils/motion.utils";
 import { personalInterests } from "../services/data";
+import { RichText } from "../../../components/ui/richText.component";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const star = "absolute font-[Arial] font-normal leading-none text-interest-star [text-shadow:0_3px_theme(colors.interest-star-shadow)]";
@@ -83,9 +84,9 @@ export const InterestsSection = () => {
           <div className="font-mono text-[13px] text-brand">
             {pad(active + 1)} / {pad(personalInterests.length)}
           </div>
-          <p className={story}>{interest.story}</p>
+          <p className={story}><RichText text={interest.story} /></p>
           {/* old portfolio text under the story */}
-          <p className={cx(story, "pt-2.5 text-[16px] leading-[1.6] tablet:text-[16px] single:text-[15px]")}>{interest.description}</p>
+          <p className={cx(story, "pt-2.5 text-[16px] leading-[1.6] tablet:text-[16px] single:text-[15px]")}><RichText text={interest.description} /></p>
           <TextLink className="pt-5" href={interest.related.href}>
             {interest.related.label} ↗
           </TextLink>
