@@ -40,7 +40,7 @@ export const LeadershipSection = () => {
         >
           <span id="leadTitle">How I</span>
         </SectionTitle>
-        <p className="pb-2.5 pt-8 text-[length:clamp(21px,1.9vw,29px)] font-bold leading-[1.28] tracking-[-0.04em] text-pretty single:pt-[25px] single:text-[length:clamp(21px,5.5vw,25px)]">
+        <p className="pb-2.5 pt-8 text-[length:clamp(16px,1.45vw,22px)] font-bold leading-[1.28] tracking-[-0.04em] text-pretty single:pt-[25px] single:text-[length:clamp(16px,4.2vw,19px)]">
           {leadershipCopy.thought}
         </p>
       </div>
