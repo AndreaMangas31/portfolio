@@ -1,10 +1,11 @@
+import type { Fruit } from "../../api/interfaces";
 import { useState } from "react";
 
-const MISSING_FRUIT_SRC = "/images/missing-fruit.png";
+const MISSING_FRUIT_SRC = "/images/missing-fruit.webp";
 
 interface FruitArtProps {
   name: string;
-  filename?: string | null;
+  filename?: Fruit["filename"];
   className?: string;
   showCaption?: boolean;
 }
@@ -19,8 +20,9 @@ export const FruitArt = ({
   const useFallback = !filename || failed;
 
   return (
-    <figure className="mb-2">
+    <figure className="pb-2">
       <img
+        loading="lazy"
         src={useFallback ? MISSING_FRUIT_SRC : filename}
         alt={useFallback ? `${name} not available` : name}
         className={className}
@@ -29,7 +31,7 @@ export const FruitArt = ({
         }}
       />
       {useFallback && showCaption && (
-        <figcaption className="sr-only">Fruta no disponible</figcaption>
+        <figcaption className="sr-only">Image unavailable</figcaption>
       )}
     </figure>
   );

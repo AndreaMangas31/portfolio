@@ -1,13 +1,7 @@
 :root {
-  background-color: #0ea5e9;
-  width: 100%;
+  --bar: clamp(68px, 6.8vw, 100px);
 }
-
-.crew-scroll::-webkit-scrollbar {
-  height: 0;
-  background: transparent;
-}
-
-.crew-scroll {
-  scrollbar-width: none;
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 3px;
 }

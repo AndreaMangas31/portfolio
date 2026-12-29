@@ -3,7 +3,16 @@ export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
+      fontFamily: { comic: ["Bangers", "Impact", "sans-serif"] },
+      backgroundImage: {
+        // Comic halftone dots plus a soft burst, used behind portraits.
+        halftone:
+          "radial-gradient(#040f31a6 0.9px, transparent 1.5px), repeating-conic-gradient(from 13deg at 54% 68%, #fff4 0deg, transparent 6deg 18deg)",
+      },
       colors: {
+        ink: "#0c1b31",
+        paper: "#fbf6e9",
+        gold: "#ffcf39",
         oceanBlue: {
           50: "#f0f9ff",
           100: "#e0f2ff",

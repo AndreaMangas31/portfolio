@@ -1,16 +1,16 @@
-import { useQuery, UseQueryResult } from "react-query";
-import { getList } from "../../../api/apiClient";
+import { useQuery } from "react-query";
+import { getList, requireId } from "../../../api/apiClient";
 import { apiRoute } from "../../../api/apiRoute";
 import { CharacterHaki, Haki } from "../../../api/interfaces";
 
 export const useGetHakisByCharacter = (
   characterId: string | number | undefined
-): UseQueryResult<Haki[]> => {
-  return useQuery(
+) => {
+  return useQuery<Haki[], Error>(
     ["hakis", "character", characterId],
     async () => {
       const entries = await getList<CharacterHaki>(
-        apiRoute.hakis.byCharacter(characterId as string | number)
+        apiRoute.hakis.byCharacter(requireId(characterId))
       );
       return entries.map((entry) => entry.haki);
     },

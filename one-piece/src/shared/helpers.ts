@@ -1,27 +1,30 @@
-const mugiwarasMap: Record<string, string> = {
-  luffy: "luffy",
-  zoro: "zoro",
-  nami: "nami",
-  usopp: "usopp",
-  sanji: "sanji",
-  chopper: "chopper",
-  robin: "robin",
-  franky: "franky",
-  brook: "brook",
-  jinbe: "jinbe",
-  zeus: "zeus",
-};
+export function normalize(value: string) {
+  return value
+    .normalize("NFD")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
 
+const portraitFolders = [
+  "luffy",
+  "zoro",
+  "nami",
+  "usopp",
+  "sanji",
+  "chopper",
+  "robin",
+  "franky",
+  "brook",
+  "jinbe",
+  "zeus",
+] as const;
+
+export type PortraitFolder = (typeof portraitFolders)[number];
 export type CharacterPose = "idle" | "attack";
 
-export function getFolderName(apiName: string): string {
-  const lowerCaseName = apiName.toLowerCase();
-  for (const key of Object.keys(mugiwarasMap)) {
-    if (lowerCaseName.includes(key)) {
-      return mugiwarasMap[key];
-    }
-  }
-  return "";
+export function getFolderName(apiName: string): PortraitFolder | undefined {
+  const name = apiName.toLowerCase();
+  return portraitFolders.find((folder) => name.includes(folder));
 }
 
 export function getCharacterArtPath(
@@ -31,7 +34,7 @@ export function getCharacterArtPath(
   const folder = getFolderName(apiName);
   if (!folder) return null;
   const filePose = pose === "idle" ? "iddle" : "attack";
-  return `/images/characters/${folder}/${folder}-${filePose}.png`;
+  return `/images/characters/${folder}/${folder}-${filePose}.webp`;
 }
 
 export function getInitials(name: string): string {
@@ -50,3 +53,18 @@ export function displayValue(value: string | null | undefined): string {
 export function isYonkoCrew(flag: boolean | string | undefined): boolean {
   return flag === true || flag === "true";
 }
+
+export const characterName = (name: string) =>
+  name
+    .replace(/^Monkey D Luffy$/, "Monkey D. Luffy")
+    .replace("Tony-Tony", "Tony Tony");
+
+export function formatBounty(bounty: string | null | undefined) {
+  if (!bounty) return "No bounty";
+  const digits = bounty.replace(/[.,\s]/g, "");
+  return /^\d+$/.test(digits)
+    ? Number(digits).toLocaleString("en-US") + " berries"
+    : bounty;
+}
+export const boatName = (name: string) =>
+  name === "Vogue Merry" ? "Going Merry" : name;

@@ -1,32 +1,28 @@
+import { comic } from "../../../ui/styles";
 import { Character } from "../../../api/interfaces";
-import { displayValue } from "../../../shared/helpers";
-
-interface CharacterDescriptionProps {
-  character: Character;
-}
+import {
+  characterName,
+  displayValue,
+  formatBounty,
+} from "../../../shared/helpers";
 
 export const CharacterDescription = ({
   character,
-}: CharacterDescriptionProps) => {
-  return (
-    <div className="flex flex-col gap-2 p-2 px-4 z-10 absolute bottom-0 bg-gradient-to-t from-oceanBlue-900 from-40% text-white w-full rounded-b-md h-20 group-hover:h-44 overflow-hidden transition-all">
-      <span className="uppercase text-2xl font-extrabold truncate">
-        {character.name}
-      </span>
-      <div className="text-lg hidden group-hover:flex flex-col">
-        <span>
-          <span className="font-bold pr-2">Position:</span>
-          {displayValue(character.job)}
-        </span>
-        <span>
-          <span className="font-bold pr-2">Bounty:</span>
-          {displayValue(character.bounty)} Berries
-        </span>
-        <span>
-          <span className="font-bold pr-2">Height:</span>
-          {displayValue(character.size)}
-        </span>
+}: {
+  character: Character;
+}) => (
+  <div className="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,#06142dcc_58%,#06142d_96%)] px-[3%] pb-[6%] pt-[22%] text-center font-extrabold leading-tight text-white">
+    <h3 className={`${comic} text-[clamp(1rem,12cqw,2.1rem)] leading-none`}>
+      {characterName(character.name)}
+    </h3>
+    <p className="pt-1 text-[clamp(.8rem,7cqw,1.15rem)]">
+      {displayValue(character.job)}
+    </p>
+    <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-200 group-data-[active]:grid-rows-[1fr] group-data-[active]:opacity-100 motion-reduce:transition-none">
+      <div className="overflow-hidden text-[clamp(.72rem,6.6cqw,1.1rem)]">
+        <p className="pb-1 pt-2 text-gold">{formatBounty(character.bounty)}</p>
+        <p>Height {displayValue(character.size)}</p>
       </div>
     </div>
-  );
-};
+  </div>
+);
