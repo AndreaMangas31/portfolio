@@ -53,7 +53,7 @@ export const ImpactSection = () => {
         <div
           role="tablist"
           aria-label={impactCopy.tabsLabel}
-          className="grid grid-cols-3 gap-4 pb-[34px] pt-[42px] midtab:gap-3 midtab:py-[25px] single:gap-2.5 single:py-[22px]"
+          className="grid grid-cols-4 gap-4 pb-[34px] pt-[42px] midtab:gap-3 midtab:py-[25px] single:grid-cols-2 single:gap-x-2.5 single:gap-y-1 single:py-[22px]"
         >
           {impactCases.map((item, index) => {
             const selected = index === active;
