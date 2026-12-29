@@ -11,10 +11,10 @@ export const MainPage = () => {
       <HeroSection />
       <ProjectsSection />
       <AboutSection />
-      {/* Contenido anterior: se rediseña en la siguiente PR (experiencia, skills, intereses). */}
+      {/* old content, redesigned in the next PR (experience, skills, interests) */}
       <AboutMeSection />
       <LegacyExperienceSection />
-      {/* Fichas de detalle (/projects/:slug…) como ventana sobre la portada. */}
+      {/* details (/projects/:slug…) open as a dialog on top */}
       <Outlet />
     </main>
   );

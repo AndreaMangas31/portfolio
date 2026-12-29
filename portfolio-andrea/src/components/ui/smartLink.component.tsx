@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { externalProps } from "../../utils/generalFunctions.utils";
 
 export interface DetailLocationState {
-  /** true si la ficha se abrió desde la portada: cerrar = volver atrás en el historial. */
+  /** true when the detail was opened from home: closing = history back. */
   fromHome?: boolean;
 }
 
@@ -11,12 +11,7 @@ interface SmartLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
 }
 
-/**
- * Un solo componente para los tres tipos de enlace del portfolio:
- * - "#seccion": ancla nativa de la portada.
- * - "/ruta": ficha de detalle con React Router (sin recargar ni mover el scroll).
- * - "https://…": externo en pestaña nueva.
- */
+/** One link for everything: "#section" anchor, "/route" detail (router, no scroll jump) or "https://…" in a new tab. */
 export const SmartLink = forwardRef<HTMLAnchorElement, SmartLinkProps>(({ href, children, ...rest }, ref) => {
   const location = useLocation();
   if (href.startsWith("/")) {

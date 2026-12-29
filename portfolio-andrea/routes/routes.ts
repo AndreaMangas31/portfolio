@@ -29,7 +29,7 @@ export const routeViews: Record<string, RouteConfig> = {
   },
 };
 
-/** Fichas que se abren como ventana encima de la portada (rutas hijas de "/"). */
+/** Details that open as a dialog over the home page (children of "/"). */
 export const detailRoutes: Record<string, RouteConfig> = {
   project: {
     path: "projects/:slug",

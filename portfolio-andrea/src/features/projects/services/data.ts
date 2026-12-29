@@ -5,7 +5,7 @@ import mathGamePreview from "../../../assets/projects/math-game.webp";
 import onePiecePreview from "../../../assets/projects/one-piece.webp";
 import { Interest, PersonalProject, ProjectExperience, Skill } from "./interfaces";
 
-/** Memoria del TFG en Drive (antes llegaba por VITE_DRIVE_TFG_LINK; el diseño la deja fija). */
+/** TFG report on Drive (used to come from VITE_DRIVE_TFG_LINK, now fixed). */
 export const tfgThesisUrl =
   "https://drive.google.com/file/d/1zsIWXga0aYoxVeP5Vv0zoCTcq7k_-Ld_/view?usp=sharing";
 

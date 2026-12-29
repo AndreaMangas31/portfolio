@@ -7,7 +7,7 @@ export interface Look {
   label: string;
 }
 
-/** Poses del selector de la portada, en el orden de los botones. */
+/** Hero look picker, same order as the buttons. */
 export const looks: Look[] = [
   { avatar: "cto", icon: "bag", label: "Work" },
   { avatar: "dev", icon: "code", label: "Developer" },

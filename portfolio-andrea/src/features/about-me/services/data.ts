@@ -2,7 +2,7 @@ import { IconName } from "../../../components/ui/icon.component";
 
 export interface AboutPath {
   label: string;
-  /** "/ruta" abre una ficha; "#ancla" baja a una sección. */
+  /** "/route" opens a detail, "#anchor" scrolls to a section. */
   href: string;
   icon: IconName;
 }
@@ -13,7 +13,7 @@ export const aboutParagraphs: string[] = [
   "That’s still where I start when I design software. Where does someone get stuck, and what would help them move forward?",
 ];
 
-/** Accesos de «About me»: sustituyen a las tarjetas giratorias del portfolio anterior. */
+/** «About me» shortcuts (they replace the old flip cards). */
 export const aboutPaths: AboutPath[] = [
   { label: "Multimedia Engineering", href: "/multimedia-engineering", icon: "ne" },
   { label: "Experience overview", href: "/experience", icon: "ne" },
