@@ -70,7 +70,7 @@ export const SkillTabs = () => {
               fillDirection="left-to-right"
               orientation="up"
               transitionDuration={700}
-              filledSegmentColor="rgba(34,197,94,0.7)" // verde-emerald suave
+              filledSegmentColor="rgba(34,197,94,0.7)" // soft emerald green
               size={220}
               thickness={16}
               value={progressValues[index]}
