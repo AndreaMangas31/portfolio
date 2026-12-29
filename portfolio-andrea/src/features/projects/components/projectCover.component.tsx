@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 import { ProjectCoverImages, ProjectCoverKind } from "../services/interfaces";
-import { useMotion } from "../../../context/motion.context";
+import { MotionImage } from "../../../components/ui/motionImage.component";
 import { cx } from "../../../utils/generalFunctions.utils";
 
 // same formulas as the prototype
@@ -105,11 +105,11 @@ export const ProjectCover = ({ kind, live }: { kind: ProjectCoverKind } & ArtPro
 
 /** Picture cover: fills the cover box, decorative (the link already has the project name). Still frame when motion is off. */
 export const ProjectCoverImage = ({ cover }: { cover: ProjectCoverImages }) => {
-  const { motion } = useMotion();
   return (
-    <img
+    <MotionImage
       className="absolute inset-0 h-full w-full object-cover"
-      src={motion ? cover.animated : cover.still}
+      animated={cover.animated}
+      still={cover.still}
       width={cover.width}
       height={cover.height}
       alt=""
