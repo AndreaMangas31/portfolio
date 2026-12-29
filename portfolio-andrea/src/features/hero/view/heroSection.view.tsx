@@ -44,7 +44,7 @@ export const HeroSection = () => {
           >
             Andrea
             <br />
-            Mangas<span className="text-pop">.</span>
+            Mangas
           </h1>
           <p
             data-enter

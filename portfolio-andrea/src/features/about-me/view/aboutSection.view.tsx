@@ -39,7 +39,7 @@ export const AboutSection = () => {
       <article className="single:contents">
         <Eyebrow className="single:order-[-3]">About me</Eyebrow>
         <SectionTitle
-          highlight="a classroom."
+          highlight="a classroom"
           breakBefore
           className="mb-7 compact:text-[44px] single:order-[-2] single:m-0 single:mt-[-12px] single:text-[length:clamp(38px,10.4vw,55px)]"
         >

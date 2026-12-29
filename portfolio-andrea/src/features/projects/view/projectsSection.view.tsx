@@ -15,7 +15,7 @@ export const ProjectsSection = () => {
         <div>
           <Eyebrow>Selected projects</Eyebrow>
           <SectionTitle
-            highlight="curiosity."
+            highlight="curiosity"
             className="narrow:text-[length:5.1vw] compact:text-[length:5.8vw] single:text-[length:clamp(38px,10.4vw,55px)] xxs:text-[35px]"
             highlightClassName="single:block"
           >
