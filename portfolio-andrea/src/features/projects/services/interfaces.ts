@@ -62,6 +62,8 @@ export interface ProjectDetailContent {
   video?: ProjectVideo;
   /** Real screenshot under the text. */
   preview?: PreviewImage;
+  /** "contain" shows the whole cover picture in the detail (real screenshots). Default crops to fill. */
+  previewFit?: "contain";
   links: DetailLink[];
   /** Shows a "Private repo" note instead of the links. */
   isPrivate?: boolean;

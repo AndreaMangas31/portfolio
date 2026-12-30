@@ -69,6 +69,8 @@ export const flauncher: ToolProject = {
     ...coverSize,
     alt: "A screenshot of my TV launcher: my apps, the HDMI input and Senku's weekly picks on the Emerald Shrine background",
   },
+  // real screenshot: show all of it in the detail, clock included
+  previewFit: "contain",
   links: [{ label: "GitHub", href: `${site.github}/flauncher` }],
 };
 
@@ -77,7 +79,7 @@ export const savingsManager: ToolProject = {
   slug: "savings-manager",
   name: "Savings manager",
   subtitle: "A calm savings dashboard · demo with sample data",
-  period: "2026",
+  period: "2025–2026",
   question: "I wanted one calm place for my accounts, budgets and savings goals.",
   summary:
     "Savings Atlas is a **React and TypeScript** dashboard with an **Express API** on top of **Supabase**. It has a real login, **greets me by name** and shows my balance, monthly budgets, goals and alerts.",
