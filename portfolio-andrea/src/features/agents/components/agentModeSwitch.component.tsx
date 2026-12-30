@@ -47,6 +47,8 @@ export const AgentModeSwitch = ({ mode, onChange }: AgentModeSwitchProps) => {
               "[transition:background_.22s,color_.22s]",
               "flex items-center gap-2 rounded-[40px] px-5 py-2 text-[15px] font-bold tracking-[-0.02em] text-soft hover:text-ink single:px-4",
               checked && "bg-agent-selected text-white hover:text-white",
+              // dark mode: same brand-green outline as the selected agent card
+              checked && "dark:ring-2 dark:ring-inset dark:ring-brand",
             )}
           >
             <Icon name={icon} className="h-[18px] w-[18px]" />
