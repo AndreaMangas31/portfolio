@@ -10,7 +10,9 @@ import {
   Download,
   Gamepad2,
   GitPullRequest,
+  House,
   Layers,
+  Lightbulb,
   LockKeyhole,
   Mail,
   Maximize,
@@ -23,7 +25,10 @@ import {
   Check,
   Plus,
   Sun,
+  Tag,
   Terminal,
+  TrendingUp,
+  Users,
   X,
   Zap,
   type LucideIcon,
@@ -58,6 +63,11 @@ const lucide = {
   mail: Mail,
   calendar: CalendarCheck,
   check: Check,
+  home: House,
+  users: Users,
+  idea: Lightbulb,
+  trend: TrendingUp,
+  tag: Tag,
 } satisfies Record<string, LucideIcon>;
 
 const brands = { git: "github", in: "linkedin" } as const;

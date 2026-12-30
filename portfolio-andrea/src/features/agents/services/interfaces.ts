@@ -1,6 +1,11 @@
 import { IconName } from "../../../components/ui/icon.component";
 
-export type AgentId = "zeus" | "thor" | "argos" | "ares";
+export type WorkAgentId = "zeus" | "thor" | "argos" | "ares";
+export type PersonalAgentId = "clover" | "yuno" | "senku" | "asta" | "ryusui" | "gamer" | "ludo";
+export type AgentId = WorkAgentId | PersonalAgentId;
+
+/** Which team the section shows: work agents (default) or personal ones. */
+export type AgentMode = "work" | "personal";
 
 export interface Agent {
   id: AgentId;
