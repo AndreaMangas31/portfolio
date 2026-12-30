@@ -45,7 +45,7 @@ export const personalAgents: Agent[] = [
     icon: "code",
     label: "Senku / Full-stack",
     title: "Ten billion percent reviewed",
-    body: "Senku is my **full-stack coding buddy**. He learns **how I write code** from my own repos, reviews it with me, and ships changes in **small commits and PRs**. Nothing gets merged until I say so. He even helped build this portfolio.",
+    body: "Senku is my **full-stack coding buddy**. He learns **how I write code** from my own repos, reviews it with me, and ships changes in **small commits and PRs**. Nothing gets merged until I say so.",
     animated: senku,
     still: senkuStill,
   },
