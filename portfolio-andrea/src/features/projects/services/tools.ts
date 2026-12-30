@@ -1,8 +1,11 @@
 import { site } from "../../../config/site";
 import { ProjectCoverImages } from "./interfaces";
-import agentMonitorCover from "../../../assets/projects/agent-monitor-cover-still.webp";
-import flauncherCover from "../../../assets/projects/flauncher-cover-still.webp";
-import savingsCover from "../../../assets/projects/savings-manager-cover-still.webp";
+import agentMonitorCover from "../../../assets/projects/agent-monitor-cover.webp";
+import agentMonitorCoverStill from "../../../assets/projects/agent-monitor-cover-still.webp";
+import flauncherCover from "../../../assets/projects/flauncher-cover.webp";
+import flauncherCoverStill from "../../../assets/projects/flauncher-cover-still.webp";
+import savingsCover from "../../../assets/projects/savings-manager-cover.webp";
+import savingsCoverStill from "../../../assets/projects/savings-manager-cover-still.webp";
 
 /** Tools I built for myself, shown as cards in the projects grid. */
 export interface ToolProject {
@@ -11,7 +14,7 @@ export interface ToolProject {
   subtitle: string;
   /** Public repo. Private ones show a "Private repo" note instead. */
   repo?: string;
-  /** Illustrated cover of what the tool does (not a screenshot). */
+  /** Illustrated loop of what the tool does (not a screenshot). */
   cover: ProjectCoverImages;
 }
 
@@ -24,7 +27,7 @@ export const agentMonitor: ToolProject = {
   subtitle: "A live panel for my agents · demo with sample data",
   cover: {
     animated: agentMonitorCover,
-    still: agentMonitorCover,
+    still: agentMonitorCoverStill,
     ...coverSize,
     alt: "An illustration of my agent panel: little bots sending updates to a live feed",
   },
@@ -37,7 +40,7 @@ export const flauncher: ToolProject = {
   repo: `${site.github}/flauncher`,
   cover: {
     animated: flauncherCover,
-    still: flauncherCover,
+    still: flauncherCoverStill,
     ...coverSize,
     alt: "An illustration of my TV launcher: a row of apps and my weekly picks sliding by with the remote",
   },
@@ -49,7 +52,7 @@ export const savingsManager: ToolProject = {
   subtitle: "A calm savings dashboard · demo with sample data",
   cover: {
     animated: savingsCover,
-    still: savingsCover,
+    still: savingsCoverStill,
     ...coverSize,
     alt: "An illustration of my savings dashboard: coins dropping into a piggy bank while a goal ring fills up",
   },
