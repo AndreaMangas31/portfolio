@@ -86,7 +86,7 @@ const Layers = () => (
   <div
     className="flex h-[26cqw] flex-col justify-start gap-[2.4cqw]"
     role="img"
-    aria-label="Post-quantum encryption for data in transit, passwords and storage on AWS"
+    aria-label="Post-quantum readiness: token signing, password hashing and AWS storage"
   >
     {pqcLayers.map((label, i) => (
       <div
