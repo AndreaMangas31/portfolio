@@ -24,6 +24,8 @@ export interface ProjectCoverImages {
   still: string;
   width: number;
   height: number;
+  /** What the illustration shows. Empty when the card already says it all. */
+  alt?: string;
 }
 
 export interface PreviewImage {
