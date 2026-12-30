@@ -2,8 +2,7 @@ import { site } from "../../../config/site";
 import { ProjectCoverImages, ProjectDetailContent } from "./interfaces";
 import agentMonitorCover from "../../../assets/projects/agent-monitor-cover.webp";
 import agentMonitorCoverStill from "../../../assets/projects/agent-monitor-cover-still.webp";
-import flauncherCover from "../../../assets/projects/flauncher-cover.webp";
-import flauncherCoverStill from "../../../assets/projects/flauncher-cover-still.webp";
+import flauncherPhoto from "../../../assets/projects/flauncher-photo.webp";
 import savingsCover from "../../../assets/projects/savings-manager-cover.webp";
 import savingsCoverStill from "../../../assets/projects/savings-manager-cover-still.webp";
 import agentMonitorDemo from "../../../assets/projects/agent-monitor-demo.mp4";
@@ -14,7 +13,7 @@ export interface ToolProject extends ProjectDetailContent {
   id: string;
   /** Line under the card title. */
   subtitle: string;
-  /** Illustrated loop of what the tool does (not a screenshot). */
+  /** Cover loop of what the tool does, or a real screenshot. */
   cover: ProjectCoverImages;
 }
 
@@ -64,10 +63,11 @@ export const flauncher: ToolProject = {
   stack: ["Flutter", "Dart", "Android TV", "GitHub Actions"],
   poster: "image",
   cover: {
-    animated: flauncherCover,
-    still: flauncherCoverStill,
+    // real screenshot, so the still is the same file
+    animated: flauncherPhoto,
+    still: flauncherPhoto,
     ...coverSize,
-    alt: "An illustration of my TV launcher: a row of apps and my weekly picks sliding by with the remote",
+    alt: "A screenshot of my TV launcher: my apps, the HDMI input and Senku's weekly picks on the Emerald Shrine background",
   },
   links: [{ label: "GitHub", href: `${site.github}/flauncher` }],
 };
