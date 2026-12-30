@@ -44,7 +44,7 @@ export const agentMonitor: ToolProject = {
   video: {
     src: agentMonitorDemo,
     ...demoSize,
-    alt: "A demo of my agent panel: I unlock it, click through my agents' feed and routines, then switch to the 3D farm",
+    alt: "A demo of my agent panel: I click through my agents' feed and routines, then switch to the 3D farm",
   },
   links: [],
   isPrivate: true,
