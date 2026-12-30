@@ -6,6 +6,8 @@ import flauncherCover from "../../../assets/projects/flauncher-cover.webp";
 import flauncherCoverStill from "../../../assets/projects/flauncher-cover-still.webp";
 import savingsCover from "../../../assets/projects/savings-manager-cover.webp";
 import savingsCoverStill from "../../../assets/projects/savings-manager-cover-still.webp";
+import agentMonitorDemo from "../../../assets/projects/agent-monitor-demo.mp4";
+import savingsDemo from "../../../assets/projects/savings-manager-demo.mp4";
 
 /** Tools I built for myself: a card in the projects grid plus the same detail as the other projects. */
 export interface ToolProject extends ProjectDetailContent {
@@ -18,6 +20,7 @@ export interface ToolProject extends ProjectDetailContent {
 
 // covers are rendered at 2x the card size
 const coverSize = { width: 1696, height: 960 };
+const demoSize = { width: 1280, height: 800 };
 
 export const agentMonitor: ToolProject = {
   id: "agent-monitor",
@@ -37,6 +40,11 @@ export const agentMonitor: ToolProject = {
     still: agentMonitorCoverStill,
     ...coverSize,
     alt: "An illustration of my agent panel: little bots sending updates to a live feed",
+  },
+  video: {
+    src: agentMonitorDemo,
+    ...demoSize,
+    alt: "A demo of my agent panel: I unlock it, click through my agents' feed and routines, then switch to the 3D farm",
   },
   links: [],
   isPrivate: true,
@@ -82,6 +90,11 @@ export const savingsManager: ToolProject = {
     still: savingsCoverStill,
     ...coverSize,
     alt: "An illustration of my savings dashboard: coins dropping into a piggy bank while a goal ring fills up",
+  },
+  video: {
+    src: savingsDemo,
+    ...demoSize,
+    alt: "A demo of my savings dashboard: I sign in, it welcomes me by name, then I scroll through my budgets and goals and open my transactions",
   },
   links: [],
   isPrivate: true,

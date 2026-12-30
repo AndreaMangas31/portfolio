@@ -35,6 +35,15 @@ export interface PreviewImage {
   alt: string;
 }
 
+/** Demo recording on top of a detail. Only downloads once the detail opens. */
+export interface ProjectVideo {
+  src: string;
+  width: number;
+  height: number;
+  /** What happens in the video, in first person. */
+  alt: string;
+}
+
 /** Everything the project detail dialog shows. Personal projects and tools both fit it. */
 export interface ProjectDetailContent {
   slug: string;
@@ -49,6 +58,8 @@ export interface ProjectDetailContent {
   tags?: string[];
   poster: ProjectCoverKind;
   cover?: ProjectCoverImages;
+  /** Demo video, shown instead of the cover. */
+  video?: ProjectVideo;
   /** Real screenshot under the text. */
   preview?: PreviewImage;
   links: DetailLink[];
