@@ -81,6 +81,8 @@ export const AgentPicker = ({ agents, active, onSelect }: AgentPickerProps) => {
               "[@media(min-width:741px)_and_(max-width:960px)]:flex-col [@media(min-width:741px)_and_(max-width:960px)]:justify-center [@media(min-width:741px)_and_(max-width:960px)]:gap-[7px] [@media(min-width:741px)_and_(max-width:960px)]:px-1 [@media(min-width:741px)_and_(max-width:960px)]:py-3 [@media(min-width:741px)_and_(max-width:960px)]:text-center",
               "single:flex-col single:justify-center single:gap-1.5 single:rounded-[17px] single:px-0 single:py-2.5 single:text-center xxs:rounded-[13px]",
               selected && "border-agent-selected bg-agent-selected text-white hover:border-agent-selected",
+              // dark mode: the selected fill is close to the other cards, so outline it in brand green
+              selected && "dark:border-brand dark:ring-1 dark:ring-brand",
             )}
           >
             <span
