@@ -69,6 +69,8 @@ export const flauncher: ToolProject = {
     ...coverSize,
     alt: "A screenshot of my TV launcher: my apps, the HDMI input and Senku's weekly picks on the Emerald Shrine background",
   },
+  // real screenshot: show all of it in the detail, clock included
+  previewFit: "contain",
   links: [{ label: "GitHub", href: `${site.github}/flauncher` }],
 };
 

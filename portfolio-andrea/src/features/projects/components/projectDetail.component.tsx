@@ -34,6 +34,8 @@ export const ProjectDetail = () => {
           "float-left max-h-[34vh] min-h-[145px] w-full rounded-none single:rounded-none",
           // demos keep their own ratio, so nothing gets cropped
           project.video && "aspect-[1.6] max-h-none bg-ink",
+          // real screenshots keep their own ratio and skip the height cap, so nothing gets cropped
+          project.previewFit === "contain" && "aspect-[1696/960] max-h-none",
         )}
         // the cover art is decorative, the video isn't (it has controls with motion off)
         aria-hidden={project.video ? undefined : true}
@@ -41,7 +43,7 @@ export const ProjectDetail = () => {
         {project.video ? (
           <DemoVideo video={project.video} poster={project.cover?.still} />
         ) : project.cover ? (
-          <ProjectCoverImage cover={project.cover} />
+          <ProjectCoverImage cover={project.cover} fit={project.previewFit} />
         ) : (
           <ProjectCover kind={project.poster} live />
         )}

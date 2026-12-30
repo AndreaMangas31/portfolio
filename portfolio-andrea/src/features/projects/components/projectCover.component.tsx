@@ -104,10 +104,10 @@ export const ProjectCover = ({ kind, live }: { kind: ProjectCoverKind } & ArtPro
 };
 
 /** Picture cover: fills the cover box. Still frame when motion is off. */
-export const ProjectCoverImage = ({ cover }: { cover: ProjectCoverImages }) => {
+export const ProjectCoverImage = ({ cover, fit = "cover" }: { cover: ProjectCoverImages; fit?: "cover" | "contain" }) => {
   return (
     <MotionImage
-      className="absolute inset-0 h-full w-full object-cover"
+      className={cx("absolute inset-0 h-full w-full", fit === "contain" ? "object-contain" : "object-cover")}
       animated={cover.animated}
       still={cover.still}
       width={cover.width}
