@@ -82,7 +82,7 @@ export const impactCases: ImpactCase[] = [
   {
     id: "pqc",
     topic: "Security",
-    headline: "Post-quantum encryption",
+    headline: "Post-quantum readiness",
     short: "Post-quantum",
     caption: "Work in progress",
     value: "3",
@@ -90,8 +90,8 @@ export const impactCases: ImpactCase[] = [
     visual: "layers",
     title: "Getting ready for quantum computers",
     paragraphs: [
-      "As CTO, I decided we’re moving to **post-quantum encryption**. Data encrypted today could be decrypted by future quantum computers, so I want us ready before that happens.",
-      "The change covers three areas: **data in transit**, **passwords** and **storage on AWS**. It’s **work in progress**.",
+      "As CTO, I’m leading a pilot for **post-quantum token signing** to prepare for future quantum threats.",
+      "In parallel, we’re strengthening **password hashing** and **document storage on AWS**. This work is **in progress**.",
     ],
   },
 ];
@@ -102,5 +102,5 @@ export const bugComparison = [
   { label: "November 2025", bar: "w-[12.8cqw]" },
 ];
 
-/** Areas covered by the post-quantum encryption case. */
-export const pqcLayers = ["In transit", "Passwords", "AWS storage"];
+/** Areas covered by the post-quantum readiness and security case. */
+export const pqcLayers = ["Token signing", "Password hashing", "AWS storage"];
