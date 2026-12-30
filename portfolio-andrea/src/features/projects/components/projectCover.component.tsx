@@ -103,7 +103,7 @@ export const ProjectCover = ({ kind, live }: { kind: ProjectCoverKind } & ArtPro
   return <Art live={live} />;
 };
 
-/** Picture cover: fills the cover box, decorative (the link already has the project name). Still frame when motion is off. */
+/** Picture cover: fills the cover box. Still frame when motion is off. */
 export const ProjectCoverImage = ({ cover }: { cover: ProjectCoverImages }) => {
   return (
     <MotionImage
@@ -112,7 +112,7 @@ export const ProjectCoverImage = ({ cover }: { cover: ProjectCoverImages }) => {
       still={cover.still}
       width={cover.width}
       height={cover.height}
-      alt=""
+      alt={cover.alt ?? ""}
       loading="lazy"
       decoding="async"
     />

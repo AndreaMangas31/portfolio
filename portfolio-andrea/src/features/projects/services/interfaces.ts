@@ -24,6 +24,8 @@ export interface ProjectCoverImages {
   still: string;
   width: number;
   height: number;
+  /** What the illustration shows. Empty when the card already says it all. */
+  alt?: string;
 }
 
 export interface PreviewImage {
@@ -31,6 +33,38 @@ export interface PreviewImage {
   width: number;
   height: number;
   alt: string;
+}
+
+/** Demo recording on top of a detail. Only downloads once the detail opens. */
+export interface ProjectVideo {
+  src: string;
+  width: number;
+  height: number;
+  /** What happens in the video, in first person. */
+  alt: string;
+}
+
+/** Everything the project detail dialog shows. Personal projects and tools both fit it. */
+export interface ProjectDetailContent {
+  slug: string;
+  name: string;
+  period: string;
+  /** Lead line, bold in the detail. */
+  question: string;
+  summary: string;
+  /** Extra paragraph under the summary. */
+  description?: string;
+  stack: string[];
+  tags?: string[];
+  poster: ProjectCoverKind;
+  cover?: ProjectCoverImages;
+  /** Demo video, shown instead of the cover. */
+  video?: ProjectVideo;
+  /** Real screenshot under the text. */
+  preview?: PreviewImage;
+  links: DetailLink[];
+  /** Shows a "Private repo" note instead of the links. */
+  isPrivate?: boolean;
 }
 
 export interface PersonalProject extends Card {
