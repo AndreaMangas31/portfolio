@@ -35,6 +35,27 @@ export interface PreviewImage {
   alt: string;
 }
 
+/** Everything the project detail dialog shows. Personal projects and tools both fit it. */
+export interface ProjectDetailContent {
+  slug: string;
+  name: string;
+  period: string;
+  /** Lead line, bold in the detail. */
+  question: string;
+  summary: string;
+  /** Extra paragraph under the summary. */
+  description?: string;
+  stack: string[];
+  tags?: string[];
+  poster: ProjectCoverKind;
+  cover?: ProjectCoverImages;
+  /** Real screenshot under the text. */
+  preview?: PreviewImage;
+  links: DetailLink[];
+  /** Shows a "Private repo" note instead of the links. */
+  isPrivate?: boolean;
+}
+
 export interface PersonalProject extends Card {
   period: string;
   /** Detail route: /projects/:slug */

@@ -9,13 +9,13 @@ interface ToolProjectCardProps {
   revealDelay?: number;
 }
 
-/** Project card for a tool I built for myself: illustrated cover, repo link or private note. */
+/** Project card for a tool I built for myself: illustrated cover, opens its detail. */
 export const ToolProjectCard = ({ tool, featured, className, revealDelay }: ToolProjectCardProps) => (
   <ProjectCard
     title={tool.name}
     subtitle={tool.subtitle}
-    href={tool.repo}
-    isPrivate={!tool.repo}
+    href={`/projects/${tool.slug}`}
+    isPrivate={tool.isPrivate}
     featured={featured}
     className={className}
     revealDelay={revealDelay}

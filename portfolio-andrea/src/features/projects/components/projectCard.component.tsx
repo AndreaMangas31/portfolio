@@ -1,16 +1,16 @@
 import { ReactNode, Ref } from "react";
-import { Lock } from "lucide-react";
 import { SmartLink } from "../../../components/ui/smartLink.component";
 import { Icon } from "../../../components/ui/icon.component";
 import { useReveal } from "../../../hooks/useReveal";
 import { cx } from "../../../utils/generalFunctions.utils";
 import { PreviewImage } from "../services/interfaces";
 import { projectCoverBox } from "./projectCover.styles";
+import { PrivateRepoNote } from "./privateRepoNote.component";
 
 interface ProjectCardProps {
   title: string;
   subtitle: string;
-  /** Detail route or external link. Without it the card isn't a link (private repos). */
+  /** Detail route or external link. Without it the card isn't a link. */
   href?: string;
   /** Poster background classes (see projectCoverClasses). */
   projectCoverClassName?: string;
@@ -85,10 +85,7 @@ export const ProjectCard = ({
           </span>
         </div>
         {isPrivate ? (
-          <span className="flex flex-none items-center gap-1.5 font-mono text-[13px] text-soft">
-            <Lock className="h-[14px] w-[14px]" aria-hidden="true" />
-            Private repo
-          </span>
+          <PrivateRepoNote />
         ) : (
           <Icon
             name="ne"
