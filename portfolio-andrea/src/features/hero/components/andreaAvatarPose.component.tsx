@@ -156,7 +156,7 @@ export const AndreaAvatarPose = (props: HTMLAttributes<HTMLDivElement> & { "data
         &lt;/&gt;
       </div>
       <div
-        className="pointer-events-none absolute right-[-5%] top-[13%] rotate-[13deg] animate-glint font-[Arial] text-[length:17cqw] font-bold leading-none text-spark [-webkit-text-stroke:1px_theme(colors.spark-stroke)] [text-shadow:0_3px_theme(colors.spark-shadow),0_7px_10px_theme(colors.spark-glow)]"
+        className="pointer-events-none absolute right-[-5%] top-[13%] rotate-[13deg] animate-glint single:right-0 font-[Arial] text-[length:17cqw] font-bold leading-none text-spark [-webkit-text-stroke:1px_theme(colors.spark-stroke)] [text-shadow:0_3px_theme(colors.spark-shadow),0_7px_10px_theme(colors.spark-glow)]"
         aria-hidden="true"
       >
         ✦
